@@ -13,7 +13,7 @@ import type {
   SiteSettings,
 } from '@/types'
 
-// Static dates to avoid hydration mismatches
+// Static date to avoid hydration mismatches between server and client
 const STATIC_DATE = new Date('2024-01-01T00:00:00.000Z')
 
 export const artist: Artist = {
