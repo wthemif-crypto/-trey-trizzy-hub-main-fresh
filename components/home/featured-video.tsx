@@ -1,10 +1,18 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { getFeaturedVideo, formatDuration } from '@/lib/data'
 import { Video, Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SectionHeader } from '@/components/ui/section-header'
+
+// Map video IDs to thumbnail images
+const videoThumbnails: Record<string, string> = {
+  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-38-34-uMslUibsgbVR8BbwBOgA4Hfr7kYGJm.jpeg',
+  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-44-16-DsDLqDT7oC9UfFm4pwTmyvdvo2Z1cB.jpeg',
+  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-40-26-2uWMji0wfPFaZIYSMkPhts8Q1ov6Wa.jpeg',
+}
 
 export function FeaturedVideo() {
   const video = getFeaturedVideo()
@@ -40,10 +48,21 @@ export function FeaturedVideo() {
           className="group mt-10 block md:mt-14"
         >
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-secondary shadow-xl-dark ring-1 ring-border/20 transition-all duration-300 hover:ring-accent/30">
-            {/* Video thumbnail placeholder - connect to Vercel Blob or Mux */}
-            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
-              <Video className="h-20 w-20 text-muted-foreground/10" />
-            </div>
+            {/* Video thumbnail */}
+            {videoThumbnails[video.id] ? (
+              <Image
+                src={videoThumbnails[video.id]}
+                alt={video.title}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="100vw"
+                priority
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+                <Video className="h-20 w-20 text-muted-foreground/10" />
+              </div>
+            )}
             
             {/* Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-all duration-300 group-hover:from-black/95 group-hover:via-black/40" />

@@ -1,10 +1,18 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { getFeaturedRelease } from '@/lib/data'
 import { Music, ExternalLink, Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SectionHeader } from '@/components/ui/section-header'
+
+// Map release IDs to cover art images
+const releaseCoverArt: Record<string, string> = {
+  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_9193-b43V6f81tmjPLzZAxZQ9sTrZ6Ga8yu.jpeg',
+  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg',
+  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg',
+}
 
 export function FeaturedRelease() {
   const release = getFeaturedRelease()
@@ -38,9 +46,20 @@ export function FeaturedRelease() {
           <div className="flex flex-col md:flex-row md:items-center">
             {/* Album Art */}
             <div className="relative aspect-square w-full md:w-5/12 lg:w-2/5">
-              <div className="absolute inset-0 flex items-center justify-center bg-secondary">
-                <Music className="h-24 w-24 text-muted-foreground/10" />
-              </div>
+              {releaseCoverArt[release.id] ? (
+                <Image
+                  src={releaseCoverArt[release.id]}
+                  alt={`${release.title} cover art`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                  priority
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center bg-secondary">
+                  <Music className="h-24 w-24 text-muted-foreground/10" />
+                </div>
+              )}
               {/* Overlay play button on hover */}
               <Link
                 href={`/listen/${release.id}`}

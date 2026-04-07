@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { siteSettings } from '@/lib/data'
 import { Play, Headphones, ArrowDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -15,8 +16,20 @@ export function HeroSection() {
 
   return (
     <section className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden">
-      {/* Background gradient - cinematic depth */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-background/80" />
+      {/* Hero Background Image */}
+      <div className="absolute inset-0">
+        <Image
+          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/copy_945D8DF9-98B6-4CD4-B07F-704B74D9261A-kQP7HX46JsooTJG2la99TlHQxjXGGK.jpeg"
+          alt="Trey Trizzy - cinematic aerial shot over Memphis"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-background/60" />
+      </div>
       
       {/* Animated glow orbs - premium positioning */}
       <div className="absolute left-1/3 top-1/3 h-[500px] w-[500px] rounded-full bg-accent/8 blur-3xl animate-pulse-glow" />

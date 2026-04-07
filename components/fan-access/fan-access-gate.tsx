@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { 
   Lock, 
   Star, 
@@ -62,12 +63,25 @@ export function FanAccessGate() {
   }
 
   return (
-    <div className="min-h-[80vh] pt-20 md:pt-24">
-      <div className="mx-auto max-w-7xl px-6 py-12">
+    <div className="relative min-h-[80vh] pt-20 md:pt-24">
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <Image
+          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg"
+          alt="Trey Trizzy exclusive members area"
+          fill
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/80" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+      </div>
+      
+      <div className="relative mx-auto max-w-7xl px-6 py-12">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Info side */}
           <div className="flex flex-col justify-center">
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-accent/20 lg:mx-0">
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-accent/20 backdrop-blur-sm lg:mx-0">
               <Lock className="h-7 w-7 text-accent" />
             </div>
             

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Release, Track } from '@/types'
 import { usePlayer } from '@/contexts/player-context'
 import { formatDuration } from '@/lib/data'
@@ -17,6 +18,13 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
+
+// Map release IDs to cover art images
+const releaseCoverArt: Record<string, string> = {
+  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_9193-b43V6f81tmjPLzZAxZQ9sTrZ6Ga8yu.jpeg',
+  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg',
+  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg',
+}
 
 interface ReleaseDetailProps {
   release: Release
@@ -84,9 +92,20 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
           {/* Cover Art */}
           <div className="flex-shrink-0">
             <div className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-3xl bg-secondary shadow-xl-dark md:mx-0 md:w-72 lg:w-80 ring-2 ring-accent/20">
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
-                <Music className="h-24 w-24 text-muted-foreground/10" />
-              </div>
+              {releaseCoverArt[release.id] ? (
+                <Image
+                  src={releaseCoverArt[release.id]}
+                  alt={`${release.title} cover art`}
+                  fill
+                  className="object-cover"
+                  sizes="320px"
+                  priority
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+                  <Music className="h-24 w-24 text-muted-foreground/10" />
+                </div>
+              )}
             </div>
           </div>
 

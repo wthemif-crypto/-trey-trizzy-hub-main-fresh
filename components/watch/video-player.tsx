@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Video } from '@/types'
 import { formatDuration } from '@/lib/data'
 import { 
@@ -20,6 +21,13 @@ import { useState, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
+
+// Map video IDs to thumbnail images
+const videoThumbnails: Record<string, string> = {
+  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-38-34-uMslUibsgbVR8BbwBOgA4Hfr7kYGJm.jpeg',
+  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-44-16-DsDLqDT7oC9UfFm4pwTmyvdvo2Z1cB.jpeg',
+  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-40-26-2uWMji0wfPFaZIYSMkPhts8Q1ov6Wa.jpeg',
+}
 
 interface VideoPlayerProps {
   video: Video
@@ -83,9 +91,22 @@ export function VideoPlayer({ video }: VideoPlayerProps) {
         onMouseEnter={() => setShowControls(true)}
         onMouseLeave={() => setShowControls(isPlaying ? false : true)}
       >
-        {/* Video placeholder - connect to Mux */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <VideoIcon className="h-24 w-24 text-white/10" />
+        {/* Video thumbnail / player - connect to Mux */}
+        <div className="absolute inset-0">
+          {videoThumbnails[video.id] ? (
+            <Image
+              src={videoThumbnails[video.id]}
+              alt={video.title}
+              fill
+              className="object-cover"
+              sizes="100vw"
+              priority
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center">
+              <VideoIcon className="h-24 w-24 text-white/10" />
+            </div>
+          )}
           {/* 
             TODO: Connect to Mux Player
             <MuxPlayer
