@@ -13,6 +13,9 @@ import type {
   SiteSettings,
 } from '@/types'
 
+// Static dates to avoid hydration mismatches
+const STATIC_DATE = new Date('2024-01-01T00:00:00.000Z')
+
 export const artist: Artist = {
   id: '1',
   name: 'Trey Trizzy',
@@ -42,8 +45,8 @@ His music explores themes of ambition, late-night contemplation, and the journey
       },
     ],
   },
-  createdAt: new Date(),
-  updatedAt: new Date(),
+  createdAt: STATIC_DATE,
+  updatedAt: STATIC_DATE,
 }
 
 export const siteSettings: SiteSettings = {
@@ -66,7 +69,7 @@ export const releases: Release[] = [
     id: '1',
     title: 'Midnight Confessions',
     type: 'ep',
-    releaseDate: new Date('2024-06-15'),
+    releaseDate: new Date('2024-06-15T00:00:00.000Z'),
     description: 'A journey through late-night thoughts and raw emotions.',
     tracks: [],
     streamingLinks: {
@@ -76,14 +79,14 @@ export const releases: Release[] = [
     isFeatured: true,
     isPublic: true,
     mood: ['Late Night', 'Smooth Vibes'],
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
   },
   {
     id: '2',
     title: 'Memphis Energy',
     type: 'single',
-    releaseDate: new Date('2024-08-01'),
+    releaseDate: new Date('2024-08-01T00:00:00.000Z'),
     description: 'Pure Memphis sound.',
     tracks: [],
     streamingLinks: {
@@ -93,14 +96,14 @@ export const releases: Release[] = [
     isFeatured: false,
     isPublic: true,
     mood: ['Memphis Energy', 'Raw Confessions'],
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
   },
   {
     id: '3',
     title: 'Golden Hour',
     type: 'single',
-    releaseDate: new Date('2024-09-20'),
+    releaseDate: new Date('2024-09-20T00:00:00.000Z'),
     description: 'Smooth vibes for the evening.',
     tracks: [],
     streamingLinks: {
@@ -110,8 +113,8 @@ export const releases: Release[] = [
     isFeatured: false,
     isPublic: true,
     mood: ['Smooth Vibes'],
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
   },
 ]
 
@@ -177,14 +180,14 @@ export const videos: Video[] = [
     description: 'The official music video for Late Night Drive.',
     type: 'music_video',
     duration: 234,
-    releaseDate: new Date('2024-06-20'),
+    releaseDate: new Date('2024-06-20T00:00:00.000Z'),
     isFeatured: true,
     isPublic: true,
     isMembersOnly: false,
     relatedReleaseId: '1',
     tags: ['official', 'music video'],
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
   },
   {
     id: '2',
@@ -192,13 +195,13 @@ export const videos: Video[] = [
     description: 'Behind the scenes of the Midnight Confessions sessions.',
     type: 'behind_the_scenes',
     duration: 480,
-    releaseDate: new Date('2024-06-25'),
+    releaseDate: new Date('2024-06-25T00:00:00.000Z'),
     isFeatured: false,
     isPublic: true,
     isMembersOnly: false,
     tags: ['behind the scenes', 'studio'],
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
   },
   {
     id: '3',
@@ -206,14 +209,14 @@ export const videos: Video[] = [
     description: 'Visual experience for Memphis Energy.',
     type: 'visualizer',
     duration: 210,
-    releaseDate: new Date('2024-08-05'),
+    releaseDate: new Date('2024-08-05T00:00:00.000Z'),
     isFeatured: false,
     isPublic: true,
     isMembersOnly: false,
     relatedReleaseId: '2',
     tags: ['visualizer'],
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
   },
 ]
 
@@ -229,12 +232,12 @@ export const posts: Post[] = [
 The recording process was intimate—just me, the mic, and whatever emotions surfaced that night. There's no filter here, no pretense. This is as real as it gets.`,
     category: 'behind_the_music',
     tags: ['EP', 'Behind the Music'],
-    publishedAt: new Date('2024-06-15'),
+    publishedAt: new Date('2024-06-15T00:00:00.000Z'),
     isPublished: true,
     isFeatured: true,
     author: 'Trey Trizzy',
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
   },
   {
     id: '2',
@@ -244,12 +247,12 @@ The recording process was intimate—just me, the mic, and whatever emotions sur
     content: 'Stay tuned for the next visual experience.',
     category: 'updates',
     tags: ['Announcement', 'Video'],
-    publishedAt: new Date('2024-09-01'),
+    publishedAt: new Date('2024-09-01T00:00:00.000Z'),
     isPublished: true,
     isFeatured: false,
     author: 'Trey Trizzy',
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
   },
 ]
 
@@ -264,8 +267,8 @@ export const featuredShelves: FeaturedShelf[] = [
     itemIds: ['1'],
     order: 1,
     isActive: true,
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
   },
   {
     id: '2',
@@ -276,8 +279,8 @@ export const featuredShelves: FeaturedShelf[] = [
     itemIds: ['2'],
     order: 2,
     isActive: true,
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
   },
   {
     id: '3',
@@ -288,8 +291,8 @@ export const featuredShelves: FeaturedShelf[] = [
     itemIds: ['3'],
     order: 3,
     isActive: true,
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
   },
 ]
 
