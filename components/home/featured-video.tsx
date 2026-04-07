@@ -1,5 +1,3 @@
-'use client'
-
 import Link from 'next/link'
 import Image from 'next/image'
 import { getFeaturedVideo, formatDuration } from '@/lib/data'
