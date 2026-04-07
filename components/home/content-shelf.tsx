@@ -1,10 +1,23 @@
-'use client'
-
 import Link from 'next/link'
+import Image from 'next/image'
 import { Release, Video } from '@/types'
 import { Music, Play, Video as VideoIcon } from 'lucide-react'
 import { formatDuration } from '@/lib/data'
 import { SectionHeader } from '@/components/ui/section-header'
+
+// Map release IDs to cover art images
+const releaseCoverArt: Record<string, string> = {
+  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_9193-b43V6f81tmjPLzZAxZQ9sTrZ6Ga8yu.jpeg',
+  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg',
+  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg',
+}
+
+// Map video IDs to thumbnail images
+const videoThumbnails: Record<string, string> = {
+  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-38-34-uMslUibsgbVR8BbwBOgA4Hfr7kYGJm.jpeg',
+  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-44-16-DsDLqDT7oC9UfFm4pwTmyvdvo2Z1cB.jpeg',
+  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-40-26-2uWMji0wfPFaZIYSMkPhts8Q1ov6Wa.jpeg',
+}
 
 interface ContentShelfProps {
   title: string
@@ -14,7 +27,7 @@ interface ContentShelfProps {
   mood?: string
 }
 
-export function ContentShelf({ title, subtitle, items, type, mood }: ContentShelfProps) {
+export function ContentShelf({ title, subtitle, items, type }: ContentShelfProps) {
   if (items.length === 0) return null
 
   return (
@@ -22,7 +35,7 @@ export function ContentShelf({ title, subtitle, items, type, mood }: ContentShel
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeader
           title={title}
-          subtitle={subtitle || mood}
+          subtitle={subtitle}
           action={{ 
             label: 'See All', 
             href: type === 'releases' ? '/listen' : '/watch' 
@@ -55,13 +68,25 @@ export function ContentShelf({ title, subtitle, items, type, mood }: ContentShel
 }
 
 function ReleaseCard({ release }: { release: Release }) {
+  const coverArt = releaseCoverArt[release.id]
+  
   return (
     <div className="w-40 sm:w-48 group cursor-pointer">
       <div className="relative aspect-square overflow-hidden rounded-2xl bg-secondary transition-all duration-300 group-hover:ring-2 group-hover:ring-accent/50 group-hover:shadow-lg-dark">
-        {/* Cover art placeholder */}
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
-          <Music className="h-12 w-12 text-muted-foreground/15" />
-        </div>
+        {/* Cover art */}
+        {coverArt ? (
+          <Image
+            src={coverArt}
+            alt={`${release.title} cover art`}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="192px"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+            <Music className="h-12 w-12 text-muted-foreground/15" />
+          </div>
+        )}
         
         {/* Play overlay */}
         <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-300 group-hover:bg-black/40">
@@ -84,13 +109,25 @@ function ReleaseCard({ release }: { release: Release }) {
 }
 
 function VideoCard({ video }: { video: Video }) {
+  const thumbnail = videoThumbnails[video.id]
+  
   return (
     <div className="w-64 sm:w-72 group cursor-pointer">
       <div className="relative aspect-video overflow-hidden rounded-2xl bg-secondary transition-all duration-300 group-hover:ring-2 group-hover:ring-accent/50 group-hover:shadow-lg-dark">
-        {/* Thumbnail placeholder */}
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
-          <VideoIcon className="h-10 w-10 text-muted-foreground/15" />
-        </div>
+        {/* Video thumbnail */}
+        {thumbnail ? (
+          <Image
+            src={thumbnail}
+            alt={video.title}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="288px"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+            <VideoIcon className="h-10 w-10 text-muted-foreground/15" />
+          </div>
+        )}
         
         {/* Duration */}
         <div className="absolute right-3 bottom-3 rounded-lg bg-black/80 backdrop-blur-sm px-2.5 py-1 text-xs font-semibold text-white">

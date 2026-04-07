@@ -1,24 +1,41 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Video } from '@/types'
 import { formatDuration } from '@/lib/data'
-import { Play, Video as VideoIcon } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+
+// Map video IDs to thumbnail images
+const videoThumbnails: Record<string, string> = {
+  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-38-34-uMslUibsgbVR8BbwBOgA4Hfr7kYGJm.jpeg', // Live performance
+  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-44-16-DsDLqDT7oC9UfFm4pwTmyvdvo2Z1cB.jpeg', // Studio session
+  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-40-26-2uWMji0wfPFaZIYSMkPhts8Q1ov6Wa.jpeg', // Visualizer
+}
 
 interface VideoHeroProps {
   video: Video
 }
 
 export function VideoHero({ video }: VideoHeroProps) {
+  const thumbnail = videoThumbnails[video.id]
+  
   return (
     <section className="relative min-h-[70vh] pt-16 md:pt-0">
       {/* Background */}
       <div className="absolute inset-0 bg-secondary">
-        {/* Video thumbnail placeholder - connect to Vercel Blob or Mux */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <VideoIcon className="h-32 w-32 text-muted-foreground/10" />
-        </div>
+        {/* Video thumbnail */}
+        {thumbnail && (
+          <Image
+            src={thumbnail}
+            alt={video.title}
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+        )}
         
         {/* Overlays */}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/20" />

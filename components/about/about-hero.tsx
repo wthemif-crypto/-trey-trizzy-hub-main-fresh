@@ -1,7 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import type { Artist } from '@/types'
-import { User, MapPin } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 
 interface AboutHeroProps {
   artist: Artist
@@ -12,10 +13,15 @@ export function AboutHero({ artist }: AboutHeroProps) {
     <section className="relative min-h-[60vh] pt-16 md:pt-0">
       {/* Background */}
       <div className="absolute inset-0 bg-secondary">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <User className="h-48 w-48 text-muted-foreground/5" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+        <Image
+          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_9316-yKeMOHzZYixYHOGEVuEWQRcwT2QkO1.jpeg"
+          alt="Trey Trizzy - desert editorial portrait"
+          fill
+          priority
+          className="object-cover object-top"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
       </div>
 
       {/* Content */}
@@ -25,9 +31,13 @@ export function AboutHero({ artist }: AboutHeroProps) {
             {/* Profile Image */}
             <div className="relative mb-6 md:mb-0 md:mr-8">
               <div className="h-40 w-40 overflow-hidden rounded-full bg-secondary/80 shadow-2xl ring-4 ring-background md:h-48 md:w-48">
-                <div className="flex h-full items-center justify-center">
-                  <User className="h-20 w-20 text-muted-foreground/30" />
-                </div>
+                <Image
+                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_23-03-2026-18-31-14-BqJnorHShoN1ySQKNNBXhpLScXCAg7.jpeg"
+                  alt="Trey Trizzy portrait"
+                  fill
+                  className="object-cover object-top"
+                  sizes="(max-width: 768px) 160px, 192px"
+                />
               </div>
             </div>
 

@@ -1,5 +1,3 @@
-'use client'
-
 import { artist } from '@/lib/data'
 import { Quote } from 'lucide-react'
 

@@ -47,7 +47,7 @@ export function NewsletterSection() {
               {siteSettings.newsletterDescription}
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-10">
+            <form onSubmit={handleSubmit} className="mt-10" suppressHydrationWarning>
               <div className="flex flex-col gap-3 sm:gap-2 sm:flex-row">
                 <div className="relative flex-1">
                   <Input
@@ -58,6 +58,7 @@ export function NewsletterSection() {
                     disabled={status === 'loading' || status === 'success'}
                     className="h-14 rounded-full border border-border/30 bg-background/70 backdrop-blur-sm pl-6 pr-6 text-base font-medium placeholder:text-muted-foreground/50 transition-all duration-300 hover:border-border/50 focus:border-accent/50 focus:ring-2 focus:ring-accent/20"
                     required
+                    suppressHydrationWarning
                   />
                 </div>
                 <Button
