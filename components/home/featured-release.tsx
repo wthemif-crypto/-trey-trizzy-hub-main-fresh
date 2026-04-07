@@ -10,6 +10,7 @@ const releaseCoverArt: Record<string, string> = {
   '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_9193-b43V6f81tmjPLzZAxZQ9sTrZ6Ga8yu.jpeg',
   '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg',
   '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg',
+  '4': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/XqoRwnuU-zidIyl7T4YBHshjCF7aZsiBZKo1Krk.jpeg', // Grandma's
 }
 
 export function FeaturedRelease() {

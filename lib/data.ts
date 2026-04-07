@@ -66,6 +66,25 @@ export const siteSettings: SiteSettings = {
 // Sample releases - replace with actual content
 export const releases: Release[] = [
   {
+    id: '4',
+    title: "Grandma's",
+    type: 'single',
+    releaseDate: new Date('2026-04-01T00:00:00.000Z'),
+    description: 'A tribute to family, roots, and the love that shaped us. Out now on all platforms.',
+    tracks: [],
+    streamingLinks: {
+      spotify: 'https://open.spotify.com/album/0NdCRA8REi3lrIPPDC60N2?si=bFnzLtwPSoWcHJiRLl2fxw',
+      appleMusic: 'https://music.apple.com/us/album/grandmas/1885573674?i=1885573675',
+      amazonMusic: 'https://music.amazon.com/albums/B0GSGKL478?ref=dm_sh_iiXolmQlnYGgjSLVcBO1FlKFb',
+      youtube: 'https://youtube.com/playlist?list=OLAK5uy_kevX2Z_bTx5qo5L-oDwTdMchAYVmLTZmI&si=',
+    },
+    isFeatured: true,
+    isPublic: true,
+    mood: ['Smooth Vibes', 'Raw Confessions'],
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
     id: '1',
     title: 'Midnight Confessions',
     type: 'ep',
@@ -76,7 +95,7 @@ export const releases: Release[] = [
       spotify: 'https://spotify.com',
       appleMusic: 'https://music.apple.com',
     },
-    isFeatured: true,
+    isFeatured: false,
     isPublic: true,
     mood: ['Late Night', 'Smooth Vibes'],
     createdAt: STATIC_DATE,
@@ -120,6 +139,16 @@ export const releases: Release[] = [
 
 // Sample tracks
 export const tracks: Track[] = [
+  {
+    id: '6',
+    title: "Grandma's",
+    duration: 198,
+    trackNumber: 1,
+    isExplicit: false,
+    releaseId: '4',
+    isPublic: true,
+    isMembersOnly: false,
+  },
   {
     id: '1',
     title: 'Intro',
