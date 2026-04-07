@@ -1,25 +1,46 @@
 'use client'
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
+import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
-import { Bell, Menu, Search, Plus } from 'lucide-react'
+import { Menu, LogOut, User } from 'lucide-react'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { AdminSidebarMobile } from './admin-sidebar-mobile'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import type { User as SupabaseUser } from '@supabase/supabase-js'
 
 const pageTitles: Record<string, string> = {
   '/admin': 'Dashboard',
   '/admin/releases': 'Releases',
   '/admin/videos': 'Videos',
   '/admin/posts': 'Posts',
-  '/admin/merch': 'Merch',
-  '/admin/fans': 'Fans',
+  '/admin/shows': 'Shows',
+  '/admin/media': 'Media Library',
   '/admin/settings': 'Settings',
 }
 
-export function AdminHeader() {
+interface AdminHeaderProps {
+  user: SupabaseUser
+}
+
+export function AdminHeader({ user }: AdminHeaderProps) {
   const pathname = usePathname()
+  const router = useRouter()
   const title = pageTitles[pathname || ''] || 'Admin'
+
+  const handleLogout = async () => {
+    const supabase = createClient()
+    await supabase.auth.signOut()
+    router.push('/admin/login')
+    router.refresh()
+  }
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b border-border bg-card/80 px-4 backdrop-blur-sm md:px-6">
@@ -41,21 +62,32 @@ export function AdminHeader() {
         <h1 className="text-xl font-semibold">{title}</h1>
       </div>
 
-      {/* Actions */}
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" className="hidden sm:flex">
-          <Search className="h-5 w-5" />
-          <span className="sr-only">Search</span>
-        </Button>
-        <Button variant="ghost" size="icon">
-          <Bell className="h-5 w-5" />
-          <span className="sr-only">Notifications</span>
-        </Button>
-        <Button size="sm" className="hidden gap-2 sm:flex">
-          <Plus className="h-4 w-4" />
-          New
-        </Button>
-      </div>
+      {/* User Menu */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="sm" className="gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/20">
+              <User className="h-4 w-4" />
+            </div>
+            <span className="hidden text-sm sm:inline-block">
+              {user.email?.split('@')[0]}
+            </span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuLabel>
+            <div className="flex flex-col space-y-1">
+              <p className="text-sm font-medium">Admin Account</p>
+              <p className="text-xs text-muted-foreground">{user.email}</p>
+            </div>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={handleLogout} className="text-destructive">
+            <LogOut className="mr-2 h-4 w-4" />
+            Log out
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </header>
   )
 }

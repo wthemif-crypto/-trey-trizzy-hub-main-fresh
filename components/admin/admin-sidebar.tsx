@@ -13,6 +13,8 @@ import {
   Settings,
   ExternalLink,
   Music,
+  Image,
+  Calendar,
 } from 'lucide-react'
 
 const navItems = [
@@ -20,12 +22,16 @@ const navItems = [
   { label: 'Releases', href: '/admin/releases', icon: Disc3 },
   { label: 'Videos', href: '/admin/videos', icon: Video },
   { label: 'Posts', href: '/admin/posts', icon: FileText },
-  { label: 'Merch', href: '/admin/merch', icon: ShoppingBag },
-  { label: 'Fans', href: '/admin/fans', icon: Users },
+  { label: 'Shows', href: '/admin/shows', icon: Calendar },
+  { label: 'Media', href: '/admin/media', icon: Image },
   { label: 'Settings', href: '/admin/settings', icon: Settings },
 ]
 
-export function AdminSidebar() {
+interface AdminSidebarProps {
+  userRole?: string
+}
+
+export function AdminSidebar({ userRole }: AdminSidebarProps) {
   const pathname = usePathname()
 
   return (
