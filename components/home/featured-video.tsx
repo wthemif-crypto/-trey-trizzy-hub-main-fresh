@@ -11,15 +11,15 @@ export function FeaturedVideo() {
 
   if (!video) {
     return (
-      <section className="px-6 py-16 md:py-24">
+      <section className="px-6 py-20 md:py-28">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
             title="Featured Video"
             subtitle="Watch"
           />
-          <div className="mt-8 flex aspect-video flex-col items-center justify-center rounded-2xl border border-dashed border-border/50 bg-secondary/20 text-center">
-            <Video className="mb-4 h-12 w-12 text-muted-foreground/30" />
-            <p className="text-muted-foreground">New visuals coming soon</p>
+          <div className="mt-10 flex aspect-video flex-col items-center justify-center rounded-2xl border border-dashed border-border/30 bg-secondary/20 text-center ring-1 ring-border/10">
+            <Video className="mb-4 h-12 w-12 text-muted-foreground/15" />
+            <p className="text-sm font-medium text-muted-foreground/60">New visuals coming soon</p>
           </div>
         </div>
       </section>
@@ -27,7 +27,7 @@ export function FeaturedVideo() {
   }
 
   return (
-    <section className="px-6 py-16 md:py-24">
+    <section className="px-6 py-20 md:py-28">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           title="Featured Video"
@@ -37,39 +37,39 @@ export function FeaturedVideo() {
         
         <Link 
           href={`/watch/${video.id}`}
-          className="group mt-8 block md:mt-12"
+          className="group mt-10 block md:mt-14"
         >
-          <div className="relative aspect-video overflow-hidden rounded-2xl bg-secondary">
+          <div className="relative aspect-video overflow-hidden rounded-2xl bg-secondary shadow-xl-dark ring-1 ring-border/20 transition-all duration-300 hover:ring-accent/30">
             {/* Video thumbnail placeholder - connect to Vercel Blob or Mux */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Video className="h-20 w-20 text-muted-foreground/20" />
+            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+              <Video className="h-20 w-20 text-muted-foreground/10" />
             </div>
             
             {/* Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-all duration-300 group-hover:from-black/95 group-hover:via-black/40" />
             
             {/* Play button */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-white/30 bg-white/10 backdrop-blur-sm transition-all group-hover:scale-110 group-hover:border-white/50 group-hover:bg-white/20">
-                <Play className="h-8 w-8 translate-x-0.5 text-white" fill="currentColor" />
+              <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-white/30 bg-white/10 backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:border-white/60 group-hover:bg-white/20 group-hover:shadow-lg">
+                <Play className="h-8 w-8 translate-x-0.5 text-white transition-transform group-hover:scale-110" fill="currentColor" />
               </div>
             </div>
 
             {/* Duration badge */}
-            <div className="absolute right-4 top-4 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+            <div className="absolute right-4 top-4 rounded-full bg-black/70 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
               {formatDuration(video.duration)}
             </div>
 
             {/* Info */}
-            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-              <span className="inline-block rounded-full bg-accent/20 px-3 py-1 text-xs font-medium uppercase tracking-wider text-accent">
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-8 md:p-10 transition-all duration-300 group-hover:from-black/90">
+              <span className="inline-block rounded-full bg-accent/20 border border-accent/30 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-accent/90">
                 {video.type.replace('_', ' ')}
               </span>
-              <h3 className="mt-3 font-serif text-2xl font-bold italic text-white sm:text-3xl md:text-4xl">
+              <h3 className="mt-4 font-serif text-3xl font-bold italic leading-tight text-white sm:text-4xl md:text-5xl text-balance">
                 {video.title}
               </h3>
               {video.description && (
-                <p className="mt-2 max-w-2xl text-sm text-white/70 line-clamp-2">
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75 line-clamp-2">
                   {video.description}
                 </p>
               )}

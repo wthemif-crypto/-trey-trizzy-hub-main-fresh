@@ -28,60 +28,60 @@ export function NewsletterSection() {
   }
 
   return (
-    <section className="px-6 py-16 md:py-24">
+    <section className="px-6 py-20 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-secondary/80 to-secondary/40 px-6 py-16 md:px-16 md:py-20">
-          {/* Background decoration */}
-          <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 h-48 w-48 rounded-full bg-accent/5 blur-3xl" />
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-secondary/70 to-secondary/30 px-8 py-20 md:px-20 md:py-28 shadow-xl-dark ring-1 ring-border/20">
+          {/* Background decoration - subtle glow */}
+          <div className="absolute -right-32 -top-32 h-80 w-80 rounded-full bg-accent/8 blur-3xl animate-pulse-glow" style={{ animationDelay: '1s' }} />
+          <div className="absolute -bottom-32 -left-32 h-64 w-64 rounded-full bg-accent/6 blur-3xl animate-pulse-glow" />
           
           <div className="relative mx-auto max-w-2xl text-center">
-            <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-accent/20">
-              <Mail className="h-6 w-6 text-accent" />
+            <div className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-accent/25 to-accent/10 ring-1 ring-accent/30">
+              <Mail className="h-7 w-7 text-accent/90 glow-text" />
             </div>
             
-            <h2 className="font-serif text-3xl font-bold italic sm:text-4xl md:text-5xl">
+            <h2 className="font-serif text-4xl font-bold italic leading-tight text-balance sm:text-5xl md:text-6xl">
               {siteSettings.newsletterHeadline}
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-muted-foreground">
+            <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground/80">
               {siteSettings.newsletterDescription}
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-8">
-              <div className="flex flex-col gap-3 sm:flex-row sm:gap-2">
+            <form onSubmit={handleSubmit} className="mt-10">
+              <div className="flex flex-col gap-3 sm:gap-2 sm:flex-row">
                 <div className="relative flex-1">
                   <Input
                     type="email"
-                    placeholder="Enter your email"
+                    placeholder="your@email.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={status === 'loading' || status === 'success'}
-                    className="h-14 rounded-full border-border/50 bg-background/50 pl-5 pr-5 text-base backdrop-blur-sm placeholder:text-muted-foreground/60"
+                    className="h-14 rounded-full border border-border/30 bg-background/70 backdrop-blur-sm pl-6 pr-6 text-base font-medium placeholder:text-muted-foreground/50 transition-all duration-300 hover:border-border/50 focus:border-accent/50 focus:ring-2 focus:ring-accent/20"
                     required
                   />
                 </div>
                 <Button
                   type="submit"
                   disabled={status === 'loading' || status === 'success'}
-                  className="h-14 min-w-[140px] rounded-full bg-foreground px-8 text-base font-semibold text-background hover:bg-foreground/90"
+                  className="group h-14 min-w-[160px] rounded-full bg-foreground px-8 text-base font-semibold text-background transition-all duration-300 hover:shadow-lg-dark hover:scale-105 active:scale-95"
                 >
                   {status === 'loading' ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : status === 'success' ? (
                     <>
-                      <Check className="mr-2 h-5 w-5" />
-                      Joined
+                      <Check className="mr-2 h-5 w-5 transition-transform" />
+                      Joined!
                     </>
                   ) : (
                     <>
                       Subscribe
-                      <ArrowRight className="ml-2 h-5 w-5" />
+                      <ArrowRight className="ml-2 h-5 w-5 transition-all group-hover:translate-x-1 group-hover:scale-110" />
                     </>
                   )}
                 </Button>
               </div>
               
-              <p className="mt-4 text-xs text-muted-foreground/60">
+              <p className="mt-5 text-xs font-medium text-muted-foreground/60 uppercase tracking-wider">
                 No spam. Unsubscribe anytime.
               </p>
             </form>

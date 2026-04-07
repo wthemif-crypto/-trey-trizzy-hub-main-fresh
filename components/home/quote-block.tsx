@@ -8,13 +8,17 @@ export function QuoteBlock() {
 
   if (!quote) {
     return (
-      <section className="px-6 py-16 md:py-24">
+      <section className="px-6 py-24 md:py-32">
         <div className="mx-auto max-w-4xl text-center">
-          <Quote className="mx-auto mb-6 h-10 w-10 text-accent/40" />
-          <blockquote className="font-serif text-2xl font-medium italic leading-relaxed text-foreground/80 sm:text-3xl md:text-4xl text-balance">
-            &ldquo;Music is the language of the soul. Every beat, every word, every silence speaks.&rdquo;
+          <div className="mb-8 flex justify-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 ring-1 ring-accent/30">
+              <Quote className="h-6 w-6 text-accent/80" />
+            </div>
+          </div>
+          <blockquote className="font-serif text-3xl font-bold italic leading-relaxed text-balance sm:text-4xl md:text-5xl lg:text-6xl">
+            &ldquo;<span className="bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">Music is the language of the soul. Every beat, every word, every silence speaks.</span>&rdquo;
           </blockquote>
-          <cite className="mt-6 block text-sm font-medium uppercase tracking-wider text-muted-foreground not-italic">
+          <cite className="mt-8 block text-xs font-semibold uppercase tracking-widest text-muted-foreground/70 not-italic">
             — {artist.stageName}
           </cite>
         </div>
@@ -23,13 +27,17 @@ export function QuoteBlock() {
   }
 
   return (
-    <section className="px-6 py-16 md:py-24">
+    <section className="px-6 py-24 md:py-32">
       <div className="mx-auto max-w-4xl text-center">
-        <Quote className="mx-auto mb-6 h-10 w-10 text-accent/40" />
-        <blockquote className="font-serif text-2xl font-medium italic leading-relaxed text-foreground/80 sm:text-3xl md:text-4xl text-balance">
-          &ldquo;{quote.quote}&rdquo;
+        <div className="mb-8 flex justify-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 ring-1 ring-accent/30">
+            <Quote className="h-6 w-6 text-accent/80" />
+          </div>
+        </div>
+        <blockquote className="font-serif text-3xl font-bold italic leading-relaxed text-balance sm:text-4xl md:text-5xl lg:text-6xl">
+          &ldquo;<span className="bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">{quote.quote}</span>&rdquo;
         </blockquote>
-        <cite className="mt-6 block text-sm font-medium uppercase tracking-wider text-muted-foreground not-italic">
+        <cite className="mt-8 block text-xs font-semibold uppercase tracking-widest text-muted-foreground/70 not-italic">
           — {quote.source}
         </cite>
       </div>

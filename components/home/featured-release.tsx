@@ -27,49 +27,49 @@ export function FeaturedRelease() {
   }
 
   return (
-    <section className="px-6 py-16 md:py-24">
+    <section className="px-6 py-20 md:py-28">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           title="Latest Release"
           subtitle="Out Now"
         />
         
-        <div className="mt-8 overflow-hidden rounded-2xl bg-gradient-to-br from-secondary/50 to-secondary/20 md:mt-12">
+        <div className="mt-10 overflow-hidden rounded-2xl bg-gradient-to-br from-secondary/60 to-secondary/20 md:mt-14 shadow-xl-dark">
           <div className="flex flex-col md:flex-row md:items-center">
             {/* Album Art */}
-            <div className="relative aspect-square w-full md:w-1/2 lg:w-2/5">
+            <div className="relative aspect-square w-full md:w-5/12 lg:w-2/5">
               <div className="absolute inset-0 flex items-center justify-center bg-secondary">
-                <Music className="h-24 w-24 text-muted-foreground/20" />
+                <Music className="h-24 w-24 text-muted-foreground/10" />
               </div>
               {/* Overlay play button on hover */}
               <Link
                 href={`/listen/${release.id}`}
-                className="group absolute inset-0 flex items-center justify-center bg-black/0 transition-all hover:bg-black/40"
+                className="group absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-300 hover:bg-black/50"
               >
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-foreground/0 transition-all group-hover:bg-foreground">
-                  <Play className="h-8 w-8 translate-x-0.5 text-foreground opacity-0 transition-all group-hover:text-background group-hover:opacity-100" fill="currentColor" />
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-foreground/0 shadow-lg-dark transition-all duration-300 group-hover:bg-foreground group-hover:shadow-lg">
+                  <Play className="h-8 w-8 translate-x-0.5 text-foreground opacity-0 transition-all duration-300 group-hover:text-background group-hover:opacity-100" fill="currentColor" />
                 </div>
               </Link>
             </div>
 
             {/* Info */}
-            <div className="flex flex-1 flex-col justify-center p-8 md:p-12">
-              <span className="text-xs font-medium uppercase tracking-wider text-accent">
+            <div className="flex flex-1 flex-col justify-center p-8 md:p-14 lg:p-16">
+              <span className="text-xs font-semibold uppercase tracking-widest text-accent/90 glow-text">
                 {release.type}
               </span>
-              <h3 className="mt-2 font-serif text-3xl font-bold italic sm:text-4xl md:text-5xl">
+              <h3 className="mt-3 font-serif text-4xl font-bold italic leading-tight sm:text-5xl md:text-6xl text-balance">
                 {release.title}
               </h3>
-              <p className="mt-4 text-muted-foreground leading-relaxed">
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground/90">
                 {release.description}
               </p>
               
               {release.mood && release.mood.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-6 flex flex-wrap gap-2">
                   {release.mood.map((m) => (
                     <span
                       key={m}
-                      className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground"
+                      className="rounded-full bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent/80 border border-accent/20"
                     >
                       {m}
                     </span>
@@ -80,26 +80,26 @@ export function FeaturedRelease() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button 
                   asChild 
-                  className="rounded-full bg-foreground px-6 text-background hover:bg-foreground/90"
+                  className="group rounded-full bg-foreground px-8 py-3 text-background font-semibold transition-all duration-300 hover:shadow-lg-dark hover:scale-105 active:scale-95"
                 >
                   <Link href={`/listen/${release.id}`}>
-                    <Play className="mr-2 h-4 w-4" fill="currentColor" />
-                    Play
+                    <Play className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" fill="currentColor" />
+                    Play Album
                   </Link>
                 </Button>
                 {release.streamingLinks.spotify && (
                   <Button 
                     asChild 
                     variant="outline"
-                    className="rounded-full border-border/50"
+                    className="group rounded-full border-accent/40 bg-accent/5 px-8 py-3 font-semibold text-foreground transition-all duration-300 hover:bg-accent/15 hover:shadow-md-dark hover:scale-105 active:scale-95"
                   >
                     <a 
                       href={release.streamingLinks.spotify} 
                       target="_blank" 
                       rel="noopener noreferrer"
                     >
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                      Stream
+                      <ExternalLink className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+                      Stream Everywhere
                     </a>
                   </Button>
                 )}

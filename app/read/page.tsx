@@ -18,13 +18,13 @@ export default function ReadPage() {
   return (
     <>
       {/* Page Header */}
-      <div className="pt-24 md:pt-32">
+      <div className="pt-28 md:pt-36 pb-4">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-2xl">
-            <h1 className="font-serif text-4xl font-bold italic sm:text-5xl md:text-6xl">
+          <div className="max-w-3xl">
+            <h1 className="font-serif text-5xl font-bold italic leading-tight text-balance sm:text-6xl md:text-7xl lg:text-8xl">
               Read
             </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
+            <p className="mt-6 text-xl leading-relaxed text-muted-foreground/80">
               News, stories behind the music, and thoughts from the journey.
             </p>
           </div>
@@ -32,14 +32,14 @@ export default function ReadPage() {
       </div>
 
       {/* Filters */}
-      <div className="mt-8 md:mt-12">
+      <div className="mt-10 md:mt-14 pb-4">
         <div className="mx-auto max-w-7xl px-6">
           <PostFilters />
         </div>
       </div>
 
       {/* Content */}
-      <div className="mt-8 md:mt-12 pb-8">
+      <div className="mt-10 md:mt-14 py-12">
         <div className="mx-auto max-w-7xl px-6">
           {hasPosts ? (
             <PostGrid posts={publishedPosts} />

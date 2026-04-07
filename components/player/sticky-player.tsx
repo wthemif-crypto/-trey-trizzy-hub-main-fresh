@@ -80,24 +80,24 @@ export function StickyPlayer() {
   return (
     <>
       {/* Desktop/Tablet Player */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 hidden md:block">
-        <div className="glass-strong border-t border-border/30">
+      <div className="fixed bottom-0 left-0 right-0 z-40 hidden md:block border-t border-border/30">
+        <div className="glass-strong">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="flex h-20 items-center gap-4">
+            <div className="flex h-20 items-center gap-6">
               {/* Track Info */}
               <div className="flex min-w-0 flex-1 items-center gap-4">
                 <button
                   onClick={() => setFullscreenOpen(true)}
-                  className="group relative flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-lg bg-secondary transition-all hover:scale-105"
+                  className="group relative flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-lg bg-secondary/60 transition-all duration-300 hover:scale-110 hover:bg-secondary hover:shadow-md-dark"
                 >
-                  <Music className="h-6 w-6 text-muted-foreground" />
-                  <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-black/60 opacity-0 transition-opacity group-hover:opacity-100">
-                    <Maximize2 className="h-5 w-5" />
+                  <Music className="h-6 w-6 text-muted-foreground/70 transition-all group-hover:text-foreground" />
+                  <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-black/0 opacity-0 transition-all duration-300 group-hover:opacity-100">
+                    <Maximize2 className="h-5 w-5 text-accent" />
                   </div>
                 </button>
                 <div className="min-w-0">
-                  <p className="truncate font-medium">{currentTrack.title}</p>
-                  <p className="truncate text-sm text-muted-foreground">
+                  <p className="truncate font-medium text-sm">{currentTrack.title}</p>
+                  <p className="truncate text-xs text-muted-foreground/70">
                     {currentRelease?.title || 'Unknown Release'}
                   </p>
                 </div>
@@ -108,14 +108,14 @@ export function StickyPlayer() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={previous}
-                    className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                    className="flex h-10 w-10 items-center justify-center rounded-full transition-all duration-200 hover:bg-secondary/60 active:scale-95"
                     aria-label="Previous track"
                   >
-                    <SkipBack className="h-5 w-5" />
+                    <SkipBack className="h-5 w-5 transition-transform hover:scale-110" />
                   </button>
                   <button
                     onClick={isPlaying ? pause : resume}
-                    className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105"
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background transition-all duration-200 hover:scale-110 active:scale-95 shadow-md-dark"
                     aria-label={isPlaying ? 'Pause' : 'Play'}
                   >
                     {isPlaying ? (
@@ -126,29 +126,29 @@ export function StickyPlayer() {
                   </button>
                   <button
                     onClick={next}
-                    className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                    className="flex h-10 w-10 items-center justify-center rounded-full transition-all duration-200 hover:bg-secondary/60 active:scale-95"
                     aria-label="Next track"
                   >
-                    <SkipForward className="h-5 w-5" />
+                    <SkipForward className="h-5 w-5 transition-transform hover:scale-110" />
                   </button>
                 </div>
 
                 {/* Progress Bar */}
                 <div className="flex w-80 items-center gap-2">
-                  <span className="w-10 text-right text-xs text-muted-foreground">
+                  <span className="w-10 text-right text-xs text-muted-foreground/60 font-medium">
                     {formatDuration(localTime)}
                   </span>
                   <div
                     ref={progressRef}
                     onClick={handleProgressClick}
-                    className="relative h-1 flex-1 cursor-pointer rounded-full bg-secondary"
+                    className="relative h-1.5 flex-1 cursor-pointer rounded-full bg-secondary/70 hover:h-2 transition-all duration-200"
                   >
                     <div
-                      className="absolute inset-y-0 left-0 rounded-full bg-foreground transition-all"
+                      className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-accent to-accent/80 transition-all duration-100"
                       style={{ width: `${progress}%` }}
                     />
                   </div>
-                  <span className="w-10 text-xs text-muted-foreground">
+                  <span className="w-10 text-xs text-muted-foreground/60 font-medium">
                     {formatDuration(duration)}
                   </span>
                 </div>
@@ -158,13 +158,13 @@ export function StickyPlayer() {
               <div className="flex flex-1 items-center justify-end gap-2">
                 <button
                   onClick={toggleMute}
-                  className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                  className="flex h-10 w-10 items-center justify-center rounded-full transition-all duration-200 hover:bg-secondary/60 active:scale-95"
                   aria-label={isMuted ? 'Unmute' : 'Mute'}
                 >
                   {isMuted || volume === 0 ? (
-                    <VolumeX className="h-5 w-5" />
+                    <VolumeX className="h-5 w-5 transition-transform hover:scale-110" />
                   ) : (
-                    <Volume2 className="h-5 w-5" />
+                    <Volume2 className="h-5 w-5 transition-transform hover:scale-110" />
                   )}
                 </button>
                 <Slider
@@ -177,10 +177,10 @@ export function StickyPlayer() {
                 />
                 <button
                   onClick={() => setFullscreenOpen(true)}
-                  className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                  className="flex h-10 w-10 items-center justify-center rounded-full transition-all duration-200 hover:bg-secondary/60 active:scale-95"
                   aria-label="Fullscreen player"
                 >
-                  <Maximize2 className="h-5 w-5" />
+                  <Maximize2 className="h-5 w-5 transition-transform hover:scale-110" />
                 </button>
               </div>
             </div>
@@ -192,14 +192,14 @@ export function StickyPlayer() {
       <div className="fixed bottom-16 left-0 right-0 z-40 px-4 pb-2 md:hidden">
         <button
           onClick={() => setFullscreenOpen(true)}
-          className="glass flex w-full items-center gap-3 rounded-xl p-3 transition-all active:scale-[0.98]"
+          className="glass flex w-full items-center gap-3 rounded-2xl p-4 transition-all duration-200 active:scale-[0.98] hover:shadow-md-dark"
         >
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-secondary">
-            <Music className="h-4 w-4 text-muted-foreground" />
+          <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-secondary/60">
+            <Music className="h-5 w-5 text-muted-foreground/70" />
           </div>
           <div className="min-w-0 flex-1 text-left">
             <p className="truncate text-sm font-medium">{currentTrack.title}</p>
-            <p className="truncate text-xs text-muted-foreground">
+            <p className="truncate text-xs text-muted-foreground/70">
               {currentRelease?.title || 'Unknown Release'}
             </p>
           </div>
@@ -208,7 +208,7 @@ export function StickyPlayer() {
               e.stopPropagation()
               isPlaying ? pause() : resume()
             }}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background transition-all duration-200 hover:scale-110 active:scale-95"
           >
             {isPlaying ? (
               <Pause className="h-4 w-4" fill="currentColor" />
@@ -219,9 +219,9 @@ export function StickyPlayer() {
         </button>
         
         {/* Progress indicator */}
-        <div className="absolute bottom-2 left-7 right-7 h-0.5 overflow-hidden rounded-full bg-secondary">
+        <div className="absolute bottom-2 left-7 right-7 h-1 overflow-hidden rounded-full bg-secondary/40">
           <div
-            className="h-full bg-accent transition-all"
+            className="h-full bg-gradient-to-r from-accent to-accent/80 transition-all duration-100"
             style={{ width: `${progress}%` }}
           />
         </div>

@@ -80,58 +80,58 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
 
       {/* Release Header */}
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end">
+        <div className="flex flex-col gap-10 md:gap-12 md:flex-row md:items-end">
           {/* Cover Art */}
           <div className="flex-shrink-0">
-            <div className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-2xl bg-secondary shadow-2xl md:mx-0 md:w-64 lg:w-80">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <Music className="h-20 w-20 text-muted-foreground/20" />
+            <div className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-3xl bg-secondary shadow-xl-dark md:mx-0 md:w-72 lg:w-80 ring-2 ring-accent/20">
+              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+                <Music className="h-24 w-24 text-muted-foreground/10" />
               </div>
             </div>
           </div>
 
           {/* Info */}
-          <div className="flex-1 pb-4">
-            <span className="text-sm font-medium uppercase tracking-wider text-accent">
+          <div className="flex-1 pb-4 md:pb-0">
+            <span className="text-xs font-semibold uppercase tracking-widest text-accent/90 glow-text">
               {release.type}
             </span>
-            <h1 className="mt-2 font-serif text-4xl font-bold italic sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 font-serif text-5xl font-bold italic leading-tight text-balance sm:text-6xl md:text-7xl lg:text-8xl">
               {release.title}
             </h1>
             
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <span className="font-medium text-foreground">Trey Trizzy</span>
-              <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+              <span className="font-semibold text-foreground">Trey Trizzy</span>
+              <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
               <span>{releaseDate}</span>
-              <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
-              <span>{tracks.length} tracks</span>
-              <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
-              <span>{formatDuration(totalDuration)}</span>
+              <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
+              <span className="font-medium">{tracks.length} tracks</span>
+              <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
+              <span className="font-medium">{formatDuration(totalDuration)}</span>
             </div>
 
             {release.description && (
-              <p className="mt-4 max-w-2xl text-muted-foreground leading-relaxed">
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground/90">
                 {release.description}
               </p>
             )}
 
             {/* Actions */}
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button 
                 onClick={handlePlayAll}
                 size="lg"
-                className="rounded-full bg-foreground px-8 text-background hover:bg-foreground/90"
+                className="group rounded-full bg-foreground px-8 py-3 text-background font-semibold transition-all duration-300 hover:shadow-lg-dark hover:scale-105 active:scale-95"
               >
-                <Play className="mr-2 h-5 w-5" fill="currentColor" />
-                Play
+                <Play className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" fill="currentColor" />
+                Play Album
               </Button>
               <Button 
                 onClick={handleShufflePlay}
                 variant="outline"
                 size="lg"
-                className="rounded-full border-border/50"
+                className="group rounded-full border-accent/40 bg-accent/5 px-8 py-3 font-semibold text-foreground transition-all duration-300 hover:bg-accent/15 hover:shadow-md-dark hover:scale-105 active:scale-95"
               >
-                <Shuffle className="mr-2 h-5 w-5" />
+                <Shuffle className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
                 Shuffle
               </Button>
               {release.streamingLinks.spotify && (
@@ -139,15 +139,15 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                   asChild 
                   variant="outline"
                   size="lg"
-                  className="rounded-full border-border/50"
+                  className="group rounded-full border-border/40 bg-transparent px-8 py-3 font-semibold text-foreground transition-all duration-300 hover:bg-secondary/50 hover:shadow-md-dark hover:scale-105 active:scale-95"
                 >
                   <a 
                     href={release.streamingLinks.spotify} 
                     target="_blank" 
                     rel="noopener noreferrer"
                   >
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                    Stream
+                    <ExternalLink className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+                    Stream Everywhere
                   </a>
                 </Button>
               )}
@@ -157,11 +157,11 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
       </div>
 
       {/* Track List */}
-      <div className="mx-auto max-w-7xl px-6 py-12">
+      <div className="mx-auto max-w-7xl px-6 py-14">
         {tracks.length > 0 ? (
-          <div className="rounded-xl bg-secondary/30">
+          <div className="rounded-2xl glass-strong overflow-hidden">
             {/* Header */}
-            <div className="flex items-center gap-4 border-b border-border/30 px-4 py-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <div className="flex items-center gap-4 border-b border-border/30 px-4 py-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               <span className="w-8 text-center">#</span>
               <span className="flex-1">Title</span>
               <Clock className="h-4 w-4" />
@@ -178,24 +178,24 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                     key={track.id}
                     onClick={() => handleTrackClick(track)}
                     className={cn(
-                      'group flex w-full items-center gap-4 px-4 py-3 text-left transition-colors',
-                      'hover:bg-secondary/50',
-                      isCurrentTrack && 'bg-secondary/30'
+                      'group flex w-full items-center gap-4 px-4 py-3.5 text-left transition-all duration-200',
+                      'hover:bg-secondary/40',
+                      isCurrentTrack && 'bg-accent/10'
                     )}
                   >
                     {/* Track Number / Play Icon */}
-                    <div className="flex h-8 w-8 items-center justify-center">
+                    <div className="flex h-8 w-8 items-center justify-center flex-shrink-0">
                       {isTrackPlaying ? (
                         <Pause className="h-4 w-4 text-accent" fill="currentColor" />
                       ) : (
                         <>
                           <span className={cn(
-                            'group-hover:hidden',
-                            isCurrentTrack ? 'text-accent' : 'text-muted-foreground'
+                            'group-hover:hidden text-xs font-medium',
+                            isCurrentTrack ? 'text-accent font-semibold' : 'text-muted-foreground'
                           )}>
                             {track.trackNumber}
                           </span>
-                          <Play className="hidden h-4 w-4 group-hover:block" fill="currentColor" />
+                          <Play className="hidden h-4 w-4 group-hover:block fill-current" />
                         </>
                       )}
                     </div>
@@ -203,37 +203,37 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                     {/* Title */}
                     <div className="min-w-0 flex-1">
                       <p className={cn(
-                        'truncate font-medium',
-                        isCurrentTrack ? 'text-accent' : 'text-foreground'
+                        'truncate font-medium text-base',
+                        isCurrentTrack ? 'text-accent font-semibold' : 'text-foreground'
                       )}>
                         {track.title}
                       </p>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 mt-0.5">
                         {track.isExplicit && (
-                          <span className="rounded bg-muted px-1 py-0.5 text-[10px] font-medium uppercase text-muted-foreground">
+                          <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-bold uppercase text-muted-foreground">
                             E
                           </span>
                         )}
                         {track.isMembersOnly && (
-                          <span className="text-xs text-accent">Members Only</span>
+                          <span className="text-xs font-medium text-accent/80">★ Members Only</span>
                         )}
                       </div>
                     </div>
 
                     {/* Duration */}
-                    <span className="text-sm text-muted-foreground">
+                    <span className="text-sm font-medium text-muted-foreground">
                       {formatDuration(track.duration)}
                     </span>
 
                     {/* More button */}
                     <button 
-                      className="flex h-8 w-8 items-center justify-center opacity-0 transition-opacity group-hover:opacity-100"
+                      className="flex h-8 w-8 items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex-shrink-0"
                       onClick={(e) => {
                         e.stopPropagation()
                         // TODO: Open track options menu
                       }}
                     >
-                      <MoreHorizontal className="h-5 w-5 text-muted-foreground" />
+                      <MoreHorizontal className="h-5 w-5 text-muted-foreground/60" />
                     </button>
                   </button>
                 )

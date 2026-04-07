@@ -18,7 +18,7 @@ export function ContentShelf({ title, subtitle, items, type, mood }: ContentShel
   if (items.length === 0) return null
 
   return (
-    <section className="py-12 md:py-16">
+    <section className="py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeader
           title={title}
@@ -29,7 +29,7 @@ export function ContentShelf({ title, subtitle, items, type, mood }: ContentShel
           }}
         />
         
-        <div className="mt-6 md:mt-8">
+        <div className="mt-10 md:mt-14">
           {/* Horizontal scroll container */}
           <div className="scrollbar-hide -mx-6 flex gap-4 overflow-x-auto px-6 pb-4">
             {items.map((item) => (
@@ -56,26 +56,26 @@ export function ContentShelf({ title, subtitle, items, type, mood }: ContentShel
 
 function ReleaseCard({ release }: { release: Release }) {
   return (
-    <div className="w-40 sm:w-48">
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-secondary transition-all group-hover:ring-2 group-hover:ring-accent/50">
+    <div className="w-40 sm:w-48 group cursor-pointer">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-secondary transition-all duration-300 group-hover:ring-2 group-hover:ring-accent/50 group-hover:shadow-lg-dark">
         {/* Cover art placeholder */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Music className="h-12 w-12 text-muted-foreground/20" />
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+          <Music className="h-12 w-12 text-muted-foreground/15" />
         </div>
         
         {/* Play overlay */}
-        <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all group-hover:bg-black/40">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground opacity-0 shadow-lg transition-all group-hover:opacity-100">
-            <Play className="h-5 w-5 translate-x-0.5 text-background" fill="currentColor" />
+        <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-300 group-hover:bg-black/40">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground/0 shadow-md-dark transition-all duration-300 group-hover:bg-foreground group-hover:shadow-lg">
+            <Play className="h-5 w-5 translate-x-0.5 text-foreground opacity-0 transition-all duration-300 group-hover:text-background group-hover:opacity-100" fill="currentColor" />
           </div>
         </div>
       </div>
       
-      <div className="mt-3">
-        <h4 className="truncate font-medium transition-colors group-hover:text-accent">
+      <div className="mt-4">
+        <h4 className="truncate font-semibold text-sm text-foreground transition-colors duration-200 group-hover:text-accent">
           {release.title}
         </h4>
-        <p className="mt-1 truncate text-sm capitalize text-muted-foreground">
+        <p className="mt-1.5 truncate text-xs capitalize text-muted-foreground/70">
           {release.type}
         </p>
       </div>
@@ -85,31 +85,31 @@ function ReleaseCard({ release }: { release: Release }) {
 
 function VideoCard({ video }: { video: Video }) {
   return (
-    <div className="w-64 sm:w-72">
-      <div className="relative aspect-video overflow-hidden rounded-xl bg-secondary transition-all group-hover:ring-2 group-hover:ring-accent/50">
+    <div className="w-64 sm:w-72 group cursor-pointer">
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-secondary transition-all duration-300 group-hover:ring-2 group-hover:ring-accent/50 group-hover:shadow-lg-dark">
         {/* Thumbnail placeholder */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <VideoIcon className="h-10 w-10 text-muted-foreground/20" />
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+          <VideoIcon className="h-10 w-10 text-muted-foreground/15" />
         </div>
         
         {/* Duration */}
-        <div className="absolute right-2 bottom-2 rounded bg-black/70 px-2 py-0.5 text-xs font-medium text-white">
+        <div className="absolute right-3 bottom-3 rounded-lg bg-black/80 backdrop-blur-sm px-2.5 py-1 text-xs font-semibold text-white">
           {formatDuration(video.duration)}
         </div>
         
         {/* Play overlay */}
-        <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all group-hover:bg-black/40">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100">
-            <Play className="h-5 w-5 translate-x-0.5 text-white" fill="currentColor" />
+        <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-300 group-hover:bg-black/40">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100 group-hover:bg-white/20">
+            <Play className="h-5 w-5 translate-x-0.5 text-white transition-all" fill="currentColor" />
           </div>
         </div>
       </div>
       
-      <div className="mt-3">
-        <h4 className="truncate font-medium transition-colors group-hover:text-accent">
+      <div className="mt-4">
+        <h4 className="truncate font-semibold text-sm text-foreground transition-colors duration-200 group-hover:text-accent">
           {video.title}
         </h4>
-        <p className="mt-1 truncate text-sm capitalize text-muted-foreground">
+        <p className="mt-1.5 truncate text-xs capitalize text-muted-foreground/70">
           {video.type.replace('_', ' ')}
         </p>
       </div>

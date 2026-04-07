@@ -12,24 +12,24 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ title, subtitle, action }: SectionHeaderProps) {
   return (
-    <div className="flex items-end justify-between gap-4">
-      <div>
+    <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+      <div className="flex-1">
         {subtitle && (
-          <p className="mb-2 text-xs font-medium uppercase tracking-wider text-accent">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent/90 glow-text">
             {subtitle}
           </p>
         )}
-        <h2 className="font-serif text-2xl font-bold italic sm:text-3xl md:text-4xl">
+        <h2 className="font-serif text-4xl font-bold italic leading-tight text-balance sm:text-5xl md:text-6xl">
           {title}
         </h2>
       </div>
       {action && (
         <Link
           href={action.href}
-          className="group flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground whitespace-nowrap"
+          className="group inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent/8 px-5 py-3 text-xs font-semibold uppercase tracking-widest text-accent transition-all duration-300 hover:bg-accent/15 hover:border-accent/50 hover:scale-105 active:scale-95 hover:shadow-md-dark whitespace-nowrap"
         >
           {action.label}
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight className="h-3.5 w-3.5 transition-all group-hover:translate-x-1 group-hover:scale-125" />
         </Link>
       )}
     </div>

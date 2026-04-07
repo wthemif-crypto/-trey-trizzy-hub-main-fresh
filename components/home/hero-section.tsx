@@ -15,48 +15,57 @@ export function HeroSection() {
 
   return (
     <section className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-background/90" />
+      {/* Background gradient - cinematic depth */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-background/80" />
       
-      {/* Animated glow orbs */}
-      <div className="absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-accent/5 blur-3xl animate-pulse-glow" />
-      <div className="absolute right-1/4 bottom-1/4 h-64 w-64 rounded-full bg-accent/10 blur-3xl animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
+      {/* Animated glow orbs - premium positioning */}
+      <div className="absolute left-1/3 top-1/3 h-[500px] w-[500px] rounded-full bg-accent/8 blur-3xl animate-pulse-glow" />
+      <div className="absolute right-1/4 -bottom-32 h-96 w-96 rounded-full bg-accent/6 blur-3xl animate-pulse-glow" style={{ animationDelay: '2s' }} />
       
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-        {/* Artist name */}
-        <h1 className="animate-slide-up font-serif text-5xl font-bold italic tracking-tight sm:text-7xl md:text-8xl lg:text-9xl">
-          <span className="text-balance">{siteSettings.artistName}</span>
+      <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
+        {/* Accent badge */}
+        <div className="animate-fade-in mb-6">
+          <span className="inline-block rounded-full border border-accent/40 bg-accent/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-accent">
+            ✦ Artist Hub
+          </span>
+        </div>
+
+        {/* Artist name - premium typography */}
+        <h1 className="animate-slide-up font-serif text-6xl font-bold italic tracking-cinematic sm:text-7xl md:text-8xl lg:text-9xl text-balance leading-none">
+          <span className="bg-gradient-to-r from-foreground via-foreground to-foreground/80 bg-clip-text text-transparent">
+            {siteSettings.artistName}
+          </span>
         </h1>
         
-        {/* Tagline */}
+        {/* Tagline - elevated styling */}
         <p 
-          className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl md:text-2xl animate-slide-up"
+          className="mx-auto mt-8 max-w-2xl text-xl leading-relaxed text-muted-foreground sm:text-2xl md:text-2xl animate-slide-up"
           style={{ animationDelay: '0.1s' }}
         >
           {siteSettings.heroSubheadline}
         </p>
         
-        {/* Hero headline */}
+        {/* Hero headline - accent focus */}
         <p 
-          className="mt-4 text-sm font-medium uppercase tracking-[0.3em] text-accent animate-slide-up"
+          className="mt-6 text-sm font-medium uppercase tracking-[0.35em] text-accent/90 animate-slide-up glow-text"
           style={{ animationDelay: '0.2s' }}
         >
           {siteSettings.heroHeadline}
         </p>
 
-        {/* CTA Buttons */}
+        {/* CTA Buttons - premium styling */}
         <div 
-          className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row animate-slide-up"
+          className="mt-12 flex flex-col items-center justify-center gap-3 sm:gap-4 sm:flex-row animate-slide-up"
           style={{ animationDelay: '0.3s' }}
         >
           <Button 
             asChild 
             size="lg"
-            className="group h-14 min-w-[180px] rounded-full bg-foreground px-8 text-base font-semibold text-background transition-all hover:scale-105 hover:bg-foreground/90"
+            className="group h-14 min-w-[200px] rounded-full bg-foreground px-8 text-base font-semibold text-background transition-all duration-300 hover:scale-110 hover:shadow-lg-dark active:scale-95"
           >
             <Link href="/listen">
-              <Headphones className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+              <Headphones className="mr-3 h-5 w-5 transition-all group-hover:scale-125 group-hover:mr-4" />
               Listen Now
             </Link>
           </Button>
@@ -64,30 +73,30 @@ export function HeroSection() {
             asChild 
             variant="outline"
             size="lg"
-            className="group h-14 min-w-[180px] rounded-full border-border/50 bg-transparent px-8 text-base font-semibold transition-all hover:scale-105 hover:bg-secondary"
+            className="group h-14 min-w-[200px] rounded-full border-accent/40 bg-accent/5 px-8 text-base font-semibold text-foreground transition-all duration-300 hover:scale-110 hover:bg-accent/15 hover:shadow-md-dark active:scale-95"
           >
             <Link href="/watch">
-              <Play className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+              <Play className="mr-3 h-5 w-5 transition-all group-hover:scale-125 group-hover:mr-4 fill-current" />
               Watch Now
             </Link>
           </Button>
         </div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll indicator - elegant animation */}
       <button 
         onClick={scrollToContent}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float"
         aria-label="Scroll to content"
       >
-        <div className="flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground">
-          <span className="text-xs font-medium uppercase tracking-wider">Explore</span>
-          <ArrowDown className="h-5 w-5" />
+        <div className="flex flex-col items-center gap-2 text-muted-foreground/60 transition-all duration-300 hover:text-foreground hover:gap-3">
+          <span className="text-[11px] font-semibold uppercase tracking-widest">Explore</span>
+          <ArrowDown className="h-5 w-5 transition-transform" />
         </div>
       </button>
 
       {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-40 gradient-fade-up" />
     </section>
   )
 }
