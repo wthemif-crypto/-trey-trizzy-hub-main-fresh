@@ -1,20 +1,15 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { getFeaturedRelease } from '@/lib/data'
+import { getFeaturedRelease } from '@/lib/data-service'
 import { Music, ExternalLink, Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SectionHeader } from '@/components/ui/section-header'
 
-// Map release IDs to cover art images
-const releaseCoverArt: Record<string, string> = {
-  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_9193-b43V6f81tmjPLzZAxZQ9sTrZ6Ga8yu.jpeg',
-  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg',
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg',
-  '4': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/XqoRwnuU-zidIyl7T4YBHshjCF7aZsiBZKo1Krk.jpeg', // Grandma's
-}
-
-export function FeaturedRelease() {
-  const release = getFeaturedRelease()
+export async function FeaturedRelease() {
+  const release = await getFeaturedRelease()
+  
+  // Get cover art URL - prefer database URL, fallback to mapped images
+  const coverArtUrl = release?.cover_art_url
 
   if (!release) {
     return (
@@ -45,9 +40,9 @@ export function FeaturedRelease() {
           <div className="flex flex-col md:flex-row md:items-center">
             {/* Album Art */}
             <div className="relative aspect-square w-full md:w-5/12 lg:w-2/5">
-              {releaseCoverArt[release.id] ? (
+              {coverArtUrl ? (
                 <Image
-                  src={releaseCoverArt[release.id]}
+                  src={coverArtUrl}
                   alt={`${release.title} cover art`}
                   fill
                   className="object-cover"
@@ -105,14 +100,14 @@ export function FeaturedRelease() {
                     Play Album
                   </Link>
                 </Button>
-                {release.streamingLinks.spotify && (
+                {release.streaming_links?.spotify && (
                   <Button 
                     asChild 
                     variant="outline"
                     className="group rounded-full border-accent/40 bg-accent/5 px-8 py-3 font-semibold text-foreground transition-all duration-300 hover:bg-accent/15 hover:shadow-md-dark hover:scale-105 active:scale-95"
                   >
                     <a 
-                      href={release.streamingLinks.spotify} 
+                      href={release.streaming_links.spotify} 
                       target="_blank" 
                       rel="noopener noreferrer"
                     >

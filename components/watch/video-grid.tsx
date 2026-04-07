@@ -2,19 +2,18 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import type { Video } from '@/types'
-import { formatDuration } from '@/lib/data'
-import { Play } from 'lucide-react'
+import type { DbVideo } from '@/lib/data-service'
+import { Play, Video as VideoIcon } from 'lucide-react'
 
-// Map video IDs to thumbnail images
-const videoThumbnails: Record<string, string> = {
-  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-38-34-uMslUibsgbVR8BbwBOgA4Hfr7kYGJm.jpeg', // Live performance
-  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-44-16-DsDLqDT7oC9UfFm4pwTmyvdvo2Z1cB.jpeg', // Studio session
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-40-26-2uWMji0wfPFaZIYSMkPhts8Q1ov6Wa.jpeg', // Visualizer
+function formatDuration(seconds: number | null): string {
+  if (!seconds) return '0:00'
+  const mins = Math.floor(seconds / 60)
+  const secs = seconds % 60
+  return `${mins}:${secs.toString().padStart(2, '0')}`
 }
 
 interface VideoGridProps {
-  videos: Video[]
+  videos: DbVideo[]
 }
 
 export function VideoGrid({ videos }: VideoGridProps) {
@@ -27,14 +26,14 @@ export function VideoGrid({ videos }: VideoGridProps) {
   )
 }
 
-function VideoCard({ video }: { video: Video }) {
-  const thumbnail = videoThumbnails[video.id]
+function VideoCard({ video }: { video: DbVideo }) {
+  const thumbnail = video.thumbnail_url
   
   return (
     <Link href={`/watch/${video.id}`} className="group">
       <div className="relative aspect-video overflow-hidden rounded-xl bg-secondary transition-all group-hover:ring-2 group-hover:ring-accent/50">
         {/* Video thumbnail */}
-        {thumbnail && (
+        {thumbnail ? (
           <Image
             src={thumbnail}
             alt={video.title}
@@ -42,6 +41,10 @@ function VideoCard({ video }: { video: Video }) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+            <VideoIcon className="h-12 w-12 text-muted-foreground/15" />
+          </div>
         )}
         
         {/* Play overlay */}
@@ -60,13 +63,6 @@ function VideoCard({ video }: { video: Video }) {
         <div className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium capitalize text-white backdrop-blur-sm">
           {video.type.replace('_', ' ')}
         </div>
-
-        {/* Members only badge */}
-        {video.isMembersOnly && (
-          <div className="absolute right-3 top-3 rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground">
-            Members
-          </div>
-        )}
       </div>
       
       <div className="mt-4">
@@ -79,7 +75,7 @@ function VideoCard({ video }: { video: Video }) {
           </p>
         )}
         <p className="mt-2 text-xs text-muted-foreground">
-          {new Date(video.releaseDate).toLocaleDateString('en-US', { 
+          {new Date(video.release_date).toLocaleDateString('en-US', { 
             year: 'numeric', 
             month: 'short',
             day: 'numeric'

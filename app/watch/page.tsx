@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { videos, getFeaturedVideo } from '@/lib/data'
+import { getVideos, getFeaturedVideo } from '@/lib/data-service'
 import { VideoHero } from '@/components/watch/video-hero'
 import { VideoGrid } from '@/components/watch/video-grid'
 import { VideoFilters } from '@/components/watch/video-filters'
@@ -12,8 +12,12 @@ export const metadata: Metadata = {
   description: 'Watch music videos, behind the scenes content, visualizers, and more from Trey Trizzy.',
 }
 
-export default function WatchPage() {
-  const featuredVideo = getFeaturedVideo()
+export default async function WatchPage() {
+  const [videos, featuredVideo] = await Promise.all([
+    getVideos(),
+    getFeaturedVideo()
+  ])
+  
   const otherVideos = videos.filter(v => v.id !== featuredVideo?.id)
   const hasVideos = videos.length > 0
 

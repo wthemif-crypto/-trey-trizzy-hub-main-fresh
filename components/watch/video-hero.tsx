@@ -2,31 +2,30 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import type { Video } from '@/types'
-import { formatDuration } from '@/lib/data'
-import { Play } from 'lucide-react'
+import type { DbVideo } from '@/lib/data-service'
+import { Play, Video as VideoIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-// Map video IDs to thumbnail images
-const videoThumbnails: Record<string, string> = {
-  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-38-34-uMslUibsgbVR8BbwBOgA4Hfr7kYGJm.jpeg', // Live performance
-  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-44-16-DsDLqDT7oC9UfFm4pwTmyvdvo2Z1cB.jpeg', // Studio session
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-40-26-2uWMji0wfPFaZIYSMkPhts8Q1ov6Wa.jpeg', // Visualizer
+function formatDuration(seconds: number | null): string {
+  if (!seconds) return '0:00'
+  const mins = Math.floor(seconds / 60)
+  const secs = seconds % 60
+  return `${mins}:${secs.toString().padStart(2, '0')}`
 }
 
 interface VideoHeroProps {
-  video: Video
+  video: DbVideo
 }
 
 export function VideoHero({ video }: VideoHeroProps) {
-  const thumbnail = videoThumbnails[video.id]
+  const thumbnail = video.thumbnail_url
   
   return (
     <section className="relative min-h-[70vh] pt-16 md:pt-0">
       {/* Background */}
       <div className="absolute inset-0 bg-secondary">
         {/* Video thumbnail */}
-        {thumbnail && (
+        {thumbnail ? (
           <Image
             src={thumbnail}
             alt={video.title}
@@ -35,6 +34,10 @@ export function VideoHero({ video }: VideoHeroProps) {
             className="object-cover object-center"
             sizes="100vw"
           />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+            <VideoIcon className="h-24 w-24 text-muted-foreground/10" />
+          </div>
         )}
         
         {/* Overlays */}
@@ -48,7 +51,7 @@ export function VideoHero({ video }: VideoHeroProps) {
           <div className="max-w-3xl">
             {/* Badge */}
             <span className="inline-block rounded-full bg-accent/15 border border-accent/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-accent glow-text">
-              ✦ Featured Video
+              Featured Video
             </span>
 
             {/* Title */}
@@ -63,7 +66,9 @@ export function VideoHero({ video }: VideoHeroProps) {
               </span>
               <span className="text-muted-foreground/80 font-medium">{formatDuration(video.duration)}</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
-              <span className="text-muted-foreground/80">{new Date(video.releaseDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+              <span className="text-muted-foreground/80">
+                {new Date(video.release_date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+              </span>
             </div>
 
             {/* Description */}

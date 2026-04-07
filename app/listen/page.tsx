@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { releases, tracks as allTracks } from '@/lib/data'
+import { getReleases } from '@/lib/data-service'
 import { ReleaseGrid } from '@/components/listen/release-grid'
 import { ReleaseFilters } from '@/components/listen/release-filters'
 import { Footer } from '@/components/layout/footer'
@@ -11,13 +11,8 @@ export const metadata: Metadata = {
   description: 'Stream the latest music from Trey Trizzy. Singles, EPs, albums, and exclusive releases.',
 }
 
-export default function ListenPage() {
-  // Get all releases with their tracks
-  const releasesWithTracks = releases.map(release => ({
-    ...release,
-    tracks: allTracks.filter(t => t.releaseId === release.id)
-  }))
-
+export default async function ListenPage() {
+  const releases = await getReleases()
   const hasReleases = releases.length > 0
 
   return (
@@ -47,7 +42,7 @@ export default function ListenPage() {
       <div className="mt-10 md:mt-14 py-12">
         <div className="mx-auto max-w-7xl px-6">
           {hasReleases ? (
-            <ReleaseGrid releases={releasesWithTracks} />
+            <ReleaseGrid releases={releases} />
           ) : (
             <EmptyState
               icon={Music}

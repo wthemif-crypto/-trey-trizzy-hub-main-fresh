@@ -1,19 +1,19 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { getFeaturedVideo, formatDuration } from '@/lib/data'
+import { getFeaturedVideo } from '@/lib/data-service'
 import { Video, Play } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { SectionHeader } from '@/components/ui/section-header'
 
-// Map video IDs to thumbnail images
-const videoThumbnails: Record<string, string> = {
-  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-38-34-uMslUibsgbVR8BbwBOgA4Hfr7kYGJm.jpeg',
-  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-44-16-DsDLqDT7oC9UfFm4pwTmyvdvo2Z1cB.jpeg',
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-40-26-2uWMji0wfPFaZIYSMkPhts8Q1ov6Wa.jpeg',
+function formatDuration(seconds: number | null): string {
+  if (!seconds) return '0:00'
+  const mins = Math.floor(seconds / 60)
+  const secs = seconds % 60
+  return `${mins}:${secs.toString().padStart(2, '0')}`
 }
 
-export function FeaturedVideo() {
-  const video = getFeaturedVideo()
+export async function FeaturedVideo() {
+  const video = await getFeaturedVideo()
+  const thumbnailUrl = video?.thumbnail_url
 
   if (!video) {
     return (
@@ -47,9 +47,9 @@ export function FeaturedVideo() {
         >
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-secondary shadow-xl-dark ring-1 ring-border/20 transition-all duration-300 hover:ring-accent/30">
             {/* Video thumbnail */}
-            {videoThumbnails[video.id] ? (
+            {thumbnailUrl ? (
               <Image
-                src={videoThumbnails[video.id]}
+                src={thumbnailUrl}
                 alt={video.title}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"

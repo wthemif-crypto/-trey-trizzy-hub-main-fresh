@@ -1,31 +1,21 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Release, Video } from '@/types'
+import { DbRelease, DbVideo } from '@/lib/data-service'
 import { Music, Play, Video as VideoIcon } from 'lucide-react'
-import { formatDuration } from '@/lib/data'
 import { SectionHeader } from '@/components/ui/section-header'
 
-// Map release IDs to cover art images
-const releaseCoverArt: Record<string, string> = {
-  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_9193-b43V6f81tmjPLzZAxZQ9sTrZ6Ga8yu.jpeg',
-  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg',
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg',
-  '4': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/XqoRwnuU-zidIyl7T4YBHshjCF7aZsiBZKo1Krk.jpeg', // Grandma's
-}
-
-// Map video IDs to thumbnail images
-const videoThumbnails: Record<string, string> = {
-  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-38-34-uMslUibsgbVR8BbwBOgA4Hfr7kYGJm.jpeg',
-  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-44-16-DsDLqDT7oC9UfFm4pwTmyvdvo2Z1cB.jpeg',
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-40-26-2uWMji0wfPFaZIYSMkPhts8Q1ov6Wa.jpeg',
+function formatDuration(seconds: number | null): string {
+  if (!seconds) return '0:00'
+  const mins = Math.floor(seconds / 60)
+  const secs = seconds % 60
+  return `${mins}:${secs.toString().padStart(2, '0')}`
 }
 
 interface ContentShelfProps {
   title: string
   subtitle?: string
-  items: (Release | Video)[]
+  items: (DbRelease | DbVideo)[]
   type: 'releases' | 'videos'
-  mood?: string
 }
 
 export function ContentShelf({ title, subtitle, items, type }: ContentShelfProps) {
@@ -52,12 +42,10 @@ export function ContentShelf({ title, subtitle, items, type }: ContentShelfProps
                 href={type === 'releases' ? `/listen/${item.id}` : `/watch/${item.id}`}
                 className="group flex-shrink-0"
               >
-                {'type' in item && item.type !== 'single' && item.type !== 'ep' && item.type !== 'album' && item.type !== 'mixtape' ? (
-                  // Video card
-                  <VideoCard video={item as Video} />
+                {type === 'videos' ? (
+                  <VideoCard video={item as DbVideo} />
                 ) : (
-                  // Release card
-                  <ReleaseCard release={item as Release} />
+                  <ReleaseCard release={item as DbRelease} />
                 )}
               </Link>
             ))}
@@ -68,8 +56,8 @@ export function ContentShelf({ title, subtitle, items, type }: ContentShelfProps
   )
 }
 
-function ReleaseCard({ release }: { release: Release }) {
-  const coverArt = releaseCoverArt[release.id]
+function ReleaseCard({ release }: { release: DbRelease }) {
+  const coverArt = release.cover_art_url
   
   return (
     <div className="w-40 sm:w-48 group cursor-pointer">
@@ -109,8 +97,8 @@ function ReleaseCard({ release }: { release: Release }) {
   )
 }
 
-function VideoCard({ video }: { video: Video }) {
-  const thumbnail = videoThumbnails[video.id]
+function VideoCard({ video }: { video: DbVideo }) {
+  const thumbnail = video.thumbnail_url
   
   return (
     <div className="w-64 sm:w-72 group cursor-pointer">
