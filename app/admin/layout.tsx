@@ -25,7 +25,7 @@ export default async function AdminLayout({
   const { data: { user } } = await supabase.auth.getUser()
   
   if (!user) {
-    redirect('/admin/login')
+    redirect('/auth/admin')
   }
   
   // Check if user is an admin
@@ -36,7 +36,7 @@ export default async function AdminLayout({
     .single()
   
   if (!adminUser) {
-    redirect('/admin/login')
+    redirect('/auth/admin')
   }
 
   return (

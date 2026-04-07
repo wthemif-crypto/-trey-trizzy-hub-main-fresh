@@ -7,10 +7,9 @@ export async function middleware(request: NextRequest) {
   
   // Check if trying to access admin routes
   const isAdminRoute = request.nextUrl.pathname.startsWith('/admin')
-  const isAdminLoginRoute = request.nextUrl.pathname === '/admin/login'
   
-  if (isAdminRoute && !isAdminLoginRoute) {
-    // For admin routes (except login), we need to verify admin status
+  if (isAdminRoute) {
+    // For admin routes, we need to verify admin status
     // The actual auth check happens in the admin layout
     // Middleware just ensures session is refreshed
   }
