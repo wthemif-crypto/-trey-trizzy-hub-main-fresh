@@ -1,0 +1,280 @@
+'use client'
+
+import Link from 'next/link'
+import type { Release, Track } from '@/types'
+import { usePlayer } from '@/contexts/player-context'
+import { formatDuration } from '@/lib/data'
+import { cn } from '@/lib/utils'
+import { 
+  Music, 
+  Play, 
+  Pause, 
+  ExternalLink, 
+  ArrowLeft,
+  Clock,
+  Shuffle,
+  MoreHorizontal
+} from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
+
+interface ReleaseDetailProps {
+  release: Release
+  tracks: Track[]
+}
+
+export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
+  const { 
+    currentTrack, 
+    isPlaying, 
+    play, 
+    pause, 
+    resume,
+    setQueue,
+    toggleShuffle 
+  } = usePlayer()
+
+  const isCurrentRelease = currentTrack?.releaseId === release.id
+  const totalDuration = tracks.reduce((acc, t) => acc + t.duration, 0)
+  const releaseDate = new Date(release.releaseDate).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  })
+
+  const handlePlayAll = () => {
+    if (tracks.length > 0) {
+      setQueue(tracks, 0)
+    }
+  }
+
+  const handleShufflePlay = () => {
+    if (tracks.length > 0) {
+      const shuffled = [...tracks].sort(() => Math.random() - 0.5)
+      setQueue(shuffled, 0)
+      toggleShuffle()
+    }
+  }
+
+  const handleTrackClick = (track: Track) => {
+    if (currentTrack?.id === track.id) {
+      isPlaying ? pause() : resume()
+    } else {
+      play(track, release)
+      setQueue(tracks, tracks.findIndex(t => t.id === track.id))
+    }
+  }
+
+  return (
+    <div className="pt-20 md:pt-24">
+      {/* Back button */}
+      <div className="mx-auto max-w-7xl px-6 py-4">
+        <Link
+          href="/listen"
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to Library
+        </Link>
+      </div>
+
+      {/* Release Header */}
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end">
+          {/* Cover Art */}
+          <div className="flex-shrink-0">
+            <div className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-2xl bg-secondary shadow-2xl md:mx-0 md:w-64 lg:w-80">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Music className="h-20 w-20 text-muted-foreground/20" />
+              </div>
+            </div>
+          </div>
+
+          {/* Info */}
+          <div className="flex-1 pb-4">
+            <span className="text-sm font-medium uppercase tracking-wider text-accent">
+              {release.type}
+            </span>
+            <h1 className="mt-2 font-serif text-4xl font-bold italic sm:text-5xl lg:text-6xl">
+              {release.title}
+            </h1>
+            
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              <span className="font-medium text-foreground">Trey Trizzy</span>
+              <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
+              <span>{releaseDate}</span>
+              <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
+              <span>{tracks.length} tracks</span>
+              <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
+              <span>{formatDuration(totalDuration)}</span>
+            </div>
+
+            {release.description && (
+              <p className="mt-4 max-w-2xl text-muted-foreground leading-relaxed">
+                {release.description}
+              </p>
+            )}
+
+            {/* Actions */}
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button 
+                onClick={handlePlayAll}
+                size="lg"
+                className="rounded-full bg-foreground px-8 text-background hover:bg-foreground/90"
+              >
+                <Play className="mr-2 h-5 w-5" fill="currentColor" />
+                Play
+              </Button>
+              <Button 
+                onClick={handleShufflePlay}
+                variant="outline"
+                size="lg"
+                className="rounded-full border-border/50"
+              >
+                <Shuffle className="mr-2 h-5 w-5" />
+                Shuffle
+              </Button>
+              {release.streamingLinks.spotify && (
+                <Button 
+                  asChild 
+                  variant="outline"
+                  size="lg"
+                  className="rounded-full border-border/50"
+                >
+                  <a 
+                    href={release.streamingLinks.spotify} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink className="mr-2 h-4 w-4" />
+                    Stream
+                  </a>
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Track List */}
+      <div className="mx-auto max-w-7xl px-6 py-12">
+        {tracks.length > 0 ? (
+          <div className="rounded-xl bg-secondary/30">
+            {/* Header */}
+            <div className="flex items-center gap-4 border-b border-border/30 px-4 py-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <span className="w-8 text-center">#</span>
+              <span className="flex-1">Title</span>
+              <Clock className="h-4 w-4" />
+            </div>
+
+            {/* Tracks */}
+            <div className="divide-y divide-border/20">
+              {tracks.map((track, index) => {
+                const isCurrentTrack = currentTrack?.id === track.id
+                const isTrackPlaying = isCurrentTrack && isPlaying
+
+                return (
+                  <button
+                    key={track.id}
+                    onClick={() => handleTrackClick(track)}
+                    className={cn(
+                      'group flex w-full items-center gap-4 px-4 py-3 text-left transition-colors',
+                      'hover:bg-secondary/50',
+                      isCurrentTrack && 'bg-secondary/30'
+                    )}
+                  >
+                    {/* Track Number / Play Icon */}
+                    <div className="flex h-8 w-8 items-center justify-center">
+                      {isTrackPlaying ? (
+                        <Pause className="h-4 w-4 text-accent" fill="currentColor" />
+                      ) : (
+                        <>
+                          <span className={cn(
+                            'group-hover:hidden',
+                            isCurrentTrack ? 'text-accent' : 'text-muted-foreground'
+                          )}>
+                            {track.trackNumber}
+                          </span>
+                          <Play className="hidden h-4 w-4 group-hover:block" fill="currentColor" />
+                        </>
+                      )}
+                    </div>
+
+                    {/* Title */}
+                    <div className="min-w-0 flex-1">
+                      <p className={cn(
+                        'truncate font-medium',
+                        isCurrentTrack ? 'text-accent' : 'text-foreground'
+                      )}>
+                        {track.title}
+                      </p>
+                      <div className="flex items-center gap-2">
+                        {track.isExplicit && (
+                          <span className="rounded bg-muted px-1 py-0.5 text-[10px] font-medium uppercase text-muted-foreground">
+                            E
+                          </span>
+                        )}
+                        {track.isMembersOnly && (
+                          <span className="text-xs text-accent">Members Only</span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Duration */}
+                    <span className="text-sm text-muted-foreground">
+                      {formatDuration(track.duration)}
+                    </span>
+
+                    {/* More button */}
+                    <button 
+                      className="flex h-8 w-8 items-center justify-center opacity-0 transition-opacity group-hover:opacity-100"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        // TODO: Open track options menu
+                      }}
+                    >
+                      <MoreHorizontal className="h-5 w-5 text-muted-foreground" />
+                    </button>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        ) : (
+          <EmptyState
+            icon={Music}
+            title="Tracks Coming Soon"
+            description="This release is being prepared. Check back soon."
+          />
+        )}
+      </div>
+
+      {/* Streaming Links */}
+      {Object.entries(release.streamingLinks).some(([, url]) => url) && (
+        <div className="mx-auto max-w-7xl px-6 pb-12">
+          <h2 className="mb-4 text-sm font-medium uppercase tracking-wider text-muted-foreground">
+            Also Available On
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            {Object.entries(release.streamingLinks).map(([platform, url]) => {
+              if (!url) return null
+              return (
+                <a
+                  key={platform}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-medium transition-colors hover:bg-secondary/80"
+                >
+                  <Music className="h-4 w-4" />
+                  {platform.replace(/([A-Z])/g, ' $1').trim()}
+                  <ExternalLink className="h-3 w-3 text-muted-foreground" />
+                </a>
+              )
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

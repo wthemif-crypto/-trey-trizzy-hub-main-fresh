@@ -1,0 +1,239 @@
+'use client'
+
+import { usePlayer } from '@/contexts/player-context'
+import { formatDuration } from '@/lib/data'
+import { cn } from '@/lib/utils'
+import { 
+  Play, 
+  Pause, 
+  SkipBack, 
+  SkipForward, 
+  Volume2, 
+  VolumeX,
+  Maximize2,
+  Music
+} from 'lucide-react'
+import { useState, useRef, useEffect } from 'react'
+import { FullscreenPlayer } from './fullscreen-player'
+import { Slider } from '@/components/ui/slider'
+
+export function StickyPlayer() {
+  const {
+    currentTrack,
+    currentRelease,
+    isPlaying,
+    volume,
+    isMuted,
+    currentTime,
+    duration,
+    pause,
+    resume,
+    next,
+    previous,
+    setVolume,
+    toggleMute,
+    seek,
+  } = usePlayer()
+
+  const [fullscreenOpen, setFullscreenOpen] = useState(false)
+  const [localTime, setLocalTime] = useState(0)
+  const progressRef = useRef<HTMLDivElement>(null)
+  const audioRef = useRef<HTMLAudioElement>(null)
+
+  // Simulate playback progress
+  useEffect(() => {
+    if (!isPlaying || !currentTrack) return
+    
+    const interval = setInterval(() => {
+      setLocalTime(prev => {
+        const newTime = prev + 1
+        if (newTime >= duration) {
+          next()
+          return 0
+        }
+        return newTime
+      })
+    }, 1000)
+
+    return () => clearInterval(interval)
+  }, [isPlaying, currentTrack, duration, next])
+
+  // Reset local time when track changes
+  useEffect(() => {
+    setLocalTime(currentTime)
+  }, [currentTrack, currentTime])
+
+  if (!currentTrack) return null
+
+  const progress = duration > 0 ? (localTime / duration) * 100 : 0
+
+  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!progressRef.current) return
+    const rect = progressRef.current.getBoundingClientRect()
+    const clickX = e.clientX - rect.left
+    const percentage = clickX / rect.width
+    const newTime = Math.floor(percentage * duration)
+    seek(newTime)
+    setLocalTime(newTime)
+  }
+
+  return (
+    <>
+      {/* Desktop/Tablet Player */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 hidden md:block">
+        <div className="glass-strong border-t border-border/30">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="flex h-20 items-center gap-4">
+              {/* Track Info */}
+              <div className="flex min-w-0 flex-1 items-center gap-4">
+                <button
+                  onClick={() => setFullscreenOpen(true)}
+                  className="group relative flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-lg bg-secondary transition-all hover:scale-105"
+                >
+                  <Music className="h-6 w-6 text-muted-foreground" />
+                  <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-black/60 opacity-0 transition-opacity group-hover:opacity-100">
+                    <Maximize2 className="h-5 w-5" />
+                  </div>
+                </button>
+                <div className="min-w-0">
+                  <p className="truncate font-medium">{currentTrack.title}</p>
+                  <p className="truncate text-sm text-muted-foreground">
+                    {currentRelease?.title || 'Unknown Release'}
+                  </p>
+                </div>
+              </div>
+
+              {/* Controls */}
+              <div className="flex flex-col items-center gap-2">
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={previous}
+                    className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                    aria-label="Previous track"
+                  >
+                    <SkipBack className="h-5 w-5" />
+                  </button>
+                  <button
+                    onClick={isPlaying ? pause : resume}
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105"
+                    aria-label={isPlaying ? 'Pause' : 'Play'}
+                  >
+                    {isPlaying ? (
+                      <Pause className="h-5 w-5" fill="currentColor" />
+                    ) : (
+                      <Play className="h-5 w-5 translate-x-0.5" fill="currentColor" />
+                    )}
+                  </button>
+                  <button
+                    onClick={next}
+                    className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                    aria-label="Next track"
+                  >
+                    <SkipForward className="h-5 w-5" />
+                  </button>
+                </div>
+
+                {/* Progress Bar */}
+                <div className="flex w-80 items-center gap-2">
+                  <span className="w-10 text-right text-xs text-muted-foreground">
+                    {formatDuration(localTime)}
+                  </span>
+                  <div
+                    ref={progressRef}
+                    onClick={handleProgressClick}
+                    className="relative h-1 flex-1 cursor-pointer rounded-full bg-secondary"
+                  >
+                    <div
+                      className="absolute inset-y-0 left-0 rounded-full bg-foreground transition-all"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                  <span className="w-10 text-xs text-muted-foreground">
+                    {formatDuration(duration)}
+                  </span>
+                </div>
+              </div>
+
+              {/* Volume & Actions */}
+              <div className="flex flex-1 items-center justify-end gap-2">
+                <button
+                  onClick={toggleMute}
+                  className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                  aria-label={isMuted ? 'Unmute' : 'Mute'}
+                >
+                  {isMuted || volume === 0 ? (
+                    <VolumeX className="h-5 w-5" />
+                  ) : (
+                    <Volume2 className="h-5 w-5" />
+                  )}
+                </button>
+                <Slider
+                  value={[isMuted ? 0 : volume * 100]}
+                  onValueChange={([val]) => setVolume(val / 100)}
+                  max={100}
+                  step={1}
+                  className="w-24"
+                  aria-label="Volume"
+                />
+                <button
+                  onClick={() => setFullscreenOpen(true)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                  aria-label="Fullscreen player"
+                >
+                  <Maximize2 className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Mini Player */}
+      <div className="fixed bottom-16 left-0 right-0 z-40 px-4 pb-2 md:hidden">
+        <button
+          onClick={() => setFullscreenOpen(true)}
+          className="glass flex w-full items-center gap-3 rounded-xl p-3 transition-all active:scale-[0.98]"
+        >
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-secondary">
+            <Music className="h-4 w-4 text-muted-foreground" />
+          </div>
+          <div className="min-w-0 flex-1 text-left">
+            <p className="truncate text-sm font-medium">{currentTrack.title}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {currentRelease?.title || 'Unknown Release'}
+            </p>
+          </div>
+          <div
+            onClick={(e) => {
+              e.stopPropagation()
+              isPlaying ? pause() : resume()
+            }}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background"
+          >
+            {isPlaying ? (
+              <Pause className="h-4 w-4" fill="currentColor" />
+            ) : (
+              <Play className="h-4 w-4 translate-x-0.5" fill="currentColor" />
+            )}
+          </div>
+        </button>
+        
+        {/* Progress indicator */}
+        <div className="absolute bottom-2 left-7 right-7 h-0.5 overflow-hidden rounded-full bg-secondary">
+          <div
+            className="h-full bg-accent transition-all"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Fullscreen Player Modal */}
+      <FullscreenPlayer 
+        open={fullscreenOpen} 
+        onOpenChange={setFullscreenOpen}
+        localTime={localTime}
+        setLocalTime={setLocalTime}
+      />
+    </>
+  )
+}

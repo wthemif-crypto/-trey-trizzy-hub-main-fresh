@@ -1,0 +1,45 @@
+import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { getPostBySlug, posts } from '@/lib/data'
+import { PostContent } from '@/components/read/post-content'
+import { Footer } from '@/components/layout/footer'
+
+interface Props {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const post = getPostBySlug(slug)
+  
+  if (!post) {
+    return { title: 'Post Not Found' }
+  }
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+  }
+}
+
+export async function generateStaticParams() {
+  return posts.map((post) => ({
+    slug: post.slug,
+  }))
+}
+
+export default async function PostPage({ params }: Props) {
+  const { slug } = await params
+  const post = getPostBySlug(slug)
+  
+  if (!post) {
+    notFound()
+  }
+
+  return (
+    <>
+      <PostContent post={post} />
+      <Footer />
+    </>
+  )
+}

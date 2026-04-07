@@ -1,0 +1,75 @@
+'use client'
+
+import Link from 'next/link'
+import type { Video } from '@/types'
+import { formatDuration } from '@/lib/data'
+import { Play, Video as VideoIcon } from 'lucide-react'
+
+interface VideoGridProps {
+  videos: Video[]
+}
+
+export function VideoGrid({ videos }: VideoGridProps) {
+  return (
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {videos.map((video) => (
+        <VideoCard key={video.id} video={video} />
+      ))}
+    </div>
+  )
+}
+
+function VideoCard({ video }: { video: Video }) {
+  return (
+    <Link href={`/watch/${video.id}`} className="group">
+      <div className="relative aspect-video overflow-hidden rounded-xl bg-secondary transition-all group-hover:ring-2 group-hover:ring-accent/50">
+        {/* Thumbnail placeholder - connect to Vercel Blob or Mux */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <VideoIcon className="h-12 w-12 text-muted-foreground/20" />
+        </div>
+        
+        {/* Play overlay */}
+        <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all group-hover:bg-black/40">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100 group-hover:scale-100 scale-90">
+            <Play className="h-6 w-6 translate-x-0.5 text-white" fill="currentColor" />
+          </div>
+        </div>
+
+        {/* Duration badge */}
+        <div className="absolute right-3 bottom-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+          {formatDuration(video.duration)}
+        </div>
+
+        {/* Type badge */}
+        <div className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium capitalize text-white backdrop-blur-sm">
+          {video.type.replace('_', ' ')}
+        </div>
+
+        {/* Members only badge */}
+        {video.isMembersOnly && (
+          <div className="absolute right-3 top-3 rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground">
+            Members
+          </div>
+        )}
+      </div>
+      
+      <div className="mt-4">
+        <h3 className="font-semibold transition-colors group-hover:text-accent line-clamp-2">
+          {video.title}
+        </h3>
+        {video.description && (
+          <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
+            {video.description}
+          </p>
+        )}
+        <p className="mt-2 text-xs text-muted-foreground">
+          {new Date(video.releaseDate).toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'short',
+            day: 'numeric'
+          })}
+        </p>
+      </div>
+    </Link>
+  )
+}
