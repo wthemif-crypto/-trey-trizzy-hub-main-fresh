@@ -29,7 +29,7 @@ interface ContentShelfProps {
   mood?: string
 }
 
-export function ContentShelf({ title, subtitle, items, type, mood }: ContentShelfProps) {
+export function ContentShelf({ title, subtitle, items, type }: ContentShelfProps) {
   if (items.length === 0) return null
 
   return (
@@ -37,7 +37,7 @@ export function ContentShelf({ title, subtitle, items, type, mood }: ContentShel
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeader
           title={title}
-          subtitle={subtitle || mood}
+          subtitle={subtitle}
           action={{ 
             label: 'See All', 
             href: type === 'releases' ? '/listen' : '/watch' 

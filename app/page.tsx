@@ -14,6 +14,14 @@ export default function HomePage() {
   const memphisReleases = getReleasesByMood('Memphis Energy')
   const smoothReleases = getReleasesByMood('Smooth Vibes')
   
+  // Build shelves array with stable identities to avoid hydration mismatches
+  const shelves = [
+    { id: 'late-night', title: 'Late Night', subtitle: 'For the midnight hours', items: lateNightReleases, type: 'releases' as const, mood: 'Late Night' },
+    { id: 'memphis', title: 'Memphis Energy', subtitle: 'Raw and unfiltered', items: memphisReleases, type: 'releases' as const, mood: 'Memphis Energy' },
+    { id: 'videos', title: 'Visuals', subtitle: 'Watch', items: videos, type: 'videos' as const, mood: undefined },
+    { id: 'smooth', title: 'Smooth Vibes', subtitle: 'Easy listening', items: smoothReleases, type: 'releases' as const, mood: 'Smooth Vibes' },
+  ].filter(shelf => shelf.items.length > 0)
+  
   return (
     <>
       {/* Hero */}
@@ -25,46 +33,17 @@ export default function HomePage() {
       {/* Featured Video */}
       <FeaturedVideo />
       
-      {/* Music Shelves */}
-      {lateNightReleases.length > 0 && (
+      {/* Content Shelves - rendered from stable array */}
+      {shelves.map((shelf) => (
         <ContentShelf
-          title="Late Night"
-          subtitle="For the midnight hours"
-          items={lateNightReleases}
-          type="releases"
-          mood="Late Night"
+          key={shelf.id}
+          title={shelf.title}
+          subtitle={shelf.subtitle}
+          items={shelf.items}
+          type={shelf.type}
+          mood={shelf.mood}
         />
-      )}
-      
-      {memphisReleases.length > 0 && (
-        <ContentShelf
-          title="Memphis Energy"
-          subtitle="Raw and unfiltered"
-          items={memphisReleases}
-          type="releases"
-          mood="Memphis Energy"
-        />
-      )}
-      
-      {/* Video Shelf */}
-      {videos.length > 0 && (
-        <ContentShelf
-          title="Visuals"
-          subtitle="Watch"
-          items={videos}
-          type="videos"
-        />
-      )}
-      
-      {smoothReleases.length > 0 && (
-        <ContentShelf
-          title="Smooth Vibes"
-          subtitle="Easy listening"
-          items={smoothReleases}
-          type="releases"
-          mood="Smooth Vibes"
-        />
-      )}
+      ))}
       
       {/* Newsletter */}
       <NewsletterSection />
