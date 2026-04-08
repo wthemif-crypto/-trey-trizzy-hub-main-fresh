@@ -63,7 +63,7 @@ export function VideoHero({ video }: VideoHeroProps) {
               </span>
               <span className="text-muted-foreground/80 font-medium">{formatDuration(video.duration)}</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
-              <span className="text-muted-foreground/80">{new Date(video.releaseDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+              <time dateTime={video.releaseDate} className="text-muted-foreground/80" suppressHydrationWarning>{new Date(video.releaseDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</time>
             </div>
 
             {/* Description */}
