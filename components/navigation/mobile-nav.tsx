@@ -21,7 +21,7 @@ export function MobileNav() {
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden">
-      <div className="glass-strong safe-area-bottom">
+      <div className="glass-strong pb-[env(safe-area-inset-bottom,0)]">
         <div className="flex items-center justify-around px-2 py-2">
           {navItems.map((item) => {
             const Icon = item.icon
@@ -62,13 +62,6 @@ export function MobileNav() {
           })}
         </div>
       </div>
-      
-      {/* Safe area padding for notched devices */}
-      <style jsx>{`
-        .safe-area-bottom {
-          padding-bottom: env(safe-area-inset-bottom, 0);
-        }
-      `}</style>
     </nav>
   )
 }

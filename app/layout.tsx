@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { ThemeProvider } from '@/components/theme-provider'
 import { PlayerProvider } from '@/contexts/player-context'
 import { MobileNav } from '@/components/navigation/mobile-nav'
 import { DesktopNav } from '@/components/navigation/desktop-nav'
@@ -64,7 +65,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0a0a0f',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f8f8fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#1a1a24' },
+  ],
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -77,23 +81,30 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`} suppressHydrationWarning>
-        <PlayerProvider>
-          {/* Desktop Navigation */}
-          <DesktopNav />
-          
-          {/* Main Content */}
-          <main className="min-h-screen pb-32 md:pb-24">
-            {children}
-          </main>
-          
-          {/* Sticky Music Player */}
-          <StickyPlayer />
-          
-          {/* Mobile Bottom Navigation */}
-          <MobileNav />
-        </PlayerProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange={false}
+        >
+          <PlayerProvider>
+            {/* Desktop Navigation */}
+            <DesktopNav />
+            
+            {/* Main Content */}
+            <main className="min-h-screen pb-32 md:pb-24">
+              {children}
+            </main>
+            
+            {/* Sticky Music Player */}
+            <StickyPlayer />
+            
+            {/* Mobile Bottom Navigation */}
+            <MobileNav />
+          </PlayerProvider>
+        </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

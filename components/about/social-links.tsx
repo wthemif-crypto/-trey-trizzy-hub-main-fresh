@@ -50,9 +50,9 @@ export function SocialLinks({ socialLinks }: SocialLinksProps) {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-xl bg-secondary/30 p-5 transition-all hover:bg-secondary/50"
+                className="group glass-card flex items-center gap-4 rounded-xl p-5"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">

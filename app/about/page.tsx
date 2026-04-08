@@ -6,6 +6,7 @@ import { Discography } from '@/components/about/discography'
 import { PressKit } from '@/components/about/press-kit'
 import { ContactForm } from '@/components/about/contact-form'
 import { SocialLinks } from '@/components/about/social-links'
+import { SettingsSection } from '@/components/about/settings-section'
 import { Footer } from '@/components/layout/footer'
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function AboutPage() {
       <PressKit artist={artist} />
       <ContactForm />
       <SocialLinks socialLinks={artist.socialLinks} />
+      <SettingsSection />
       <Footer />
     </>
   )

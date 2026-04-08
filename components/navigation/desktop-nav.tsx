@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 import { Search, User } from 'lucide-react'
 import { useState } from 'react'
 import { SearchModal } from '@/components/search/search-modal'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 const navItems = [
   { label: 'Hub', href: '/' },
@@ -65,16 +66,17 @@ export function DesktopNav() {
 
               {/* Actions */}
               <div className="flex items-center gap-2">
+                <ThemeToggle />
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                  className="flex h-10 w-10 items-center justify-center rounded-full liquid-pill"
                   aria-label="Search"
                 >
                   <Search className="h-5 w-5" />
                 </button>
                 <Link
                   href="/fan-access"
-                  className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                  className="flex h-10 w-10 items-center justify-center rounded-full liquid-pill"
                   aria-label="Fan Access"
                 >
                   <User className="h-5 w-5" />
