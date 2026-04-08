@@ -3,14 +3,14 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
-import { Home, Headphones, Play, BookOpen, User, Image } from 'lucide-react'
+import { Home, Headphones, Play, User, Image, Info } from 'lucide-react'
 
 const navItems = [
   { label: 'Hub', href: '/', icon: Home },
   { label: 'Listen', href: '/listen', icon: Headphones },
   { label: 'Watch', href: '/watch', icon: Play },
   { label: 'Gallery', href: '/gallery', icon: Image },
-  { label: 'Profile', href: '/fan-access', icon: User },
+  { label: 'About', href: '/about', icon: Info },
 ]
 
 export function MobileNav() {
@@ -33,10 +33,10 @@ export function MobileNav() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'flex flex-col items-center gap-1 px-3 py-2 transition-all duration-300',
+                  'flex flex-col items-center gap-1 px-2 py-2 transition-all duration-300',
                   isActive 
                     ? 'text-foreground' 
-                    : 'text-muted-foreground'
+                    : 'text-foreground/60'
                 )}
               >
                 <div className={cn(

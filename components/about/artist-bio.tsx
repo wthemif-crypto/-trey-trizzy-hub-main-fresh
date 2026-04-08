@@ -1,86 +1,94 @@
 'use client'
 
+import { useRef } from 'react'
 import Image from 'next/image'
-import type { Artist } from '@/types'
-import { SectionHeader } from '@/components/ui/section-header'
+import { motion, useInView } from 'framer-motion'
 
-interface ArtistBioProps {
-  artist: Artist
-}
-
-const artistPhotos = [
-  {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg',
-    alt: 'Trey Trizzy on pyramid at sunset',
-  },
-  {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-55-18-kRB8X8mCH33RKSHxUQN9rK8rbT9TJ6.jpeg',
-    alt: 'Trey Trizzy cityscape portrait',
-  },
-  {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_9244.png-exErsXyvGUMv9bn2JKPPTnDjAiZmfE.jpeg',
-    alt: 'Trey Trizzy garden editorial',
-  },
+const storyParagraphs = [
+  "I'm Trey Trizzy. I'm not just here to make songs. I'm here to make people feel seen.",
+  "Everything about me started with expression. Before the polish, before the visuals, before the rollout ideas, there was just me, a voice, a vision, and a need to turn what I felt into something real. Music became the place where I could tell the truth, even when I didn't have the words in everyday life.",
+  "My journey has never been about taking the easy route. I've had to build my sound, my identity, and my confidence through trial, rejection, growth, and faith in what I know I'm meant to do. I've had moments where things clicked, moments where I went viral, moments where I felt overlooked, and moments where I had to remind myself that being chosen by the world means nothing if you haven't chosen yourself first.",
+  "That's a big part of who I am.",
+  "I create from a real place. Sometimes that looks like raw R&B. Sometimes it sounds vulnerable. Sometimes it feels sexy, spiritual, gritty, emotional, or victorious. But whatever lane I step into, it still has to feel like me. I never want to sound manufactured. I want the music to hit like a conversation you didn't know you needed.",
+  "A lot of what drives me is transformation. I know what it feels like to be underestimated. I know what it feels like to carry a big dream while still fighting through real life. I know what it feels like to want more for yourself, even when the road there looks unclear. That's why this is deeper than entertainment for me. Every release, every visual, every idea, every risk is part of proving that your story does not have to stay small just because your beginning was.",
+  "What I want people to see when they find me is this: I'm still becoming, and that's the beautiful part.",
+  "I'm an artist, but I'm also a builder. I care about the full experience. The music, the visuals, the storytelling, the world around the songs, the way people connect to what I create. I want my fans to feel like they're part of something alive. Not just watching from the outside, but growing with me in real time.",
+  "If you've ever felt overlooked, different, too deep, too ambitious, too emotional, too creative, or too ahead of your time, you'll probably understand me.",
+  "And if you've ever believed you were meant for more, even before you had proof, then you're already speaking my language.",
+  "This app is where fans can keep up with all things Trey Trizzy. The music. The journey. The visuals. The releases. The moments behind the moments. Not just who I am now, but where I'm headed next.",
+  "I'm not here by accident.",
+  "I'm building something real. And this is only the beginning.",
 ]
 
-export function ArtistBio({ artist }: ArtistBioProps) {
+export function ArtistBio() {
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true, margin: '-100px' })
+
   return (
-    <section className="px-6 py-16 md:py-24">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          title="The Story"
-          subtitle="About"
-        />
-        
-        {/* Photo Gallery */}
-        <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3">
-          {artistPhotos.map((photo, i) => (
-            <div 
-              key={i} 
-              className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-secondary"
+    <section className="relative px-6 py-20 md:py-32">
+      {/* Ambient glow */}
+      <div className="absolute left-1/4 top-1/4 -z-10 h-[500px] w-[500px] rounded-full bg-[var(--gold)] opacity-[0.03] blur-[120px]" />
+      
+      <div className="mx-auto max-w-4xl">
+        {/* Section title */}
+        <motion.div
+          ref={ref}
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-16 text-center"
+        >
+          <span className="text-sm uppercase tracking-[0.2em] text-[var(--gold)]">The Story</span>
+          <h2 className="mt-4 font-serif text-3xl font-bold italic md:text-4xl">The Journey</h2>
+        </motion.div>
+
+        {/* Feature image */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={isInView ? { opacity: 1, scale: 1 } : {}}
+          transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mb-16 aspect-[16/9] overflow-hidden rounded-2xl"
+        >
+          <Image
+            src="/images/trey-studio.jpeg"
+            alt="Trey Trizzy in the studio"
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 896px"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
+        </motion.div>
+
+        {/* Story paragraphs */}
+        <div className="space-y-8">
+          {storyParagraphs.map((paragraph, i) => (
+            <motion.p
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.3 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className={`text-lg leading-relaxed ${
+                i === 3 || i === 11 || i === 12
+                  ? 'font-serif text-xl font-medium italic text-foreground md:text-2xl'
+                  : 'text-foreground/80'
+              }`}
             >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 33vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
-            </div>
+              {paragraph}
+            </motion.p>
           ))}
         </div>
-        
-        <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-16">
-          <div className="prose prose-invert max-w-none">
-            {artist.bio.split('\n\n').map((paragraph, i) => (
-              <p key={i} className="text-lg text-foreground/80 leading-relaxed">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-          
-          <div className="space-y-8">
-            {/* Quick facts or timeline could go here */}
-            <div className="rounded-2xl bg-secondary/30 p-6">
-              <h3 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
-                For the Day Ones
-              </h3>
-              <p className="mt-4 font-serif text-xl font-bold italic">
-                &ldquo;Every fan who&apos;s been here from the start holds a special place. This journey wouldn&apos;t be possible without you.&rdquo;
-              </p>
-            </div>
-            
-            <div className="rounded-2xl bg-secondary/30 p-6">
-              <h3 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
-                The Mission
-              </h3>
-              <p className="mt-4 text-muted-foreground leading-relaxed">
-                Creating music that speaks to the soul. No filters, no pretense—just authentic expression through sound.
-              </p>
-            </div>
-          </div>
-        </div>
+
+        {/* Pull quote */}
+        <motion.blockquote
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="relative my-20 border-l-2 border-[var(--gold)] py-4 pl-8"
+        >
+          <p className="font-serif text-2xl font-bold italic leading-relaxed text-foreground md:text-3xl">
+            {"\"I'm not here by accident. I'm building something real.\""}
+          </p>
+        </motion.blockquote>
       </div>
     </section>
   )

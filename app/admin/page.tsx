@@ -60,15 +60,13 @@ export default async function AdminDashboard() {
 
   return (
     <div className="space-y-8 pb-20 md:pb-8">
-      {/* Welcome */}
       <div>
         <h2 className="text-2xl font-bold tracking-tight">Welcome back, {session.username}</h2>
         <p className="text-muted-foreground">
-          Here&apos;s an overview of your artist hub.
+          Here is an overview of your artist hub.
         </p>
       </div>
 
-      {/* Stats Grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon
@@ -93,7 +91,6 @@ export default async function AdminDashboard() {
         })}
       </div>
 
-      {/* Quick Actions */}
       <div>
         <h3 className="mb-4 text-lg font-semibold">Quick Actions</h3>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -115,9 +112,7 @@ export default async function AdminDashboard() {
         </div>
       </div>
 
-      {/* Recent Activity */}
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Recent Releases */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -151,7 +146,6 @@ export default async function AdminDashboard() {
           </CardContent>
         </Card>
 
-        {/* Recent Posts */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -188,7 +182,6 @@ export default async function AdminDashboard() {
         </Card>
       </div>
 
-      {/* Info Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card className="border-dashed">
           <CardHeader className="flex flex-row items-center gap-4">

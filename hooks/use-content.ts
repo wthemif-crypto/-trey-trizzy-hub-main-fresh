@@ -2,7 +2,7 @@
 
 import useSWR from 'swr'
 import { createClient } from '@/lib/supabase/client'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 
 export interface Content {
   id: string
@@ -12,7 +12,7 @@ export interface Content {
   url: string
   thumbnail_url: string | null
   is_premium: boolean
-  is_public: boolean
+  is_published: boolean
   metadata: Record<string, unknown>
   created_at: string
   updated_at: string
@@ -50,9 +50,15 @@ export function useContent(type?: 'video' | 'photo' | 'music') {
 export function useRealtimeContent(type?: 'video' | 'photo' | 'music') {
   const { content, isLoading, error, mutate } = useContent(type)
   const [realtimeContent, setRealtimeContent] = useState<Content[]>([])
+  const prevContentRef = useRef<string>('')
   
+  // Only update when content actually changes (compare by JSON string)
   useEffect(() => {
-    setRealtimeContent(content)
+    const contentStr = JSON.stringify(content)
+    if (contentStr !== prevContentRef.current) {
+      prevContentRef.current = contentStr
+      setRealtimeContent(content)
+    }
   }, [content])
 
   useEffect(() => {
@@ -73,7 +79,7 @@ export function useRealtimeContent(type?: 'video' | 'photo' | 'music') {
           // Handle different events
           if (payload.eventType === 'INSERT') {
             const newContent = payload.new as Content
-            if (newContent.is_public) {
+            if (newContent.is_published) {
               setRealtimeContent(prev => [newContent, ...prev])
             }
           } else if (payload.eventType === 'UPDATE') {
@@ -81,7 +87,7 @@ export function useRealtimeContent(type?: 'video' | 'photo' | 'music') {
             setRealtimeContent(prev => 
               prev.map(item => 
                 item.id === updatedContent.id ? updatedContent : item
-              ).filter(item => item.is_public)
+              ).filter(item => item.is_published)
             )
           } else if (payload.eventType === 'DELETE') {
             const deletedId = (payload.old as Content).id
