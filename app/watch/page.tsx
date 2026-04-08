@@ -3,6 +3,7 @@ import { videos, getFeaturedVideo } from '@/lib/data'
 import { VideoHero } from '@/components/watch/video-hero'
 import { VideoGrid } from '@/components/watch/video-grid'
 import { VideoFilters } from '@/components/watch/video-filters'
+import { DynamicVideoGrid } from '@/components/watch/dynamic-video-grid'
 import { Footer } from '@/components/layout/footer'
 import { Video } from 'lucide-react'
 import { EmptyState } from '@/components/ui/empty-state'
@@ -45,8 +46,15 @@ export default function WatchPage() {
         </div>
       </div>
 
-      {/* Content */}
-      <div className="mt-10 md:mt-14 py-12">
+      {/* Dynamic Content from Admin Uploads */}
+      <div className="mt-10 py-12">
+        <div className="mx-auto max-w-7xl px-6">
+          <DynamicVideoGrid />
+        </div>
+      </div>
+
+      {/* Static Content */}
+      <div className="py-12">
         <div className="mx-auto max-w-7xl px-6">
           {hasVideos ? (
             <VideoGrid videos={featuredVideo ? otherVideos : videos} />

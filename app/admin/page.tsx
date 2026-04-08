@@ -1,7 +1,9 @@
+import { redirect } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { releases, videos, posts, tracks } from '@/lib/data'
 import { Disc3, Video, FileText, Music, TrendingUp, Users, Clock, Zap } from 'lucide-react'
 import Link from 'next/link'
+import { getAdminSession } from '@/lib/admin-auth'
 
 const stats = [
   {
@@ -49,12 +51,18 @@ const quickActions = [
   { label: 'Site Settings', href: '/admin/settings', icon: Zap },
 ]
 
-export default function AdminDashboard() {
+export default async function AdminDashboard() {
+  const session = await getAdminSession()
+  
+  if (!session) {
+    redirect('/admin/login')
+  }
+
   return (
     <div className="space-y-8 pb-20 md:pb-8">
       {/* Welcome */}
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">Welcome back</h2>
+        <h2 className="text-2xl font-bold tracking-tight">Welcome back, {session.username}</h2>
         <p className="text-muted-foreground">
           Here&apos;s an overview of your artist hub.
         </p>

@@ -12,6 +12,7 @@ const navItems = [
   { label: 'Hub', href: '/' },
   { label: 'Listen', href: '/listen' },
   { label: 'Watch', href: '/watch' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Read', href: '/read' },
   { label: 'Merch', href: '/merch' },
   { label: 'About', href: '/about' },

@@ -1,9 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
-import { Bell, Menu, Search, Plus } from 'lucide-react'
+import { Bell, Menu, Search, Plus, LogOut } from 'lucide-react'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { AdminSidebarMobile } from './admin-sidebar-mobile'
 
@@ -11,6 +11,7 @@ const pageTitles: Record<string, string> = {
   '/admin': 'Dashboard',
   '/admin/releases': 'Releases',
   '/admin/videos': 'Videos',
+  '/admin/gallery': 'Gallery',
   '/admin/posts': 'Posts',
   '/admin/merch': 'Merch',
   '/admin/fans': 'Fans',
@@ -19,7 +20,14 @@ const pageTitles: Record<string, string> = {
 
 export function AdminHeader() {
   const pathname = usePathname()
+  const router = useRouter()
   const title = pageTitles[pathname || ''] || 'Admin'
+
+  const handleLogout = async () => {
+    await fetch('/api/admin/logout', { method: 'POST' })
+    router.push('/admin/login')
+    router.refresh()
+  }
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b border-border bg-card/80 px-4 backdrop-blur-sm md:px-6">
@@ -54,6 +62,15 @@ export function AdminHeader() {
         <Button size="sm" className="hidden gap-2 sm:flex">
           <Plus className="h-4 w-4" />
           New
+        </Button>
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          onClick={handleLogout}
+          className="text-muted-foreground hover:text-foreground"
+        >
+          <LogOut className="h-5 w-5" />
+          <span className="sr-only">Logout</span>
         </Button>
       </div>
     </header>
