@@ -80,6 +80,7 @@ export interface StreamingLinks {
   youtube?: string
   tidal?: string
   amazonMusic?: string
+  bandlab?: string
 }
 
 export interface Video {
