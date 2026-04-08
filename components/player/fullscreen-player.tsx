@@ -196,7 +196,7 @@ export function FullscreenPlayer({
         </div>
 
         {/* Volume */}
-        <div className="flex items-center justify-center gap-3 px-8 py-6 pb-safe">
+        <div className="flex items-center justify-center gap-3 px-8 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0))]">
           <button
             onClick={toggleMute}
             className="flex h-10 w-10 items-center justify-center text-muted-foreground"
@@ -245,11 +245,6 @@ export function FullscreenPlayer({
           </div>
         )}
 
-        <style jsx>{`
-          .pb-safe {
-            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0));
-          }
-        `}</style>
       </DialogContent>
     </Dialog>
   )
