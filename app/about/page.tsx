@@ -5,6 +5,7 @@ import { ArtistBio } from '@/components/about/artist-bio'
 import { AtAGlance } from '@/components/about/at-a-glance'
 import { AppPurpose } from '@/components/about/app-purpose'
 import { AboutClosing } from '@/components/about/about-closing'
+import { ContactSection } from '@/components/about/contact-section'
 import { Footer } from '@/components/layout/footer'
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function AboutPage() {
       <AtAGlance />
       <AppPurpose />
       <AboutClosing />
+      <ContactSection />
       <Footer />
     </>
   )

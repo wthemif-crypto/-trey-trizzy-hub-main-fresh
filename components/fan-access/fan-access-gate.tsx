@@ -13,15 +13,14 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
-  Loader2,
-  LogOut,
-  User
+  Loader2
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 import { createClient } from '@/lib/supabase/client'
+import { FanArea } from '@/components/fan-area/fan-area'
 import type { User as SupabaseUser } from '@supabase/supabase-js'
 
 const perks = [
@@ -136,86 +135,9 @@ export function FanAccessGate() {
     )
   }
 
-  // Show member dashboard if logged in
+  // Show fan area if logged in
   if (user) {
-    return (
-      <div className="relative min-h-[80vh] pt-20 md:pt-24">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg"
-            alt="Trey Trizzy exclusive members area"
-            fill
-            className="object-cover object-center"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/80" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-        </div>
-
-        <div className="relative mx-auto max-w-4xl px-6 py-12">
-          <div className="text-center">
-            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-accent/20 backdrop-blur-sm">
-              <User className="h-10 w-10 text-accent" />
-            </div>
-            
-            <h1 className="font-serif text-4xl font-bold italic sm:text-5xl">
-              Welcome Back
-            </h1>
-            
-            <p className="mt-4 text-lg text-muted-foreground">
-              {user.email}
-            </p>
-
-            {user.user_metadata?.full_name && (
-              <p className="mt-2 text-xl font-medium">
-                {user.user_metadata.full_name}
-              </p>
-            )}
-
-            {/* Member Stats */}
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {perks.map((perk) => (
-                <div
-                  key={perk.title}
-                  className="flex flex-col items-center gap-3 rounded-xl bg-secondary/30 p-6 backdrop-blur-sm"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary">
-                    <perk.icon className="h-6 w-6 text-accent" />
-                  </div>
-                  <div className="text-center">
-                    <h3 className="font-medium">{perk.title}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {perk.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Day Ones badge */}
-            <div className="mx-auto mt-10 flex max-w-md items-center gap-3 rounded-xl border border-accent/30 bg-accent/5 p-4">
-              <Star className="h-6 w-6 text-accent" />
-              <div className="text-left">
-                <p className="font-medium">You&apos;re a Day One</p>
-                <p className="text-sm text-muted-foreground">
-                  Thank you for being an early supporter
-                </p>
-              </div>
-            </div>
-
-            <Button
-              onClick={handleSignOut}
-              variant="outline"
-              className="mt-10 rounded-full"
-            >
-              <LogOut className="mr-2 h-4 w-4" />
-              Sign Out
-            </Button>
-          </div>
-        </div>
-      </div>
-    )
+    return <FanArea user={{ id: user.id, email: user.email || '' }} />
   }
 
   return (

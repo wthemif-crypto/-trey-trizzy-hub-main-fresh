@@ -4,6 +4,9 @@ import { releases, videos, posts, tracks } from '@/lib/data'
 import { Disc3, Video, FileText, Music, TrendingUp, Users, Clock, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { getAdminSession } from '@/lib/admin-auth'
+import { MessagesPanel } from '@/components/admin/messages-panel'
+import { FanMailPanel } from '@/components/admin/fan-mail-panel'
+import { FanPostsManager } from '@/components/admin/fan-posts-manager'
 
 const stats = [
   {
@@ -180,6 +183,21 @@ export default async function AdminDashboard() {
             </div>
           </CardContent>
         </Card>
+      </div>
+
+      {/* Messages & Fan Mail Section */}
+      <div>
+        <h3 className="mb-4 text-lg font-semibold">Inbox</h3>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <MessagesPanel />
+          <FanMailPanel />
+        </div>
+      </div>
+
+      {/* Fan Posts Management */}
+      <div>
+        <h3 className="mb-4 text-lg font-semibold">Fan Engagement</h3>
+        <FanPostsManager />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,12 +1,16 @@
 'use client'
 
+import { useState, useRef } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { siteSettings } from '@/lib/data'
-import { Play, Headphones, ArrowDown } from 'lucide-react'
+import { Play, Pause, Volume2, VolumeX, Headphones, ArrowDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export function HeroSection() {
+  const [isPlaying, setIsPlaying] = useState(true)
+  const [isMuted, setIsMuted] = useState(true)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
   const scrollToContent = () => {
     window.scrollTo({
       top: window.innerHeight * 0.85,
@@ -14,21 +18,59 @@ export function HeroSection() {
     })
   }
 
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause()
+      } else {
+        videoRef.current.play()
+      }
+      setIsPlaying(!isPlaying)
+    }
+  }
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted
+      setIsMuted(!isMuted)
+    }
+  }
+
   return (
     <section className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden">
-      {/* Hero Background Image */}
+      {/* Video Background */}
       <div className="absolute inset-0">
-        <Image
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/copy_945D8DF9-98B6-4CD4-B07F-704B74D9261A-kQP7HX46JsooTJG2la99TlHQxjXGGK.jpeg"
-          alt="Trey Trizzy - cinematic aerial shot over Memphis"
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="/videos/trey-oh-my.mp4" type="video/mp4" />
+        </video>
         {/* Dark overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-background/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/50 via-transparent to-background/50" />
+      </div>
+
+      {/* Video Controls */}
+      <div className="absolute bottom-24 md:bottom-32 right-4 md:right-8 z-20 flex gap-2">
+        <button
+          onClick={togglePlay}
+          className="w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-black/70 transition-colors"
+          aria-label={isPlaying ? "Pause video" : "Play video"}
+        >
+          {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
+        </button>
+        <button
+          onClick={toggleMute}
+          className="w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-black/70 transition-colors"
+          aria-label={isMuted ? "Unmute video" : "Mute video"}
+        >
+          {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+        </button>
       </div>
       
       {/* Animated glow orbs - premium positioning */}
@@ -40,7 +82,7 @@ export function HeroSection() {
         {/* Accent badge */}
         <div className="animate-fade-in mb-6">
           <span className="inline-block rounded-full border border-accent/40 bg-accent/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-accent">
-            ✦ Artist Hub
+            ✦ New Single Out Now
           </span>
         </div>
 
@@ -51,20 +93,28 @@ export function HeroSection() {
           </span>
         </h1>
         
-        {/* Tagline - elevated styling */}
+        {/* Single Title */}
         <p 
-          className="mx-auto mt-8 max-w-2xl text-xl leading-relaxed text-muted-foreground sm:text-2xl md:text-2xl animate-slide-up"
+          className="mx-auto mt-8 max-w-2xl text-3xl md:text-4xl font-bold text-accent animate-slide-up drop-shadow-lg"
           style={{ animationDelay: '0.1s' }}
         >
-          {siteSettings.heroSubheadline}
+          &quot;OH MY&quot;
         </p>
         
-        {/* Hero headline - accent focus */}
+        {/* Streaming platforms */}
         <p 
-          className="mt-6 text-sm font-medium uppercase tracking-[0.35em] text-accent/90 animate-slide-up glow-text"
+          className="mt-4 text-lg md:text-xl text-foreground/90 animate-slide-up"
+          style={{ animationDelay: '0.15s' }}
+        >
+          Single Out Now on All Streaming Platforms
+        </p>
+        
+        {/* Platform list */}
+        <p 
+          className="mt-3 text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground animate-slide-up"
           style={{ animationDelay: '0.2s' }}
         >
-          {siteSettings.heroHeadline}
+          Spotify • Apple Music • YouTube Music • Tidal • Amazon Music
         </p>
 
         {/* CTA Buttons - premium styling */}
