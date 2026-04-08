@@ -26,9 +26,9 @@ export function FanArea({ user }: FanAreaProps) {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pt-20 md:pt-24">
       {/* Header */}
-      <div className="border-b border-border/50 bg-card/30 backdrop-blur-sm sticky top-0 z-40">
+      <div className="border-b border-border/50 bg-card/30 backdrop-blur-sm sticky top-16 md:top-20 z-30">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
