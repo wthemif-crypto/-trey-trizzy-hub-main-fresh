@@ -2,7 +2,7 @@
 
 import useSWR from 'swr'
 import { createClient } from '@/lib/supabase/client'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 
 export interface Content {
   id: string
@@ -50,9 +50,15 @@ export function useContent(type?: 'video' | 'photo' | 'music') {
 export function useRealtimeContent(type?: 'video' | 'photo' | 'music') {
   const { content, isLoading, error, mutate } = useContent(type)
   const [realtimeContent, setRealtimeContent] = useState<Content[]>([])
+  const prevContentRef = useRef<string>('')
   
+  // Only update when content actually changes (compare by JSON string)
   useEffect(() => {
-    setRealtimeContent(content)
+    const contentStr = JSON.stringify(content)
+    if (contentStr !== prevContentRef.current) {
+      prevContentRef.current = contentStr
+      setRealtimeContent(content)
+    }
   }, [content])
 
   useEffect(() => {

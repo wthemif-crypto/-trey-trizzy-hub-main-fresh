@@ -12,7 +12,7 @@ export function AboutHero() {
   }, [])
 
   return (
-    <section className="relative min-h-[100svh] overflow-hidden">
+    <section className="relative -mt-14 min-h-[100svh] overflow-hidden md:mt-0">
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
@@ -29,7 +29,7 @@ export function AboutHero() {
       </div>
 
       {/* Content */}
-      <div className="relative flex min-h-[100svh] flex-col items-center justify-end px-6 pb-20 pt-32 text-center md:pb-28">
+      <div className="relative flex min-h-[100svh] flex-col items-center justify-end px-6 pb-20 pt-20 text-center md:pb-28 md:pt-32">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isLoaded ? { opacity: 1, y: 0 } : {}}
