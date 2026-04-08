@@ -78,11 +78,12 @@ function VideoCard({ video }: { video: Video }) {
             {video.description}
           </p>
         )}
-        <p className="mt-2 text-xs text-muted-foreground">
+        <p className="mt-2 text-xs text-muted-foreground" suppressHydrationWarning>
           {new Date(video.releaseDate).toLocaleDateString('en-US', { 
             year: 'numeric', 
             month: 'short',
-            day: 'numeric'
+            day: 'numeric',
+            timeZone: 'UTC'
           })}
         </p>
       </div>
