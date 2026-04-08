@@ -9,7 +9,7 @@ export interface DBContent {
   url: string
   thumbnail_url: string | null
   is_premium: boolean
-  is_public: boolean
+  is_published: boolean
   metadata: Record<string, unknown>
   created_at: string
   updated_at: string
@@ -24,7 +24,7 @@ export async function getPublicContent(type: 'video' | 'photo' | 'music'): Promi
       .from('content')
       .select('*')
       .eq('type', type)
-      .eq('is_public', true)
+      .eq('is_published', true)
       .order('created_at', { ascending: false })
     
     if (error) {
@@ -86,7 +86,7 @@ export async function getFeaturedContent(type: 'video' | 'photo' | 'music'): Pro
       .from('content')
       .select('*')
       .eq('type', type)
-      .eq('is_public', true)
+      .eq('is_published', true)
       .order('created_at', { ascending: false })
       .limit(1)
       .single()
@@ -112,7 +112,7 @@ export async function getPremiumContent(type: 'video' | 'photo' | 'music'): Prom
       .select('*')
       .eq('type', type)
       .eq('is_premium', true)
-      .eq('is_public', true)
+      .eq('is_published', true)
       .order('created_at', { ascending: false })
     
     if (error) {
@@ -136,7 +136,7 @@ export async function getContentCount(type: 'video' | 'photo' | 'music'): Promis
       .from('content')
       .select('*', { count: 'exact', head: true })
       .eq('type', type)
-      .eq('is_public', true)
+      .eq('is_published', true)
     
     if (error) {
       console.error('Error counting content:', error)
