@@ -51,7 +51,7 @@ const quickActions = [
   { label: 'Site Settings', href: '/admin/settings', icon: Zap },
 ]
 
-export default async function AdminDashboard() {
+export default async function AdminDashboardPage() {
   const session = await getAdminSession()
   
   if (!session) {
