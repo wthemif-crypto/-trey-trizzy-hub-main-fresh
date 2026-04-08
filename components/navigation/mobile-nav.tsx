@@ -11,7 +11,6 @@ const navItems = [
   { label: 'Watch', href: '/watch', icon: Play },
   { label: 'Gallery', href: '/gallery', icon: Image },
   { label: 'About', href: '/about', icon: Info },
-  { label: 'Profile', href: '/fan-access', icon: User },
 ]
 
 export function MobileNav() {
@@ -34,10 +33,10 @@ export function MobileNav() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'flex flex-col items-center gap-1 px-3 py-2 transition-all duration-300',
+                  'flex flex-col items-center gap-1 px-2 py-2 transition-all duration-300',
                   isActive 
                     ? 'text-foreground' 
-                    : 'text-muted-foreground'
+                    : 'text-foreground/60'
                 )}
               >
                 <div className={cn(
