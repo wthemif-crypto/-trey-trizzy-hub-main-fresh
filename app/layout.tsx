@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { PlayerProvider } from '@/contexts/player-context'
 import { MobileNav } from '@/components/navigation/mobile-nav'
 import { DesktopNav } from '@/components/navigation/desktop-nav'
+import { MobileHeader } from '@/components/navigation/mobile-header'
 import { StickyPlayer } from '@/components/player/sticky-player'
 import './globals.css'
 
@@ -93,8 +94,11 @@ export default function RootLayout({
             {/* Desktop Navigation */}
             <DesktopNav />
             
+            {/* Mobile Header */}
+            <MobileHeader />
+            
             {/* Main Content */}
-            <main className="min-h-screen pb-32 md:pb-24">
+            <main className="min-h-screen pt-14 pb-32 md:pt-0 md:pb-24">
               {children}
             </main>
             
