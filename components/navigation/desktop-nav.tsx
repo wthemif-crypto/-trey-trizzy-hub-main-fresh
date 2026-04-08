@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
-import { Search, User } from 'lucide-react'
+import { Search, User, Settings, LogIn } from 'lucide-react'
 import { useState } from 'react'
 import { SearchModal } from '@/components/search/search-modal'
 import { ThemeToggle } from '@/components/theme-toggle'
@@ -81,6 +81,20 @@ export function DesktopNav() {
                   aria-label="Fan Access"
                 >
                   <User className="h-5 w-5" />
+                </Link>
+                <Link
+                  href="/admin/login"
+                  className="flex h-10 w-10 items-center justify-center rounded-full liquid-pill"
+                  aria-label="Admin Login"
+                >
+                  <LogIn className="h-5 w-5" />
+                </Link>
+                <Link
+                  href="/admin"
+                  className="flex h-10 w-10 items-center justify-center rounded-full liquid-pill"
+                  aria-label="Admin Dashboard"
+                >
+                  <Settings className="h-5 w-5" />
                 </Link>
               </div>
             </div>

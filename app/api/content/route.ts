@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
         url,
         thumbnail_url,
         is_premium: is_premium || false,
-        is_public: is_public !== false,
+        is_published: is_public !== false,
         metadata: metadata || {},
       })
       .select()

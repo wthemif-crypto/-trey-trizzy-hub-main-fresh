@@ -12,7 +12,7 @@ export interface Content {
   url: string
   thumbnail_url: string | null
   is_premium: boolean
-  is_public: boolean
+  is_published: boolean
   metadata: Record<string, unknown>
   created_at: string
   updated_at: string
@@ -73,7 +73,7 @@ export function useRealtimeContent(type?: 'video' | 'photo' | 'music') {
           // Handle different events
           if (payload.eventType === 'INSERT') {
             const newContent = payload.new as Content
-            if (newContent.is_public) {
+            if (newContent.is_published) {
               setRealtimeContent(prev => [newContent, ...prev])
             }
           } else if (payload.eventType === 'UPDATE') {
@@ -81,7 +81,7 @@ export function useRealtimeContent(type?: 'video' | 'photo' | 'music') {
             setRealtimeContent(prev => 
               prev.map(item => 
                 item.id === updatedContent.id ? updatedContent : item
-              ).filter(item => item.is_public)
+              ).filter(item => item.is_published)
             )
           } else if (payload.eventType === 'DELETE') {
             const deletedId = (payload.old as Content).id
