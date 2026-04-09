@@ -1,16 +1,9 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { getFeaturedRelease } from '@/lib/data'
+import { getFeaturedRelease, RELEASE_COVER_ART } from '@/lib/data'
 import { Music, ExternalLink, Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SectionHeader } from '@/components/ui/section-header'
-
-// Map release IDs to cover art images
-const releaseCoverArt: Record<string, string> = {
-  '1': '/images/oh-my-cover.jpeg',
-  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg',
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg',
-}
 
 export function FeaturedRelease() {
   const release = getFeaturedRelease()

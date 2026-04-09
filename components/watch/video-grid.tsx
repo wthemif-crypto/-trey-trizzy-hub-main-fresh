@@ -3,15 +3,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Video } from '@/types'
-import { formatDuration } from '@/lib/data'
+import { formatDuration, VIDEO_DATA } from '@/lib/data'
 import { Play } from 'lucide-react'
-
-// Map video IDs to thumbnail images
-const videoThumbnails: Record<string, string> = {
-  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-38-34-uMslUibsgbVR8BbwBOgA4Hfr7kYGJm.jpeg', // Live performance
-  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-44-16-DsDLqDT7oC9UfFm4pwTmyvdvo2Z1cB.jpeg', // Studio session
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_19-02-2026-01-40-26-2uWMji0wfPFaZIYSMkPhts8Q1ov6Wa.jpeg', // Visualizer
-}
 
 interface VideoGridProps {
   videos: Video[]
@@ -28,7 +21,8 @@ export function VideoGrid({ videos }: VideoGridProps) {
 }
 
 function VideoCard({ video }: { video: Video }) {
-  const thumbnail = videoThumbnails[video.id]
+  const videoData = VIDEO_DATA[video.id]
+  const thumbnail = videoData?.thumbnail
   
   return (
     <Link href={`/watch/${video.id}`} className="group">

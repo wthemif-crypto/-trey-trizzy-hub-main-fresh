@@ -1,7 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import { usePlayer } from '@/contexts/player-context'
-import { formatDuration } from '@/lib/data'
+import { formatDuration, RELEASE_COVER_ART } from '@/lib/data'
 import { cn } from '@/lib/utils'
 import { 
   Play, 
@@ -66,6 +67,7 @@ export function StickyPlayer() {
   if (!currentTrack) return null
 
   const progress = duration > 0 ? (localTime / duration) * 100 : 0
+  const coverArt = currentRelease?.id ? RELEASE_COVER_ART[currentRelease.id] : undefined
 
   const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!progressRef.current) return
@@ -88,10 +90,20 @@ export function StickyPlayer() {
               <div className="flex min-w-0 flex-1 items-center gap-4">
                 <button
                   onClick={() => setFullscreenOpen(true)}
-                  className="group relative flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-lg bg-secondary/60 transition-all duration-300 hover:scale-110 hover:bg-secondary hover:shadow-md-dark"
+                  className="group relative flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-lg bg-secondary/60 overflow-hidden transition-all duration-300 hover:scale-110 hover:bg-secondary hover:shadow-md-dark"
                 >
-                  <Music className="h-6 w-6 text-muted-foreground/70 transition-all group-hover:text-foreground" />
-                  <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-black/0 opacity-0 transition-all duration-300 group-hover:opacity-100">
+                  {coverArt ? (
+                    <Image
+                      src={coverArt}
+                      alt={currentRelease?.title || 'Album art'}
+                      fill
+                      className="object-cover"
+                      sizes="56px"
+                    />
+                  ) : (
+                    <Music className="h-6 w-6 text-muted-foreground/70 transition-all group-hover:text-foreground" />
+                  )}
+                  <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-black/0 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:bg-black/40">
                     <Maximize2 className="h-5 w-5 text-accent" />
                   </div>
                 </button>
@@ -194,8 +206,18 @@ export function StickyPlayer() {
           onClick={() => setFullscreenOpen(true)}
           className="glass flex w-full items-center gap-3 rounded-2xl p-4 transition-all duration-200 active:scale-[0.98] hover:shadow-md-dark"
         >
-          <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-secondary/60">
-            <Music className="h-5 w-5 text-muted-foreground/70" />
+          <div className="relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-secondary/60 overflow-hidden">
+            {coverArt ? (
+              <Image
+                src={coverArt}
+                alt={currentRelease?.title || 'Album art'}
+                fill
+                className="object-cover"
+                sizes="48px"
+              />
+            ) : (
+              <Music className="h-5 w-5 text-muted-foreground/70" />
+            )}
           </div>
           <div className="min-w-0 flex-1 text-left">
             <p className="truncate text-sm font-medium">{currentTrack.title}</p>

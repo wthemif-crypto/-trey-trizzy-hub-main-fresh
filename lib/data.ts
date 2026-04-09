@@ -16,6 +16,28 @@ import type {
 // Static date to avoid hydration mismatches between server and client
 const STATIC_DATE = new Date('2024-01-01T00:00:00.000Z')
 
+// Centralized cover art mapping - single source of truth for all artwork
+export const RELEASE_COVER_ART: Record<string, string> = {
+  '1': '/images/oh-my-cover.jpeg', // Oh My single cover
+  '2': '/images/grandmas-cover.jpeg', // Grandma's single cover
+  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg', // Golden Hour
+}
+
+// YouTube video thumbnails (auto-generated from video ID)
+export const getYouTubeThumbnail = (videoId: string) => `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
+
+// Centralized video data with YouTube metadata
+export const VIDEO_DATA: Record<string, { youtubeId: string; thumbnail: string }> = {
+  '1': { youtubeId: 'hLl7q_DGgZQ', thumbnail: getYouTubeThumbnail('hLl7q_DGgZQ') },
+  '2': { youtubeId: 'ape_krPeemQ', thumbnail: getYouTubeThumbnail('ape_krPeemQ') },
+  '3': { youtubeId: 'Zvs3m4tEEUE', thumbnail: getYouTubeThumbnail('Zvs3m4tEEUE') },
+}
+
+// Helper to get release cover art
+export function getReleaseCoverArt(releaseId: string): string | undefined {
+  return RELEASE_COVER_ART[releaseId]
+}
+
 export const artist: Artist = {
   id: '1',
   name: 'Trey Trizzy',
@@ -177,49 +199,47 @@ export const tracks: Track[] = [
   },
 ]
 
-// Sample videos
+// Sample videos - Updated with actual YouTube content
 export const videos: Video[] = [
   {
     id: '1',
-    title: 'Late Night Drive (Official Video)',
-    description: 'The official music video for Late Night Drive.',
+    title: 'Trey Trizzy - Genre Roulette: Part 3 (Official Music Video)',
+    description: 'Part 3 is officially out and we took it to a whole new level. Watch the whole way through—who do y\'all think is waiting for me in the parking lot at the end? We really poured everything into this visual. We went from a house party straight into a whole movie with the choreography and the global vibes.',
     type: 'music_video',
-    duration: 234,
-    releaseDate: new Date('2024-06-20T00:00:00.000Z'),
+    duration: 209, // 3:29
+    releaseDate: new Date('2026-03-22T00:00:00.000Z'),
     isFeatured: true,
     isPublic: true,
     isMembersOnly: false,
-    relatedReleaseId: '1',
-    tags: ['official', 'music video'],
+    tags: ['official', 'music video', 'genre roulette'],
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
   {
     id: '2',
-    title: 'Studio Session',
-    description: 'Behind the scenes of the Midnight Confessions sessions.',
-    type: 'behind_the_scenes',
-    duration: 480,
-    releaseDate: new Date('2024-06-25T00:00:00.000Z'),
+    title: 'Trey Trizzy - Treasured (Official Music Video)',
+    description: 'The official music video for "Treasured" by Trey Trizzy. Real love is staying down until you both come up. We went from the bus stop in the rain to flying private, but the feeling never changed. This visual is dedicated to the day ones who saw the vision before the diamonds.',
+    type: 'music_video',
+    duration: 258, // 4:18
+    releaseDate: new Date('2026-02-02T00:00:00.000Z'),
     isFeatured: false,
     isPublic: true,
     isMembersOnly: false,
-    tags: ['behind the scenes', 'studio'],
+    tags: ['official', 'music video', 'treasured'],
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
   {
     id: '3',
-    title: "Grandma's (Visualizer)",
-    description: "Visual experience for Grandma's.",
-    type: 'visualizer',
-    duration: 210,
-    releaseDate: new Date('2024-08-05T00:00:00.000Z'),
+    title: 'Trey Trizzy - BOX (Official Music Video)',
+    description: '"Welcome to the burden of being chosen." Official Music Video for "BOX" by Trey Trizzy. This isn\'t just a music video; it\'s a confession. "BOX" explores the double meaning of being "Sold Out"—the glory of the packed stadium versus the emptiness of a sold-out soul.',
+    type: 'music_video',
+    duration: 321, // 5:21
+    releaseDate: new Date('2026-01-09T00:00:00.000Z'),
     isFeatured: false,
     isPublic: true,
     isMembersOnly: false,
-    relatedReleaseId: '2',
-    tags: ['visualizer'],
+    tags: ['official', 'music video', 'box'],
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },

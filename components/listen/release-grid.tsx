@@ -4,14 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Release, Track } from '@/types'
 import { Play } from 'lucide-react'
-import { formatDuration } from '@/lib/data'
-
-// Map release IDs to cover art images
-const releaseCoverArt: Record<string, string> = {
-  '1': '/images/oh-my-cover.jpeg', // Oh My single cover
-  '2': '/images/grandmas-cover.jpeg', // Grandma's single cover
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg', // Golden Hour - pyramid shot
-}
+import { formatDuration, RELEASE_COVER_ART } from '@/lib/data'
 
 interface ReleaseGridProps {
   releases: (Release & { tracks: Track[] })[]
@@ -30,7 +23,7 @@ export function ReleaseGrid({ releases }: ReleaseGridProps) {
 function ReleaseCard({ release }: { release: Release & { tracks: Track[] } }) {
   const totalDuration = release.tracks.reduce((acc, t) => acc + t.duration, 0)
   const releaseYear = new Date(release.releaseDate).getFullYear()
-  const coverArt = releaseCoverArt[release.id]
+  const coverArt = RELEASE_COVER_ART[release.id]
 
   return (
     <Link href={`/listen/${release.id}`} className="group">

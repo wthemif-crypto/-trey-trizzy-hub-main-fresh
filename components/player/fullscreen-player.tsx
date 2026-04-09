@@ -1,7 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import { usePlayer } from '@/contexts/player-context'
-import { formatDuration } from '@/lib/data'
+import { formatDuration, RELEASE_COVER_ART } from '@/lib/data'
 import { cn } from '@/lib/utils'
 import { 
   Play, 
@@ -58,6 +59,7 @@ export function FullscreenPlayer({
   if (!currentTrack) return null
 
   const progress = duration > 0 ? (localTime / duration) * 100 : 0
+  const coverArt = currentRelease?.id ? RELEASE_COVER_ART[currentRelease.id] : undefined
 
   const handleProgressChange = (value: number[]) => {
     const newTime = Math.floor((value[0] / 100) * duration)
@@ -103,10 +105,20 @@ export function FullscreenPlayer({
         {/* Album Art */}
         <div className="flex flex-1 items-center justify-center px-8 py-4">
           <div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-secondary shadow-2xl">
-            {/* Placeholder for album art - connect to Vercel Blob */}
-            <div className="flex h-full w-full items-center justify-center">
-              <Music className="h-24 w-24 text-muted-foreground/30" />
-            </div>
+            {coverArt ? (
+              <Image
+                src={coverArt}
+                alt={currentRelease?.title || 'Album art'}
+                fill
+                className="object-cover"
+                sizes="384px"
+                priority
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center">
+                <Music className="h-24 w-24 text-muted-foreground/30" />
+              </div>
+            )}
             {/* Glow effect */}
             <div className="absolute inset-0 rounded-2xl ring-1 ring-white/10" />
           </div>
