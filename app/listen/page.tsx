@@ -5,6 +5,7 @@ import { ReleaseFilters } from '@/components/listen/release-filters'
 import { Footer } from '@/components/layout/footer'
 import { Music } from 'lucide-react'
 import { EmptyState } from '@/components/ui/empty-state'
+import { PromoCallout } from '@/components/promo/promo-callout'
 
 export const metadata: Metadata = {
   title: 'Listen',
@@ -28,6 +29,13 @@ export default async function ListenPage() {
               Stream the latest releases and discover the full catalog of premium music.
             </p>
           </div>
+        </div>
+      </div>
+
+      {/* Promo Callout - TEMPORARY */}
+      <div className="mt-8 md:mt-12">
+        <div className="mx-auto max-w-7xl px-6">
+          <PromoCallout variant="compact" />
         </div>
       </div>
 

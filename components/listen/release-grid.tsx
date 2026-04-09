@@ -2,15 +2,9 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import type { DbRelease } from '@/lib/data-service'
-import { Play, Music } from 'lucide-react'
-
-function formatDuration(seconds: number | null): string {
-  if (!seconds) return '0:00'
-  const mins = Math.floor(seconds / 60)
-  const secs = seconds % 60
-  return `${mins}:${secs.toString().padStart(2, '0')}`
-}
+import type { Release, Track } from '@/types'
+import { Play } from 'lucide-react'
+import { formatDuration, RELEASE_COVER_ART } from '@/lib/data'
 
 interface ReleaseGridProps {
   releases: DbRelease[]
@@ -26,11 +20,10 @@ export function ReleaseGrid({ releases }: ReleaseGridProps) {
   )
 }
 
-function ReleaseCard({ release }: { release: DbRelease }) {
-  const tracks = release.tracks || []
-  const totalDuration = tracks.reduce((acc, t) => acc + (t.duration || 0), 0)
-  const releaseYear = new Date(release.release_date).getFullYear()
-  const coverArt = release.cover_art_url
+function ReleaseCard({ release }: { release: Release & { tracks: Track[] } }) {
+  const totalDuration = release.tracks.reduce((acc, t) => acc + t.duration, 0)
+  const releaseYear = new Date(release.releaseDate).getFullYear()
+  const coverArt = RELEASE_COVER_ART[release.id]
 
   return (
     <Link href={`/listen/${release.id}`} className="group">
@@ -39,7 +32,7 @@ function ReleaseCard({ release }: { release: DbRelease }) {
         {coverArt ? (
           <Image
             src={coverArt}
-            alt={`${release.title} cover art`}
+            alt={`${release.title} single cover by Trey Trizzy`}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"

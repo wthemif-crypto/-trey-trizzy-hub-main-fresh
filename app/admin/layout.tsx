@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
 import { AdminSidebar } from '@/components/admin/admin-sidebar'
 import { AdminHeader } from '@/components/admin/admin-header'
+import { getAdminSession } from '@/lib/admin-auth'
 
 export const metadata: Metadata = {
   title: {
@@ -20,23 +20,29 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode
 }) {
-  const supabase = await createClient()
-  
-  const { data: { user } } = await supabase.auth.getUser()
-  
-  if (!user) {
-    redirect('/auth/admin')
-  }
-  
-  // Check if user is an admin
-  const { data: adminUser } = await supabase
-    .from('admin_users')
-    .select('id, role')
-    .eq('user_id', user.id)
-    .single()
-  
-  if (!adminUser) {
-    redirect('/auth/admin')
+  const session = await getAdminSession()
+
+  // Allow access to login page without auth
+  // For other admin pages, redirect to login if not authenticated
+  // Note: We check the path in the page itself for the login page
+
+  return (
+    <AdminLayoutContent session={session}>
+      {children}
+    </AdminLayoutContent>
+  )
+}
+
+function AdminLayoutContent({
+  children,
+  session,
+}: {
+  children: React.ReactNode
+  session: { id: string; username: string } | null
+}) {
+  // If user is not logged in, show a minimal layout for the login page
+  if (!session) {
+    return <>{children}</>
   }
 
   return (

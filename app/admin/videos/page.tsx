@@ -1,30 +1,72 @@
-import Link from 'next/link'
-import Image from 'next/image'
+'use client'
+
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { createClient } from '@/lib/supabase/server'
-import { Plus, Video, MoreHorizontal, Pencil, Trash2, Star, ExternalLink } from 'lucide-react'
+import { Plus, Video, MoreHorizontal, Pencil, Trash2, Star, Eye, EyeOff, Loader2, Lock } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { DeleteVideoButton } from '@/components/admin/delete-video-button'
+import { UploadDialog } from '@/components/admin/upload-dialog'
 
-function formatDuration(seconds: number): string {
-  const mins = Math.floor(seconds / 60)
-  const secs = seconds % 60
-  return `${mins}:${secs.toString().padStart(2, '0')}`
+interface ContentItem {
+  id: string
+  title: string
+  description: string | null
+  type: string
+  url: string
+  thumbnail_url: string | null
+  is_premium: boolean
+  is_public: boolean
+  metadata: Record<string, unknown>
+  created_at: string
+  updated_at: string
 }
 
-export default async function VideosAdmin() {
-  const supabase = await createClient()
-  
-  const { data: videos } = await supabase
-    .from('videos')
-    .select('*')
-    .order('release_date', { ascending: false })
+export default function VideosAdmin() {
+  const router = useRouter()
+  const [videos, setVideos] = useState<ContentItem[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [uploadOpen, setUploadOpen] = useState(false)
+
+  const fetchVideos = async () => {
+    try {
+      const response = await fetch('/api/content?type=video')
+      const data = await response.json()
+      setVideos(data.content || [])
+    } catch (error) {
+      console.error('Failed to fetch videos:', error)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchVideos()
+  }, [])
+
+  const handleDelete = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this video?')) return
+
+    try {
+      await fetch(`/api/content?id=${id}`, { method: 'DELETE' })
+      fetchVideos()
+    } catch (error) {
+      console.error('Failed to delete video:', error)
+    }
+  }
+
+  const formatFileSize = (bytes: number) => {
+    if (!bytes) return ''
+    const k = 1024
+    const sizes = ['Bytes', 'KB', 'MB', 'GB']
+    const i = Math.floor(Math.log(bytes) / Math.log(k))
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i]
+  }
 
   return (
     <div className="space-y-6 pb-20 md:pb-8">
@@ -34,13 +76,19 @@ export default async function VideosAdmin() {
           <h2 className="text-2xl font-bold tracking-tight">Videos</h2>
           <p className="text-muted-foreground">Manage your video content</p>
         </div>
-        <Link href="/admin/videos/new">
-          <Button className="gap-2">
-            <Plus className="h-4 w-4" />
-            Add Video
-          </Button>
-        </Link>
+        <Button className="gap-2" onClick={() => setUploadOpen(true)}>
+          <Plus className="h-4 w-4" />
+          Upload Video
+        </Button>
       </div>
+
+      {/* Upload Dialog */}
+      <UploadDialog
+        open={uploadOpen}
+        onOpenChange={setUploadOpen}
+        type="video"
+        onSuccess={fetchVideos}
+      />
 
       {/* Videos List */}
       <Card>
@@ -51,108 +99,100 @@ export default async function VideosAdmin() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="divide-y divide-border">
-            {videos?.map((video) => (
-              <div key={video.id} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
-                {/* Thumbnail */}
-                <div className="relative h-16 w-24 flex-shrink-0 overflow-hidden rounded-lg bg-secondary">
-                  {video.thumbnail_url ? (
-                    <Image
-                      src={video.thumbnail_url}
-                      alt={video.title}
-                      fill
-                      className="object-cover"
-                      sizes="96px"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center">
+          {isLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+            </div>
+          ) : (
+            <div className="divide-y divide-border">
+              {videos.map((video) => (
+                <div key={video.id} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
+                  {/* Thumbnail */}
+                  <div className="flex h-16 w-24 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-secondary">
+                    {video.thumbnail_url ? (
+                      <img
+                        src={video.thumbnail_url}
+                        alt={video.title}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
                       <Video className="h-6 w-6 text-muted-foreground" />
+                    )}
+                  </div>
+                  
+                  {/* Info */}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <h3 className="truncate font-medium">{video.title}</h3>
+                      {video.is_premium && (
+                        <Lock className="h-4 w-4 text-accent" />
+                      )}
                     </div>
-                  )}
-                </div>
-                
-                {/* Info */}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <h3 className="truncate font-medium">{video.title}</h3>
-                    {video.is_featured && (
-                      <Star className="h-4 w-4 fill-accent text-accent" />
-                    )}
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                      <span>{formatFileSize((video.metadata?.size as number) || 0)}</span>
+                      <span className="text-border">|</span>
+                      <span>{new Date(video.created_at).toLocaleDateString()}</span>
+                    </div>
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                    <span className="capitalize">{video.type?.replace('_', ' ') || 'Video'}</span>
-                    {video.duration > 0 && (
-                      <>
-                        <span className="text-border">|</span>
-                        <span>{formatDuration(video.duration)}</span>
-                      </>
-                    )}
-                    <span className="text-border">|</span>
-                    <span>{new Date(video.release_date).toLocaleDateString()}</span>
-                  </div>
-                </div>
 
-                {/* Visibility Badge */}
-                <div className="hidden sm:flex sm:items-center sm:gap-2">
-                  {video.is_members_only && (
-                    <span className="rounded-full bg-purple-500/10 px-2 py-1 text-xs font-medium text-purple-500">
-                      Members Only
+                  {/* Visibility Badge */}
+                  <div className="hidden sm:flex sm:items-center sm:gap-2">
+                    {video.is_premium && (
+                      <span className="rounded-full bg-purple-500/10 px-2 py-1 text-xs font-medium text-purple-500">
+                        Premium
+                      </span>
+                    )}
+                    <span className={`rounded-full px-2 py-1 text-xs font-medium ${
+                      video.is_public 
+                        ? 'bg-emerald-500/10 text-emerald-500' 
+                        : 'bg-amber-500/10 text-amber-500'
+                    }`}>
+                      {video.is_public ? 'Published' : 'Draft'}
                     </span>
-                  )}
-                  <span className={`rounded-full px-2 py-1 text-xs font-medium ${
-                    video.is_public 
-                      ? 'bg-emerald-500/10 text-emerald-500' 
-                      : 'bg-amber-500/10 text-amber-500'
-                  }`}>
-                    {video.is_public ? 'Published' : 'Draft'}
-                  </span>
-                </div>
+                  </div>
 
-                {/* Actions */}
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                      <MoreHorizontal className="h-5 w-5" />
-                      <span className="sr-only">Actions</span>
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem asChild>
-                      <Link href={`/admin/videos/${video.id}`}>
-                        <Pencil className="mr-2 h-4 w-4" />
-                        Edit
-                      </Link>
-                    </DropdownMenuItem>
-                    {video.youtube_url && (
+                  {/* Actions */}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon">
+                        <MoreHorizontal className="h-5 w-5" />
+                        <span className="sr-only">Actions</span>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
                       <DropdownMenuItem asChild>
-                        <a href={video.youtube_url} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="mr-2 h-4 w-4" />
-                          View on YouTube
+                        <a href={video.url} target="_blank" rel="noopener noreferrer">
+                          <Eye className="mr-2 h-4 w-4" />
+                          View
                         </a>
                       </DropdownMenuItem>
-                    )}
-                    <DeleteVideoButton videoId={video.id} videoTitle={video.title} />
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            ))}
-            
-            {(!videos || videos.length === 0) && (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <Video className="mb-4 h-12 w-12 text-muted-foreground/30" />
-                <h3 className="font-medium">No videos yet</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Add your first video to get started
-                </p>
-                <Link href="/admin/videos/new">
-                  <Button className="mt-4 gap-2">
+                      <DropdownMenuItem
+                        className="text-destructive"
+                        onClick={() => handleDelete(video.id)}
+                      >
+                        <Trash2 className="mr-2 h-4 w-4" />
+                        Delete
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+              ))}
+              
+              {videos.length === 0 && !isLoading && (
+                <div className="flex flex-col items-center justify-center py-12 text-center">
+                  <Video className="mb-4 h-12 w-12 text-muted-foreground/30" />
+                  <h3 className="font-medium">No videos yet</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Upload your first video to get started
+                  </p>
+                  <Button className="mt-4 gap-2" onClick={() => setUploadOpen(true)}>
                     <Plus className="h-4 w-4" />
-                    Add Video
+                    Upload Video
                   </Button>
-                </Link>
-              </div>
-            )}
-          </div>
+                </div>
+              )}
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

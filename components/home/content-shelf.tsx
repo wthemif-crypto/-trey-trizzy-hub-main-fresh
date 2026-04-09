@@ -2,14 +2,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { DbRelease, DbVideo } from '@/lib/data-service'
 import { Music, Play, Video as VideoIcon } from 'lucide-react'
+import { formatDuration, RELEASE_COVER_ART, VIDEO_DATA } from '@/lib/data'
 import { SectionHeader } from '@/components/ui/section-header'
-
-function formatDuration(seconds: number | null): string {
-  if (!seconds) return '0:00'
-  const mins = Math.floor(seconds / 60)
-  const secs = seconds % 60
-  return `${mins}:${secs.toString().padStart(2, '0')}`
-}
 
 interface ContentShelfProps {
   title: string
@@ -56,8 +50,8 @@ export function ContentShelf({ title, subtitle, items, type }: ContentShelfProps
   )
 }
 
-function ReleaseCard({ release }: { release: DbRelease }) {
-  const coverArt = release.cover_art_url
+function ReleaseCard({ release }: { release: Release }) {
+  const coverArt = RELEASE_COVER_ART[release.id]
   
   return (
     <div className="w-40 sm:w-48 group cursor-pointer">
@@ -97,8 +91,9 @@ function ReleaseCard({ release }: { release: DbRelease }) {
   )
 }
 
-function VideoCard({ video }: { video: DbVideo }) {
-  const thumbnail = video.thumbnail_url
+function VideoCard({ video }: { video: Video }) {
+  const videoData = VIDEO_DATA[video.id]
+  const thumbnail = videoData?.thumbnail
   
   return (
     <div className="w-64 sm:w-72 group cursor-pointer">

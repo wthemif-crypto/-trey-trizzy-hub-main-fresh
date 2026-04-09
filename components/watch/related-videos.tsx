@@ -1,8 +1,9 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Video } from '@/types'
-import { formatDuration } from '@/lib/data'
+import { formatDuration, VIDEO_DATA } from '@/lib/data'
 import { Play, Video as VideoIcon } from 'lucide-react'
 import { SectionHeader } from '@/components/ui/section-header'
 
@@ -22,12 +23,26 @@ export function RelatedVideos({ videos }: RelatedVideosProps) {
       />
       
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {videos.map((video) => (
+        {videos.map((video) => {
+          const videoData = VIDEO_DATA[video.id]
+          const thumbnail = videoData?.thumbnail
+          
+          return (
           <Link key={video.id} href={`/watch/${video.id}`} className="group">
             <div className="relative aspect-video overflow-hidden rounded-lg bg-secondary transition-all group-hover:ring-2 group-hover:ring-accent/50">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <VideoIcon className="h-8 w-8 text-muted-foreground/20" />
-              </div>
+              {thumbnail ? (
+                <Image
+                  src={thumbnail}
+                  alt={video.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <VideoIcon className="h-8 w-8 text-muted-foreground/20" />
+                </div>
+              )}
               
               <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all group-hover:bg-black/40">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100">
@@ -49,7 +64,7 @@ export function RelatedVideos({ videos }: RelatedVideosProps) {
               </p>
             </div>
           </Link>
-        ))}
+        )})}
       </div>
     </section>
   )

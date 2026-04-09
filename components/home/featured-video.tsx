@@ -1,37 +1,14 @@
 import Link from 'next/link'
-import Image from 'next/image'
-import { getFeaturedVideo } from '@/lib/data-service'
-import { Video, Play } from 'lucide-react'
+import { Video } from 'lucide-react'
 import { SectionHeader } from '@/components/ui/section-header'
 
-function formatDuration(seconds: number | null): string {
-  if (!seconds) return '0:00'
-  const mins = Math.floor(seconds / 60)
-  const secs = seconds % 60
-  return `${mins}:${secs.toString().padStart(2, '0')}`
+// Featured YouTube video configuration
+const FEATURED_VIDEO = {
+  youtubeId: '73jYZV-8t4c',
+  title: 'Genre Roulette: Parts 1 & 2 (Achy Breaky Heart + Somebody That I Used to Know)',
 }
 
-export async function FeaturedVideo() {
-  const video = await getFeaturedVideo()
-  const thumbnailUrl = video?.thumbnail_url
-
-  if (!video) {
-    return (
-      <section className="px-6 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            title="Featured Video"
-            subtitle="Watch"
-          />
-          <div className="mt-10 flex aspect-video flex-col items-center justify-center rounded-2xl border border-dashed border-border/30 bg-secondary/20 text-center ring-1 ring-border/10">
-            <Video className="mb-4 h-12 w-12 text-muted-foreground/15" />
-            <p className="text-sm font-medium text-muted-foreground/60">New visuals coming soon</p>
-          </div>
-        </div>
-      </section>
-    )
-  }
-
+export function FeaturedVideo() {
   return (
     <section className="px-6 py-20 md:py-28">
       <div className="mx-auto max-w-7xl">
@@ -41,58 +18,28 @@ export async function FeaturedVideo() {
           action={{ label: 'View All', href: '/watch' }}
         />
         
-        <Link 
-          href={`/watch/${video.id}`}
-          className="group mt-10 block md:mt-14"
-        >
-          <div className="relative aspect-video overflow-hidden rounded-2xl bg-secondary shadow-xl-dark ring-1 ring-border/20 transition-all duration-300 hover:ring-accent/30">
-            {/* Video thumbnail */}
-            {thumbnailUrl ? (
-              <Image
-                src={thumbnailUrl}
-                alt={video.title}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="100vw"
-                priority
-              />
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
-                <Video className="h-20 w-20 text-muted-foreground/10" />
-              </div>
-            )}
-            
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-all duration-300 group-hover:from-black/95 group-hover:via-black/40" />
-            
-            {/* Play button */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-white/30 bg-white/10 backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:border-white/60 group-hover:bg-white/20 group-hover:shadow-lg">
-                <Play className="h-8 w-8 translate-x-0.5 text-white transition-transform group-hover:scale-110" fill="currentColor" />
-              </div>
-            </div>
-
-            {/* Duration badge */}
-            <div className="absolute right-4 top-4 rounded-full bg-black/70 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
-              {formatDuration(video.duration)}
-            </div>
-
-            {/* Info */}
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-8 md:p-10 transition-all duration-300 group-hover:from-black/90">
-              <span className="inline-block rounded-full bg-accent/20 border border-accent/30 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-accent/90">
-                {video.type.replace('_', ' ')}
-              </span>
-              <h3 className="mt-4 font-serif text-3xl font-bold italic leading-tight text-white sm:text-4xl md:text-5xl text-balance">
-                {video.title}
-              </h3>
-              {video.description && (
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75 line-clamp-2">
-                  {video.description}
-                </p>
-              )}
-            </div>
+        <div className="mt-10 md:mt-14">
+          {/* Embedded YouTube Player */}
+          <div className="relative aspect-video overflow-hidden rounded-2xl bg-secondary shadow-xl-dark ring-1 ring-border/20">
+            <iframe
+              src={`https://www.youtube.com/embed/${FEATURED_VIDEO.youtubeId}?rel=0`}
+              title={FEATURED_VIDEO.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="absolute inset-0 w-full h-full"
+            />
           </div>
-        </Link>
+          
+          {/* Video Title */}
+          <div className="mt-6">
+            <span className="inline-block rounded-full bg-accent/20 border border-accent/30 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-accent/90">
+              Featured Video
+            </span>
+            <h3 className="mt-3 font-serif text-2xl font-bold italic leading-tight sm:text-3xl md:text-4xl text-balance">
+              {FEATURED_VIDEO.title}
+            </h3>
+          </div>
+        </div>
       </div>
     </section>
   )

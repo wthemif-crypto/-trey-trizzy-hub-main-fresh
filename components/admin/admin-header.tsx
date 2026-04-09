@@ -1,9 +1,9 @@
 'use client'
 
+import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
-import { Menu, LogOut, User } from 'lucide-react'
+import { Bell, Menu, Search, Plus, LogOut } from 'lucide-react'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { AdminSidebarMobile } from './admin-sidebar-mobile'
 import {
@@ -20,6 +20,7 @@ const pageTitles: Record<string, string> = {
   '/admin': 'Dashboard',
   '/admin/releases': 'Releases',
   '/admin/videos': 'Videos',
+  '/admin/gallery': 'Gallery',
   '/admin/posts': 'Posts',
   '/admin/shows': 'Shows',
   '/admin/media': 'Media Library',
@@ -36,8 +37,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
   const title = pageTitles[pathname || ''] || 'Admin'
 
   const handleLogout = async () => {
-    const supabase = createClient()
-    await supabase.auth.signOut()
+    await fetch('/api/admin/logout', { method: 'POST' })
     router.push('/admin/login')
     router.refresh()
   }
@@ -62,32 +62,30 @@ export function AdminHeader({ user }: AdminHeaderProps) {
         <h1 className="text-xl font-semibold">{title}</h1>
       </div>
 
-      {/* User Menu */}
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="sm" className="gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/20">
-              <User className="h-4 w-4" />
-            </div>
-            <span className="hidden text-sm sm:inline-block">
-              {user.email?.split('@')[0]}
-            </span>
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-56">
-          <DropdownMenuLabel>
-            <div className="flex flex-col space-y-1">
-              <p className="text-sm font-medium">Admin Account</p>
-              <p className="text-xs text-muted-foreground">{user.email}</p>
-            </div>
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={handleLogout} className="text-destructive">
-            <LogOut className="mr-2 h-4 w-4" />
-            Log out
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      {/* Actions */}
+      <div className="flex items-center gap-2">
+        <Button variant="ghost" size="icon" className="hidden sm:flex">
+          <Search className="h-5 w-5" />
+          <span className="sr-only">Search</span>
+        </Button>
+        <Button variant="ghost" size="icon">
+          <Bell className="h-5 w-5" />
+          <span className="sr-only">Notifications</span>
+        </Button>
+        <Button size="sm" className="hidden gap-2 sm:flex">
+          <Plus className="h-4 w-4" />
+          New
+        </Button>
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          onClick={handleLogout}
+          className="text-muted-foreground hover:text-foreground"
+        >
+          <LogOut className="h-5 w-5" />
+          <span className="sr-only">Logout</span>
+        </Button>
+      </div>
     </header>
   )
 }

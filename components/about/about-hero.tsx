@@ -1,73 +1,70 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import type { Artist } from '@/types'
-import { MapPin } from 'lucide-react'
+import { motion } from 'framer-motion'
 
-interface AboutHeroProps {
-  artist: Artist
-}
+export function AboutHero() {
+  const [isLoaded, setIsLoaded] = useState(false)
 
-export function AboutHero({ artist }: AboutHeroProps) {
+  useEffect(() => {
+    setIsLoaded(true)
+  }, [])
+
   return (
-    <section className="relative min-h-[60vh] pt-16 md:pt-0">
-      {/* Background */}
-      <div className="absolute inset-0 bg-secondary">
+    <section className="relative -mt-14 min-h-[100svh] overflow-hidden md:mt-0">
+      {/* Background Image */}
+      <div className="absolute inset-0">
         <Image
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_9316-yKeMOHzZYixYHOGEVuEWQRcwT2QkO1.jpeg"
-          alt="Trey Trizzy - desert editorial portrait"
+          src="/images/trey-rooftop.jpeg"
+          alt="Trey Trizzy on rooftop with city skyline"
           fill
           priority
-          className="object-cover object-top"
+          className="object-cover object-center"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
+        {/* Cinematic gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-background/40" />
       </div>
 
       {/* Content */}
-      <div className="relative flex min-h-[60vh] items-end pb-12 md:pb-16">
-        <div className="mx-auto w-full max-w-7xl px-6">
-          <div className="flex flex-col items-center text-center md:flex-row md:items-end md:text-left">
-            {/* Profile Image */}
-            <div className="relative mb-6 md:mb-0 md:mr-8">
-              <div className="h-40 w-40 overflow-hidden rounded-full bg-secondary/80 shadow-2xl ring-4 ring-background md:h-48 md:w-48">
-                <Image
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_23-03-2026-18-31-14-BqJnorHShoN1ySQKNNBXhpLScXCAg7.jpeg"
-                  alt="Trey Trizzy portrait"
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 768px) 160px, 192px"
-                />
-              </div>
-            </div>
+      <div className="relative flex min-h-[100svh] flex-col items-center justify-end px-6 pb-20 pt-20 text-center md:pb-28 md:pt-32">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isLoaded ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-4xl"
+        >
+          {/* Main headline */}
+          <h1 className="font-serif text-4xl font-bold italic leading-tight tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl">
+            More than an artist.{' '}
+            <span className="text-[var(--gold)]">A story still unfolding.</span>
+          </h1>
 
-            {/* Info */}
-            <div className="flex-1">
-              <h1 className="font-serif text-4xl font-bold italic sm:text-5xl md:text-6xl">
-                {artist.stageName}
-              </h1>
-              
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-muted-foreground md:justify-start">
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4" />
-                  <span>{artist.location}</span>
-                </div>
-                <span className="hidden h-1 w-1 rounded-full bg-muted-foreground/50 md:block" />
-                <div className="flex flex-wrap items-center gap-2">
-                  {artist.genres.map((genre, i) => (
-                    <span key={genre}>
-                      {genre}{i < artist.genres.length - 1 ? ' /' : ''}
-                    </span>
-                  ))}
-                </div>
-              </div>
+          {/* Subheadline */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={isLoaded ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80 md:text-xl"
+          >
+            {"I'm Trey Trizzy, an independent artist turning real life, real pain, real growth, and real confidence into music people can feel."}
+          </motion.p>
+        </motion.div>
 
-              <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground md:mx-0">
-                {artist.shortBio}
-              </p>
-            </div>
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={isLoaded ? { opacity: 1 } : {}}
+          transition={{ duration: 1, delay: 1 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        >
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-xs uppercase tracking-widest text-muted-foreground">Scroll</span>
+            <div className="h-12 w-px bg-gradient-to-b from-[var(--gold)] to-transparent" />
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

@@ -2,23 +2,18 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import type { DbVideo } from '@/lib/data-service'
-import { Play, Video as VideoIcon } from 'lucide-react'
+import type { Video } from '@/types'
+import { formatDuration, VIDEO_DATA } from '@/lib/data'
+import { Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-
-function formatDuration(seconds: number | null): string {
-  if (!seconds) return '0:00'
-  const mins = Math.floor(seconds / 60)
-  const secs = seconds % 60
-  return `${mins}:${secs.toString().padStart(2, '0')}`
-}
 
 interface VideoHeroProps {
   video: DbVideo
 }
 
 export function VideoHero({ video }: VideoHeroProps) {
-  const thumbnail = video.thumbnail_url
+  const videoData = VIDEO_DATA[video.id]
+  const thumbnail = videoData?.thumbnail
   
   return (
     <section className="relative min-h-[70vh] pt-16 md:pt-0">
@@ -66,9 +61,7 @@ export function VideoHero({ video }: VideoHeroProps) {
               </span>
               <span className="text-muted-foreground/80 font-medium">{formatDuration(video.duration)}</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
-              <span className="text-muted-foreground/80">
-                {new Date(video.release_date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-              </span>
+              <time dateTime={video.releaseDate} className="text-muted-foreground/80" suppressHydrationWarning>{new Date(video.releaseDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</time>
             </div>
 
             {/* Description */}

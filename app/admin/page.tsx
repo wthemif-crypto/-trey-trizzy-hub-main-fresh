@@ -1,8 +1,51 @@
+import { redirect } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { createClient } from '@/lib/supabase/server'
 import { Disc3, Video, FileText, Music, TrendingUp, Users, Clock, Zap, Calendar, Plus } from 'lucide-react'
 import Link from 'next/link'
-import Image from 'next/image'
+import { getAdminSession } from '@/lib/admin-auth'
+import { MessagesPanel } from '@/components/admin/messages-panel'
+import { FanMailPanel } from '@/components/admin/fan-mail-panel'
+import { FanPostsManager } from '@/components/admin/fan-posts-manager'
+
+const stats = [
+  {
+    title: 'Releases',
+    value: releases.length.toString(),
+    description: 'Total releases',
+    icon: Disc3,
+    href: '/admin/releases',
+    color: 'text-blue-500',
+    bgColor: 'bg-blue-500/10',
+  },
+  {
+    title: 'Tracks',
+    value: tracks.length.toString(),
+    description: 'Total tracks',
+    icon: Music,
+    href: '/admin/releases',
+    color: 'text-emerald-500',
+    bgColor: 'bg-emerald-500/10',
+  },
+  {
+    title: 'Videos',
+    value: videos.length.toString(),
+    description: 'Total videos',
+    icon: Video,
+    href: '/admin/videos',
+    color: 'text-purple-500',
+    bgColor: 'bg-purple-500/10',
+  },
+  {
+    title: 'Posts',
+    value: posts.length.toString(),
+    description: 'Blog posts',
+    icon: FileText,
+    href: '/admin/posts',
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-500/10',
+  },
+]
 
 const quickActions = [
   { label: 'Add Release', href: '/admin/releases/new', icon: Disc3 },
@@ -12,72 +55,21 @@ const quickActions = [
 ]
 
 export default async function AdminDashboard() {
-  const supabase = await createClient()
+  const session = await getAdminSession()
   
-  // Fetch counts from database
-  const [releasesRes, tracksRes, videosRes, postsRes, showsRes] = await Promise.all([
-    supabase.from('releases').select('id', { count: 'exact', head: true }),
-    supabase.from('tracks').select('id', { count: 'exact', head: true }),
-    supabase.from('videos').select('id', { count: 'exact', head: true }),
-    supabase.from('posts').select('id', { count: 'exact', head: true }),
-    supabase.from('shows').select('id', { count: 'exact', head: true }),
-  ])
-  
-  // Fetch recent items
-  const [recentReleases, recentPosts] = await Promise.all([
-    supabase.from('releases').select('*').order('created_at', { ascending: false }).limit(3),
-    supabase.from('posts').select('*').order('created_at', { ascending: false }).limit(3),
-  ])
+  if (!session) {
+    redirect('/admin/login')
+  }
 
-  const stats = [
-    {
-      title: 'Releases',
-      value: (releasesRes.count || 0).toString(),
-      description: 'Total releases',
-      icon: Disc3,
-      href: '/admin/releases',
-      color: 'text-blue-500',
-      bgColor: 'bg-blue-500/10',
-    },
-    {
-      title: 'Tracks',
-      value: (tracksRes.count || 0).toString(),
-      description: 'Total tracks',
-      icon: Music,
-      href: '/admin/releases',
-      color: 'text-emerald-500',
-      bgColor: 'bg-emerald-500/10',
-    },
-    {
-      title: 'Videos',
-      value: (videosRes.count || 0).toString(),
-      description: 'Total videos',
-      icon: Video,
-      href: '/admin/videos',
-      color: 'text-purple-500',
-      bgColor: 'bg-purple-500/10',
-    },
-    {
-      title: 'Posts',
-      value: (postsRes.count || 0).toString(),
-      description: 'Blog posts',
-      icon: FileText,
-      href: '/admin/posts',
-      color: 'text-amber-500',
-      bgColor: 'bg-amber-500/10',
-    },
-  ]
   return (
     <div className="space-y-8 pb-20 md:pb-8">
-      {/* Welcome */}
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">Welcome back</h2>
+        <h2 className="text-2xl font-bold tracking-tight">Welcome back, {session.username}</h2>
         <p className="text-muted-foreground">
-          Here&apos;s an overview of your artist hub.
+          Here is an overview of your artist hub.
         </p>
       </div>
 
-      {/* Stats Grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon
@@ -102,7 +94,6 @@ export default async function AdminDashboard() {
         })}
       </div>
 
-      {/* Quick Actions */}
       <div>
         <h3 className="mb-4 text-lg font-semibold">Quick Actions</h3>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -124,9 +115,7 @@ export default async function AdminDashboard() {
         </div>
       </div>
 
-      {/* Recent Activity */}
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Recent Releases */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -167,7 +156,6 @@ export default async function AdminDashboard() {
           </CardContent>
         </Card>
 
-        {/* Recent Posts */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -205,7 +193,21 @@ export default async function AdminDashboard() {
         </Card>
       </div>
 
-      {/* Info Cards */}
+      {/* Messages & Fan Mail Section */}
+      <div>
+        <h3 className="mb-4 text-lg font-semibold">Inbox</h3>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <MessagesPanel />
+          <FanMailPanel />
+        </div>
+      </div>
+
+      {/* Fan Posts Management */}
+      <div>
+        <h3 className="mb-4 text-lg font-semibold">Fan Engagement</h3>
+        <FanPostsManager />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card className="border-dashed">
           <CardHeader className="flex flex-row items-center gap-4">

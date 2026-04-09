@@ -2,15 +2,9 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import type { DbVideo } from '@/lib/data-service'
-import { Play, Video as VideoIcon } from 'lucide-react'
-
-function formatDuration(seconds: number | null): string {
-  if (!seconds) return '0:00'
-  const mins = Math.floor(seconds / 60)
-  const secs = seconds % 60
-  return `${mins}:${secs.toString().padStart(2, '0')}`
-}
+import type { Video } from '@/types'
+import { formatDuration, VIDEO_DATA } from '@/lib/data'
+import { Play } from 'lucide-react'
 
 interface VideoGridProps {
   videos: DbVideo[]
@@ -26,8 +20,9 @@ export function VideoGrid({ videos }: VideoGridProps) {
   )
 }
 
-function VideoCard({ video }: { video: DbVideo }) {
-  const thumbnail = video.thumbnail_url
+function VideoCard({ video }: { video: Video }) {
+  const videoData = VIDEO_DATA[video.id]
+  const thumbnail = videoData?.thumbnail
   
   return (
     <Link href={`/watch/${video.id}`} className="group">
@@ -74,11 +69,12 @@ function VideoCard({ video }: { video: DbVideo }) {
             {video.description}
           </p>
         )}
-        <p className="mt-2 text-xs text-muted-foreground">
-          {new Date(video.release_date).toLocaleDateString('en-US', { 
+        <p className="mt-2 text-xs text-muted-foreground" suppressHydrationWarning>
+          {new Date(video.releaseDate).toLocaleDateString('en-US', { 
             year: 'numeric', 
             month: 'short',
-            day: 'numeric'
+            day: 'numeric',
+            timeZone: 'UTC'
           })}
         </p>
       </div>

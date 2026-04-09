@@ -1,7 +1,11 @@
 'use client'
 
-import { createContext, useContext, useState, useCallback, type ReactNode } from 'react'
+import { createContext, useContext, useState, useCallback, useEffect, useRef, type ReactNode } from 'react'
 import type { Track, Release, PlayerState } from '@/types'
+import { getTrackAudioUrl } from '@/lib/data'
+import { createClient } from '@/lib/supabase/client'
+
+export type AudioPlaybackState = 'idle' | 'loading' | 'playing' | 'paused' | 'error' | 'no-audio' | 'requires-auth'
 
 interface PlayerContextType extends PlayerState {
   play: (track: Track, release?: Release) => void
@@ -17,6 +21,10 @@ interface PlayerContextType extends PlayerState {
   addToQueue: (track: Track) => void
   clearQueue: () => void
   setQueue: (tracks: Track[], startIndex?: number) => void
+  // Audio state
+  audioState: AudioPlaybackState
+  isAuthenticated: boolean
+  checkAuth: () => Promise<boolean>
 }
 
 const defaultState: PlayerState = {
@@ -36,26 +44,139 @@ const PlayerContext = createContext<PlayerContextType | undefined>(undefined)
 
 export function PlayerProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<PlayerState>(defaultState)
+  const [audioState, setAudioState] = useState<AudioPlaybackState>('idle')
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  const play = useCallback((track: Track, release?: Release) => {
+  // Check authentication status
+  const checkAuth = useCallback(async (): Promise<boolean> => {
+    try {
+      const supabase = createClient()
+      const { data: { user }, error } = await supabase.auth.getUser()
+      
+      if (error || !user) {
+        setIsAuthenticated(false)
+        return false
+      }
+      
+      setIsAuthenticated(true)
+      return true
+    } catch {
+      setIsAuthenticated(false)
+      return false
+    }
+  }, [])
+
+  // Check auth on mount and set up audio element
+  useEffect(() => {
+    checkAuth()
+    
+    // Initialize audio element
+    if (typeof window !== 'undefined' && !audioRef.current) {
+      audioRef.current = new Audio()
+      audioRef.current.preload = 'metadata'
+      
+      audioRef.current.addEventListener('loadstart', () => setAudioState('loading'))
+      audioRef.current.addEventListener('canplay', () => setAudioState('paused'))
+      audioRef.current.addEventListener('playing', () => setAudioState('playing'))
+      audioRef.current.addEventListener('pause', () => {
+        if (audioRef.current && !audioRef.current.ended) {
+          setAudioState('paused')
+        }
+      })
+      audioRef.current.addEventListener('ended', () => {
+        setAudioState('idle')
+        // Auto-play next track
+      })
+      audioRef.current.addEventListener('error', () => setAudioState('error'))
+      audioRef.current.addEventListener('timeupdate', () => {
+        if (audioRef.current) {
+          setState(prev => ({ ...prev, currentTime: audioRef.current!.currentTime }))
+        }
+      })
+      audioRef.current.addEventListener('loadedmetadata', () => {
+        if (audioRef.current) {
+          setState(prev => ({ ...prev, duration: audioRef.current!.duration }))
+        }
+      })
+    }
+    
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause()
+        audioRef.current.src = ''
+      }
+    }
+  }, [checkAuth])
+
+  // Sync volume with audio element
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = state.isMuted ? 0 : state.volume
+    }
+  }, [state.volume, state.isMuted])
+
+  const play = useCallback(async (track: Track, release?: Release) => {
     setState(prev => ({
       ...prev,
       currentTrack: track,
       currentRelease: release || prev.currentRelease,
-      isPlaying: true,
       currentTime: 0,
       duration: track.duration,
     }))
-    // TODO: Connect to actual audio playback
-    // Audio element will be controlled in the player component
-  }, [])
+    
+    // Check auth before playing
+    const authed = await checkAuth()
+    
+    if (!authed) {
+      setAudioState('requires-auth')
+      setState(prev => ({ ...prev, isPlaying: false }))
+      return
+    }
+    
+    // Get the audio URL
+    const audioUrl = getTrackAudioUrl(track.id)
+    
+    if (!audioUrl) {
+      setAudioState('no-audio')
+      setState(prev => ({ ...prev, isPlaying: false }))
+      return
+    }
+    
+    if (!audioRef.current) return
+    
+    try {
+      setAudioState('loading')
+      audioRef.current.src = audioUrl
+      await audioRef.current.play()
+      setState(prev => ({ ...prev, isPlaying: true }))
+    } catch (err) {
+      console.error('[v0] Audio playback error:', err)
+      setAudioState('error')
+      setState(prev => ({ ...prev, isPlaying: false }))
+    }
+  }, [checkAuth])
 
   const pause = useCallback(() => {
+    if (audioRef.current) {
+      audioRef.current.pause()
+    }
     setState(prev => ({ ...prev, isPlaying: false }))
   }, [])
 
-  const resume = useCallback(() => {
-    setState(prev => ({ ...prev, isPlaying: true }))
+  const resume = useCallback(async () => {
+    if (audioRef.current && audioRef.current.src) {
+      try {
+        await audioRef.current.play()
+        setState(prev => ({ ...prev, isPlaying: true }))
+      } catch (err) {
+        console.error('[v0] Audio resume error:', err)
+        setAudioState('error')
+      }
+    } else {
+      // No audio loaded, just update state for simulated playback
+      setState(prev => ({ ...prev, isPlaying: true }))
+    }
   }, [])
 
   const next = useCallback(() => {
@@ -109,7 +230,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const setVolume = useCallback((volume: number) => {
-    setState(prev => ({ ...prev, volume: Math.max(0, Math.min(1, volume)), isMuted: false }))
+    const clampedVolume = Math.max(0, Math.min(1, volume))
+    if (audioRef.current) {
+      audioRef.current.volume = clampedVolume
+    }
+    setState(prev => ({ ...prev, volume: clampedVolume, isMuted: false }))
   }, [])
 
   const toggleMute = useCallback(() => {
@@ -137,6 +262,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const seek = useCallback((time: number) => {
+    if (audioRef.current && audioRef.current.src) {
+      audioRef.current.currentTime = time
+    }
     setState(prev => ({ ...prev, currentTime: Math.max(0, Math.min(time, prev.duration)) }))
   }, [])
 
@@ -177,6 +305,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         addToQueue,
         clearQueue,
         setQueue,
+        audioState,
+        isAuthenticated,
+        checkAuth,
       }}
     >
       {children}

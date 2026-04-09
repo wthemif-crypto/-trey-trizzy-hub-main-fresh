@@ -6,7 +6,8 @@ import { NewsletterSection } from '@/components/home/newsletter-section'
 import { MerchTeaser } from '@/components/home/merch-teaser'
 import { QuoteBlock } from '@/components/home/quote-block'
 import { Footer } from '@/components/layout/footer'
-import { getReleases, getVideos } from '@/lib/data-service'
+import { PromoCallout } from '@/components/promo/promo-callout'
+import { releases, videos, getReleasesByMood } from '@/lib/data'
 
 export default async function HomePage() {
   // Fetch data from database
@@ -44,7 +45,14 @@ export default async function HomePage() {
       {/* Featured Video */}
       <FeaturedVideo />
       
-      {/* Content Shelves */}
+      {/* Promotional Callout - TEMPORARY */}
+      <section className="py-8 md:py-12 px-4 md:px-8">
+        <div className="container mx-auto max-w-4xl">
+          <PromoCallout variant="full" />
+        </div>
+      </section>
+      
+      {/* Content Shelves - rendered from stable array */}
       {shelves.map((shelf) => (
         <ContentShelf
           key={shelf.id}

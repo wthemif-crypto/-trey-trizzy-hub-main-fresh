@@ -1,62 +1,61 @@
 import { put } from '@vercel/blob'
 import { type NextRequest, NextResponse } from 'next/server'
+import { getAdminSession } from '@/lib/admin-auth'
 import { createClient } from '@/lib/supabase/server'
 
 export async function POST(request: NextRequest) {
   try {
-    // Verify user is authenticated admin
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-    
-    const { data: adminUser } = await supabase
-      .from('admin_users')
-      .select('id')
-      .eq('user_id', user.id)
-      .single()
-    
-    if (!adminUser) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    // Verify admin session (supports both cookie-based and Supabase-based admin auth)
+    const session = await getAdminSession()
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized - Admin access required' }, { status: 401 })
     }
 
     const formData = await request.formData()
     const file = formData.get('file') as File
     const folder = formData.get('folder') as string || 'uploads'
+    const description = formData.get('description') as string || null
 
     if (!file) {
       return NextResponse.json({ error: 'No file provided' }, { status: 400 })
     }
 
-    // Generate unique filename with folder prefix
+    // Generate unique filename
     const timestamp = Date.now()
-    const extension = file.name.split('.').pop()
-    const filename = `${folder}/${timestamp}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`
+    const filename = `${folder}/${timestamp}-${file.name}`
 
-    // Upload to Vercel Blob (public access for cover art and media)
+    // Upload to Vercel Blob (public access for media files)
     const blob = await put(filename, file, {
       access: 'public',
     })
 
-    // Optionally save to media table
-    const saveToMedia = formData.get('saveToMedia') === 'true'
-    if (saveToMedia) {
-      await supabase.from('media').insert({
+    // Store upload record in Supabase database
+    const supabase = await createClient()
+    const { data: uploadRecord, error: dbError } = await supabase
+      .from('uploads')
+      .insert({
         filename: file.name,
-        url: blob.url,
-        type: file.type.startsWith('image/') ? 'image' : file.type.startsWith('video/') ? 'video' : 'other',
+        pathname: blob.pathname,
+        content_type: file.type,
         size: file.size,
-        uploaded_by: user.id,
+        folder: folder,
+        is_public: true,
+        user_id: session.source === 'supabase' ? session.id : null,
       })
+      .select()
+      .single()
+
+    if (dbError) {
+      console.error('Database error saving upload:', dbError)
+      // Still return success since file was uploaded, just log the DB error
     }
 
-    return NextResponse.json({ 
+    return NextResponse.json({
       url: blob.url,
       pathname: blob.pathname,
-      size: file.size,
       contentType: file.type,
+      size: file.size,
+      uploadId: uploadRecord?.id || null,
     })
   } catch (error) {
     console.error('Upload error:', error)

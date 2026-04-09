@@ -78,8 +78,10 @@ export interface StreamingLinks {
   appleMusic?: string
   soundcloud?: string
   youtube?: string
+  youtubeMusic?: string
   tidal?: string
   amazonMusic?: string
+  bandlab?: string
 }
 
 export interface Video {
