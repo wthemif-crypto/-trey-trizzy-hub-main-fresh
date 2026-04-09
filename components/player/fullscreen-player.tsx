@@ -1,7 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import { usePlayer } from '@/contexts/player-context'
-import { formatDuration } from '@/lib/data'
+import { formatDuration, RELEASE_COVER_ART } from '@/lib/data'
 import { cn } from '@/lib/utils'
 import { 
   Play, 
@@ -15,8 +16,11 @@ import {
   Shuffle,
   ChevronDown,
   ListMusic,
-  Music
+  Music,
+  Lock,
+  Loader2
 } from 'lucide-react'
+import Link from 'next/link'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Slider } from '@/components/ui/slider'
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
@@ -53,11 +57,14 @@ export function FullscreenPlayer({
     toggleShuffle,
     cycleRepeatMode,
     seek,
+    audioState,
+    isAuthenticated,
   } = usePlayer()
 
   if (!currentTrack) return null
 
   const progress = duration > 0 ? (localTime / duration) * 100 : 0
+  const coverArt = currentRelease?.id ? RELEASE_COVER_ART[currentRelease.id] : undefined
 
   const handleProgressChange = (value: number[]) => {
     const newTime = Math.floor((value[0] / 100) * duration)
@@ -103,10 +110,20 @@ export function FullscreenPlayer({
         {/* Album Art */}
         <div className="flex flex-1 items-center justify-center px-8 py-4">
           <div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-secondary shadow-2xl">
-            {/* Placeholder for album art - connect to Vercel Blob */}
-            <div className="flex h-full w-full items-center justify-center">
-              <Music className="h-24 w-24 text-muted-foreground/30" />
-            </div>
+            {coverArt ? (
+              <Image
+                src={coverArt}
+                alt={currentRelease?.title || 'Album art'}
+                fill
+                className="object-cover"
+                sizes="384px"
+                priority
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center">
+                <Music className="h-24 w-24 text-muted-foreground/30" />
+              </div>
+            )}
             {/* Glow effect */}
             <div className="absolute inset-0 rounded-2xl ring-1 ring-white/10" />
           </div>
@@ -162,18 +179,38 @@ export function FullscreenPlayer({
             <SkipBack className="h-7 w-7" fill="currentColor" />
           </button>
           
-          <button
-            onClick={isPlaying ? pause : resume}
-            className="flex h-18 w-18 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105 active:scale-95"
-            style={{ width: '72px', height: '72px' }}
-            aria-label={isPlaying ? 'Pause' : 'Play'}
-          >
-            {isPlaying ? (
-              <Pause className="h-8 w-8" fill="currentColor" />
-            ) : (
-              <Play className="h-8 w-8 translate-x-1" fill="currentColor" />
-            )}
-          </button>
+          {audioState === 'requires-auth' ? (
+            <Link
+              href="/auth/login"
+              onClick={() => onOpenChange(false)}
+              className="flex items-center justify-center rounded-full bg-accent/20 text-accent transition-transform hover:scale-105 active:scale-95"
+              style={{ width: '72px', height: '72px' }}
+              title="Sign in to listen"
+            >
+              <Lock className="h-8 w-8" />
+            </Link>
+          ) : audioState === 'loading' ? (
+            <button
+              disabled
+              className="flex items-center justify-center rounded-full bg-foreground/70 text-background"
+              style={{ width: '72px', height: '72px' }}
+            >
+              <Loader2 className="h-8 w-8 animate-spin" />
+            </button>
+          ) : (
+            <button
+              onClick={isPlaying ? pause : resume}
+              className="flex items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105 active:scale-95"
+              style={{ width: '72px', height: '72px' }}
+              aria-label={isPlaying ? 'Pause' : 'Play'}
+            >
+              {isPlaying ? (
+                <Pause className="h-8 w-8" fill="currentColor" />
+              ) : (
+                <Play className="h-8 w-8 translate-x-1" fill="currentColor" />
+              )}
+            </button>
+          )}
           
           <button
             onClick={next}
@@ -196,7 +233,7 @@ export function FullscreenPlayer({
         </div>
 
         {/* Volume */}
-        <div className="flex items-center justify-center gap-3 px-8 py-6 pb-safe">
+        <div className="flex items-center justify-center gap-3 px-8 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0))]">
           <button
             onClick={toggleMute}
             className="flex h-10 w-10 items-center justify-center text-muted-foreground"
@@ -245,11 +282,6 @@ export function FullscreenPlayer({
           </div>
         )}
 
-        <style jsx>{`
-          .pb-safe {
-            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0));
-          }
-        `}</style>
       </DialogContent>
     </Dialog>
   )

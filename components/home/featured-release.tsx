@@ -1,16 +1,9 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { getFeaturedRelease } from '@/lib/data'
+import { getFeaturedRelease, RELEASE_COVER_ART } from '@/lib/data'
 import { Music, ExternalLink, Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SectionHeader } from '@/components/ui/section-header'
-
-// Map release IDs to cover art images
-const releaseCoverArt: Record<string, string> = {
-  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_9193-b43V6f81tmjPLzZAxZQ9sTrZ6Ga8yu.jpeg',
-  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg',
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg',
-}
 
 export function FeaturedRelease() {
   const release = getFeaturedRelease()
@@ -44,10 +37,10 @@ export function FeaturedRelease() {
           <div className="flex flex-col md:flex-row md:items-center">
             {/* Album Art */}
             <div className="relative aspect-square w-full md:w-5/12 lg:w-2/5">
-              {releaseCoverArt[release.id] ? (
+              {RELEASE_COVER_ART[release.id] ? (
                 <Image
-                  src={releaseCoverArt[release.id]}
-                  alt={`${release.title} cover art`}
+                  src={RELEASE_COVER_ART[release.id]}
+                  alt={`${release.title} single cover by Trey Trizzy`}
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 40vw"
@@ -95,28 +88,66 @@ export function FeaturedRelease() {
               )}
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button 
-                  asChild 
-                  className="group rounded-full bg-foreground px-8 py-3 text-background font-semibold transition-all duration-300 hover:shadow-lg-dark hover:scale-105 active:scale-95"
-                >
-                  <Link href={`/listen/${release.id}`}>
-                    <Play className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" fill="currentColor" />
-                    Play Album
-                  </Link>
-                </Button>
                 {release.streamingLinks.spotify && (
                   <Button 
                     asChild 
-                    variant="outline"
-                    className="group rounded-full border-accent/40 bg-accent/5 px-8 py-3 font-semibold text-foreground transition-all duration-300 hover:bg-accent/15 hover:shadow-md-dark hover:scale-105 active:scale-95"
+                    className="group rounded-full bg-[#1DB954] px-6 py-3 text-white font-semibold transition-all duration-300 hover:bg-[#1ed760] hover:shadow-lg-dark hover:scale-105 active:scale-95"
                   >
                     <a 
                       href={release.streamingLinks.spotify} 
                       target="_blank" 
                       rel="noopener noreferrer"
                     >
+                      <Play className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" fill="currentColor" />
+                      Listen on Spotify
+                    </a>
+                  </Button>
+                )}
+                {release.streamingLinks.amazonMusic && (
+                  <Button 
+                    asChild 
+                    variant="outline"
+                    className="group rounded-full border-accent/40 bg-accent/5 px-6 py-3 font-semibold text-foreground transition-all duration-300 hover:bg-accent/15 hover:shadow-md-dark hover:scale-105 active:scale-95"
+                  >
+                    <a 
+                      href={release.streamingLinks.amazonMusic} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                    >
                       <ExternalLink className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
-                      Stream Everywhere
+                      Amazon Music
+                    </a>
+                  </Button>
+                )}
+                {release.streamingLinks.youtube && (
+                  <Button 
+                    asChild 
+                    variant="outline"
+                    className="group rounded-full border-accent/40 bg-accent/5 px-6 py-3 font-semibold text-foreground transition-all duration-300 hover:bg-accent/15 hover:shadow-md-dark hover:scale-105 active:scale-95"
+                  >
+                    <a 
+                      href={release.streamingLinks.youtube} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLink className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+                      YouTube
+                    </a>
+                  </Button>
+                )}
+                {release.streamingLinks.bandlab && (
+                  <Button 
+                    asChild 
+                    variant="outline"
+                    className="group rounded-full border-accent/40 bg-accent/5 px-6 py-3 font-semibold text-foreground transition-all duration-300 hover:bg-accent/15 hover:shadow-md-dark hover:scale-105 active:scale-95"
+                  >
+                    <a 
+                      href={release.streamingLinks.bandlab} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLink className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+                      BandLab
                     </a>
                   </Button>
                 )}

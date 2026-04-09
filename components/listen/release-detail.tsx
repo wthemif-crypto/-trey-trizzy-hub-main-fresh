@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Release, Track } from '@/types'
 import { usePlayer } from '@/contexts/player-context'
-import { formatDuration } from '@/lib/data'
+import { formatDuration, RELEASE_COVER_ART } from '@/lib/data'
 import { cn } from '@/lib/utils'
 import { 
   Music, 
@@ -14,17 +14,15 @@ import {
   ArrowLeft,
   Clock,
   Shuffle,
-  MoreHorizontal
+  MoreHorizontal,
+  Lock,
+  Loader2,
+  Share2
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
-
-// Map release IDs to cover art images
-const releaseCoverArt: Record<string, string> = {
-  '1': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_9193-b43V6f81tmjPLzZAxZQ9sTrZ6Ga8yu.jpeg',
-  '2': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg',
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg',
-}
+import { LikeButton } from '@/components/social/like-button'
+import { CommentSection } from '@/components/social/comment-section'
 
 interface ReleaseDetailProps {
   release: Release
@@ -39,7 +37,9 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
     pause, 
     resume,
     setQueue,
-    toggleShuffle 
+    toggleShuffle,
+    audioState,
+    isAuthenticated,
   } = usePlayer()
 
   const isCurrentRelease = currentTrack?.releaseId === release.id
@@ -47,7 +47,8 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
   const releaseDate = new Date(release.releaseDate).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
-    day: 'numeric'
+    day: 'numeric',
+    timeZone: 'UTC'
   })
 
   const handlePlayAll = () => {
@@ -92,9 +93,9 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
           {/* Cover Art */}
           <div className="flex-shrink-0">
             <div className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-3xl bg-secondary shadow-xl-dark md:mx-0 md:w-72 lg:w-80 ring-2 ring-accent/20">
-              {releaseCoverArt[release.id] ? (
+              {RELEASE_COVER_ART[release.id] ? (
                 <Image
-                  src={releaseCoverArt[release.id]}
+                  src={RELEASE_COVER_ART[release.id]}
                   alt={`${release.title} cover art`}
                   fill
                   className="object-cover"
@@ -121,7 +122,7 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
             <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               <span className="font-semibold text-foreground">Trey Trizzy</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
-              <span>{releaseDate}</span>
+              <span suppressHydrationWarning>{releaseDate}</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
               <span className="font-medium">{tracks.length} tracks</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
@@ -134,6 +135,17 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
               </p>
             )}
 
+            {/* Auth prompt for logged-out users */}
+            {!isAuthenticated && (
+              <div className="mt-6 flex items-center gap-3 rounded-xl bg-accent/10 border border-accent/20 px-4 py-3">
+                <Lock className="h-5 w-5 text-accent flex-shrink-0" />
+                <p className="text-sm text-muted-foreground">
+                  <Link href="/auth/login" className="text-accent font-medium hover:underline">Sign in</Link>
+                  {' '}to listen to full tracks
+                </p>
+              </div>
+            )}
+
             {/* Actions */}
             <div className="mt-8 flex flex-wrap gap-3">
               <Button 
@@ -141,8 +153,14 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                 size="lg"
                 className="group rounded-full bg-foreground px-8 py-3 text-background font-semibold transition-all duration-300 hover:shadow-lg-dark hover:scale-105 active:scale-95"
               >
-                <Play className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" fill="currentColor" />
-                Play Album
+                {audioState === 'loading' ? (
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                ) : !isAuthenticated ? (
+                  <Lock className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+                ) : (
+                  <Play className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" fill="currentColor" />
+                )}
+                {isAuthenticated ? 'Play Album' : 'Sign in to Play'}
               </Button>
               <Button 
                 onClick={handleShufflePlay}
@@ -170,6 +188,31 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                   </a>
                 </Button>
               )}
+            </div>
+
+            {/* Social Actions */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <LikeButton contentId={release.id} />
+              <Button 
+                variant="outline"
+                size="sm"
+                className="rounded-full"
+                onClick={() => {
+                  if (navigator.share) {
+                    navigator.share({
+                      title: release.title,
+                      text: `Check out ${release.title} by Trey Trizzy`,
+                      url: window.location.href,
+                    }).catch(() => {})
+                  } else {
+                    navigator.clipboard.writeText(window.location.href)
+                    alert('Link copied to clipboard!')
+                  }
+                }}
+              >
+                <Share2 className="mr-2 h-4 w-4" />
+                Share
+              </Button>
             </div>
           </div>
         </div>
@@ -204,7 +247,16 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                   >
                     {/* Track Number / Play Icon */}
                     <div className="flex h-8 w-8 items-center justify-center flex-shrink-0">
-                      {isTrackPlaying ? (
+                      {!isAuthenticated ? (
+                        <>
+                          <span className={cn(
+                            'group-hover:hidden text-xs font-medium text-muted-foreground'
+                          )}>
+                            {track.trackNumber}
+                          </span>
+                          <Lock className="hidden h-4 w-4 group-hover:block text-accent/70" />
+                        </>
+                      ) : isTrackPlaying ? (
                         <Pause className="h-4 w-4 text-accent" fill="currentColor" />
                       ) : (
                         <>
@@ -245,7 +297,7 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                     </span>
 
                     {/* More button */}
-                    <button 
+                    <div 
                       className="flex h-8 w-8 items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex-shrink-0"
                       onClick={(e) => {
                         e.stopPropagation()
@@ -253,7 +305,7 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                       }}
                     >
                       <MoreHorizontal className="h-5 w-5 text-muted-foreground/60" />
-                    </button>
+                    </div>
                   </button>
                 )
               })}
@@ -266,6 +318,13 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
             description="This release is being prepared. Check back soon."
           />
         )}
+      </div>
+
+      {/* Comments Section */}
+      <div className="mx-auto max-w-7xl px-6 pb-12">
+        <div className="max-w-2xl rounded-2xl glass-strong p-6">
+          <CommentSection contentId={release.id} />
+        </div>
       </div>
 
       {/* Streaming Links */}

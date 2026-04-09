@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { 
   Lock, 
@@ -11,12 +12,16 @@ import {
   Ticket,
   ArrowRight,
   Eye,
-  EyeOff 
+  EyeOff,
+  Loader2
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
+import { createClient } from '@/lib/supabase/client'
+import { FanArea } from '@/components/fan-area/fan-area'
+import type { User as SupabaseUser } from '@supabase/supabase-js'
 
 const perks = [
   {
@@ -44,22 +49,95 @@ const perks = [
 type AuthMode = 'signin' | 'signup'
 
 export function FanAccessGate() {
+  const router = useRouter()
   const [mode, setMode] = useState<AuthMode>('signin')
   const [showPassword, setShowPassword] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [user, setUser] = useState<SupabaseUser | null>(null)
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true)
   const [formData, setFormData] = useState({
     email: '',
     password: '',
     name: '',
   })
 
+  const supabase = createClient()
+
+  useEffect(() => {
+    // Check initial auth state
+    const checkAuth = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      setUser(user)
+      setIsCheckingAuth(false)
+    }
+    checkAuth()
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null)
+    })
+
+    return () => subscription.unsubscribe()
+  }, [supabase.auth])
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
-    // TODO: Connect to authentication system
-    // - Supabase Auth
-    // - NextAuth
-    // - Custom auth with database
-    console.log('Auth submit:', mode, formData)
+    setIsLoading(true)
+    setError(null)
+
+    try {
+      if (mode === 'signup') {
+        const { error } = await supabase.auth.signUp({
+          email: formData.email,
+          password: formData.password,
+          options: {
+            emailRedirectTo: process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ?? 
+              `${window.location.origin}/auth/callback`,
+            data: {
+              full_name: formData.name,
+            },
+          },
+        })
+        
+        if (error) throw error
+        
+        // Redirect to success page
+        router.push('/auth/sign-up-success')
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({
+          email: formData.email,
+          password: formData.password,
+        })
+        
+        if (error) throw error
+        
+        // User will be updated via onAuthStateChange
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut()
+    setUser(null)
+  }
+
+  // Show loading state while checking auth
+  if (isCheckingAuth) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center pt-20">
+        <Loader2 className="h-8 w-8 animate-spin text-accent" />
+      </div>
+    )
+  }
+
+  // Show fan area if logged in
+  if (user) {
+    return <FanArea user={{ id: user.id, email: user.email || '' }} />
   }
 
   return (
@@ -131,7 +209,7 @@ export function FanAccessGate() {
               {/* Mode toggle */}
               <div className="mb-8 flex rounded-full bg-secondary p-1">
                 <button
-                  onClick={() => setMode('signin')}
+                  onClick={() => { setMode('signin'); setError(null); }}
                   className={cn(
                     'flex-1 rounded-full py-2.5 text-sm font-medium transition-all',
                     mode === 'signin'
@@ -142,7 +220,7 @@ export function FanAccessGate() {
                   Sign In
                 </button>
                 <button
-                  onClick={() => setMode('signup')}
+                  onClick={() => { setMode('signup'); setError(null); }}
                   className={cn(
                     'flex-1 rounded-full py-2.5 text-sm font-medium transition-all',
                     mode === 'signup'
@@ -153,6 +231,12 @@ export function FanAccessGate() {
                   Sign Up
                 </button>
               </div>
+
+              {error && (
+                <div className="mb-6 rounded-lg bg-destructive/10 p-4 text-sm text-destructive">
+                  {error}
+                </div>
+              )}
 
               <form onSubmit={handleSubmit} className="space-y-5">
                 {mode === 'signup' && (
@@ -165,6 +249,7 @@ export function FanAccessGate() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="h-12 rounded-lg border-border/50 bg-secondary"
+                      disabled={isLoading}
                     />
                   </div>
                 )}
@@ -179,6 +264,7 @@ export function FanAccessGate() {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
                     className="h-12 rounded-lg border-border/50 bg-secondary"
+                    disabled={isLoading}
                   />
                 </div>
 
@@ -192,7 +278,9 @@ export function FanAccessGate() {
                       value={formData.password}
                       onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                       required
+                      minLength={6}
                       className="h-12 rounded-lg border-border/50 bg-secondary pr-12"
+                      disabled={isLoading}
                     />
                     <button
                       type="button"
@@ -211,9 +299,16 @@ export function FanAccessGate() {
                 <Button
                   type="submit"
                   className="h-12 w-full rounded-full bg-foreground text-background hover:bg-foreground/90"
+                  disabled={isLoading}
                 >
-                  {mode === 'signin' ? 'Sign In' : 'Create Account'}
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  {isLoading ? (
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                  ) : (
+                    <>
+                      {mode === 'signin' ? 'Sign In' : 'Create Account'}
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </>
+                  )}
                 </Button>
               </form>
 

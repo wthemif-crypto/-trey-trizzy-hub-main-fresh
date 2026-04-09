@@ -1,7 +1,12 @@
+import { redirect } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { releases, videos, posts, tracks } from '@/lib/data'
 import { Disc3, Video, FileText, Music, TrendingUp, Users, Clock, Zap } from 'lucide-react'
 import Link from 'next/link'
+import { getAdminSession } from '@/lib/admin-auth'
+import { MessagesPanel } from '@/components/admin/messages-panel'
+import { FanMailPanel } from '@/components/admin/fan-mail-panel'
+import { FanPostsManager } from '@/components/admin/fan-posts-manager'
 
 const stats = [
   {
@@ -49,18 +54,22 @@ const quickActions = [
   { label: 'Site Settings', href: '/admin/settings', icon: Zap },
 ]
 
-export default function AdminDashboard() {
+export default async function AdminDashboard() {
+  const session = await getAdminSession()
+  
+  if (!session) {
+    redirect('/admin/login')
+  }
+
   return (
     <div className="space-y-8 pb-20 md:pb-8">
-      {/* Welcome */}
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">Welcome back</h2>
+        <h2 className="text-2xl font-bold tracking-tight">Welcome back, {session.username}</h2>
         <p className="text-muted-foreground">
-          Here&apos;s an overview of your artist hub.
+          Here is an overview of your artist hub.
         </p>
       </div>
 
-      {/* Stats Grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon
@@ -85,7 +94,6 @@ export default function AdminDashboard() {
         })}
       </div>
 
-      {/* Quick Actions */}
       <div>
         <h3 className="mb-4 text-lg font-semibold">Quick Actions</h3>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -107,9 +115,7 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Recent Activity */}
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Recent Releases */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -143,7 +149,6 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
 
-        {/* Recent Posts */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -180,7 +185,21 @@ export default function AdminDashboard() {
         </Card>
       </div>
 
-      {/* Info Cards */}
+      {/* Messages & Fan Mail Section */}
+      <div>
+        <h3 className="mb-4 text-lg font-semibold">Inbox</h3>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <MessagesPanel />
+          <FanMailPanel />
+        </div>
+      </div>
+
+      {/* Fan Posts Management */}
+      <div>
+        <h3 className="mb-4 text-lg font-semibold">Fan Engagement</h3>
+        <FanPostsManager />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card className="border-dashed">
           <CardHeader className="flex flex-row items-center gap-4">

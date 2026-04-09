@@ -13,12 +13,14 @@ import {
   Settings,
   ExternalLink,
   Music,
+  Image,
 } from 'lucide-react'
 
 const navItems = [
   { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
   { label: 'Releases', href: '/admin/releases', icon: Disc3 },
   { label: 'Videos', href: '/admin/videos', icon: Video },
+  { label: 'Gallery', href: '/admin/gallery', icon: Image },
   { label: 'Posts', href: '/admin/posts', icon: FileText },
   { label: 'Merch', href: '/admin/merch', icon: ShoppingBag },
   { label: 'Fans', href: '/admin/fans', icon: Users },
