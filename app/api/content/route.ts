@@ -39,11 +39,23 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json()
-    const { title, description, type, url, thumbnail_url, is_premium, is_public, metadata } = body
+    const { 
+      title, 
+      description, 
+      type, 
+      url, 
+      thumbnail_url, 
+      is_premium, 
+      is_public, 
+      metadata,
+      media_source_type,
+      media_url,
+      access_level
+    } = body
 
-    if (!title || !type || !url) {
+    if (!title || !type) {
       return NextResponse.json(
-        { error: 'Title, type, and url are required' },
+        { error: 'Title and type are required' },
         { status: 400 }
       )
     }
@@ -56,11 +68,15 @@ export async function POST(request: NextRequest) {
         title,
         description,
         type,
-        url,
+        url: url || media_url,
+        file_url: media_source_type === 'upload' ? url : null,
         thumbnail_url,
         is_premium: is_premium || false,
         is_published: is_public !== false,
         metadata: metadata || {},
+        media_source_type: media_source_type || 'upload',
+        media_url: media_url || url,
+        access_level: access_level || 'public',
       })
       .select()
       .single()
@@ -71,6 +87,54 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Error creating content:', error)
     return NextResponse.json({ error: 'Failed to create content' }, { status: 500 })
+  }
+}
+
+// PATCH - Update content
+export async function PATCH(request: NextRequest) {
+  try {
+    const session = await getAdminSession()
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const body = await request.json()
+    const { id, ...updates } = body
+
+    if (!id) {
+      return NextResponse.json({ error: 'Content ID is required' }, { status: 400 })
+    }
+
+    const supabase = await createClient()
+
+    // Build update object with only provided fields
+    const updateData: Record<string, unknown> = {}
+    if (updates.title !== undefined) updateData.title = updates.title
+    if (updates.description !== undefined) updateData.description = updates.description
+    if (updates.thumbnail_url !== undefined) updateData.thumbnail_url = updates.thumbnail_url
+    if (updates.is_premium !== undefined) updateData.is_premium = updates.is_premium
+    if (updates.is_published !== undefined) updateData.is_published = updates.is_published
+    if (updates.media_source_type !== undefined) updateData.media_source_type = updates.media_source_type
+    if (updates.media_url !== undefined) {
+      updateData.media_url = updates.media_url
+      updateData.url = updates.media_url
+    }
+    if (updates.access_level !== undefined) updateData.access_level = updates.access_level
+    updateData.updated_at = new Date().toISOString()
+
+    const { data, error } = await supabase
+      .from('content')
+      .update(updateData)
+      .eq('id', id)
+      .select()
+      .single()
+
+    if (error) throw error
+
+    return NextResponse.json({ content: data })
+  } catch (error) {
+    console.error('Error updating content:', error)
+    return NextResponse.json({ error: 'Failed to update content' }, { status: 500 })
   }
 }
 

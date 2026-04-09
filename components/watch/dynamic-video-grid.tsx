@@ -42,7 +42,7 @@ function DynamicVideoCard({ video }: { video: Content }) {
   const thumbnail = video.thumbnail_url
   
   return (
-    <Link href={video.url} target="_blank" rel="noopener noreferrer" className="group">
+    <Link href={`/watch/${video.id}`} className="group">
       <div className="relative aspect-video overflow-hidden rounded-xl bg-secondary transition-all group-hover:ring-2 group-hover:ring-accent/50">
         {/* Video thumbnail */}
         {thumbnail ? (

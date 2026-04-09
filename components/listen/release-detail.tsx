@@ -16,10 +16,13 @@ import {
   Shuffle,
   MoreHorizontal,
   Lock,
-  Loader2
+  Loader2,
+  Share2
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
+import { LikeButton } from '@/components/social/like-button'
+import { CommentSection } from '@/components/social/comment-section'
 
 interface ReleaseDetailProps {
   release: Release
@@ -44,7 +47,8 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
   const releaseDate = new Date(release.releaseDate).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
-    day: 'numeric'
+    day: 'numeric',
+    timeZone: 'UTC'
   })
 
   const handlePlayAll = () => {
@@ -118,7 +122,7 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
             <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               <span className="font-semibold text-foreground">Trey Trizzy</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
-              <span>{releaseDate}</span>
+              <span suppressHydrationWarning>{releaseDate}</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
               <span className="font-medium">{tracks.length} tracks</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
@@ -184,6 +188,31 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                   </a>
                 </Button>
               )}
+            </div>
+
+            {/* Social Actions */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <LikeButton contentId={release.id} />
+              <Button 
+                variant="outline"
+                size="sm"
+                className="rounded-full"
+                onClick={() => {
+                  if (navigator.share) {
+                    navigator.share({
+                      title: release.title,
+                      text: `Check out ${release.title} by Trey Trizzy`,
+                      url: window.location.href,
+                    }).catch(() => {})
+                  } else {
+                    navigator.clipboard.writeText(window.location.href)
+                    alert('Link copied to clipboard!')
+                  }
+                }}
+              >
+                <Share2 className="mr-2 h-4 w-4" />
+                Share
+              </Button>
             </div>
           </div>
         </div>
@@ -268,7 +297,7 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                     </span>
 
                     {/* More button */}
-                    <button 
+                    <div 
                       className="flex h-8 w-8 items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex-shrink-0"
                       onClick={(e) => {
                         e.stopPropagation()
@@ -276,7 +305,7 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                       }}
                     >
                       <MoreHorizontal className="h-5 w-5 text-muted-foreground/60" />
-                    </button>
+                    </div>
                   </button>
                 )
               })}
@@ -289,6 +318,13 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
             description="This release is being prepared. Check back soon."
           />
         )}
+      </div>
+
+      {/* Comments Section */}
+      <div className="mx-auto max-w-7xl px-6 pb-12">
+        <div className="max-w-2xl rounded-2xl glass-strong p-6">
+          <CommentSection contentId={release.id} />
+        </div>
       </div>
 
       {/* Streaming Links */}
