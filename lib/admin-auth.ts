@@ -62,10 +62,19 @@ async function getSupabaseAdminSession(): Promise<AdminSession | null> {
       return null
     }
 
-    // Check if user has admin metadata
-    const isAdmin = user.user_metadata?.is_admin === true
+    // Check if user has admin metadata OR is_admin in profiles table
+    const isAdminFromMetadata = user.user_metadata?.is_admin === true
+    
+    // Also check the profiles table
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('is_admin')
+      .eq('id', user.id)
+      .single()
+    
+    const isAdminFromProfile = profile?.is_admin === true
 
-    if (!isAdmin) {
+    if (!isAdminFromMetadata && !isAdminFromProfile) {
       return null
     }
 
