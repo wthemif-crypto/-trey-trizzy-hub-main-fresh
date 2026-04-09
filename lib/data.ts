@@ -160,16 +160,32 @@ export const releases: Release[] = [
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
+  {
+    id: '4',
+    title: 'BOX',
+    type: 'single',
+    coverArt: getYouTubeThumbnail('Zvs3m4tEEUE'),
+    releaseDate: new Date('2026-01-09T00:00:00.000Z'),
+    description: '"Welcome to the burden of being chosen." BOX explores the double meaning of being "Sold Out"—the glory of the packed stadium versus the emptiness of a sold-out soul.',
+    tracks: [],
+    streamingLinks: {
+      spotify: 'https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq',
+      youtube: 'https://www.youtube.com/watch?v=Zvs3m4tEEUE',
+    },
+    isFeatured: false,
+    isPublic: true,
+    mood: ['Introspective', 'Deep'],
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
 ]
 
-// Audio URLs mapping - add blob URLs here when uploaded
-// The keys match track IDs. Add your uploaded audio file URLs here.
+// Audio URLs mapping - Blob storage URLs for member playback
 export const TRACK_AUDIO_URLS: Record<string, string> = {
-  // Example format (add your uploaded blob URLs):
-  // '6': 'https://yourblobstorage.blob.vercel-storage.com/oh-my.mp3',
-  // '4': 'https://yourblobstorage.blob.vercel-storage.com/grandmas.mp3',
-  // '5': 'https://yourblobstorage.blob.vercel-storage.com/treasured.mp3',
-  // '7': 'https://yourblobstorage.blob.vercel-storage.com/box.mp3',
+  '6': 'https://y0cupe8xiplysik6.public.blob.vercel-storage.com/OhMy.m4a',
+  '4': 'https://y0cupe8xiplysik6.public.blob.vercel-storage.com/Grandmas.m4a',
+  '5': 'https://y0cupe8xiplysik6.public.blob.vercel-storage.com/Treasured.m4a',
+  '7': 'https://y0cupe8xiplysik6.public.blob.vercel-storage.com/Box.m4a',
 }
 
 // Helper to get track audio URL
@@ -209,6 +225,17 @@ export const tracks: Track[] = [
     trackNumber: 1,
     isExplicit: false,
     releaseId: '3',
+    isPublic: true,
+    isMembersOnly: false,
+  },
+  // BOX release track
+  {
+    id: '7',
+    title: 'BOX',
+    duration: 321,
+    trackNumber: 1,
+    isExplicit: false,
+    releaseId: '4',
     isPublic: true,
     isMembersOnly: false,
   },
