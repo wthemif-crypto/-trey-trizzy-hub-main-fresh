@@ -171,7 +171,7 @@
       radial-gradient(ellipse 60% 40% at 100% 100%, oklch(0.6 0.12 200 / 0.1), transparent);
   }
   
-  .dark body {
+  :is(.dark) body {
     background-image: 
       radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.5 0.15 280 / 0.15), transparent),
       radial-gradient(ellipse 60% 40% at 100% 100%, oklch(0.5 0.12 200 / 0.08), transparent);
