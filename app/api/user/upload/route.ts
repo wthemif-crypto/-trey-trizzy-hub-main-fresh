@@ -34,11 +34,31 @@ export async function POST(request: NextRequest) {
       access: 'private',
     })
 
+    // Store upload record in database
+    const { data: uploadRecord, error: dbError } = await supabase
+      .from('uploads')
+      .insert({
+        filename: file.name,
+        pathname: blob.pathname,
+        content_type: file.type,
+        size: file.size,
+        folder: `users/${user.id}`,
+        user_id: user.id,
+        is_public: false,
+      })
+      .select()
+      .single()
+
+    if (dbError) {
+      console.error('Database error saving user upload:', dbError)
+    }
+
     // Return the pathname for use with the file delivery route
     return NextResponse.json({ 
       pathname: blob.pathname,
       contentType: blob.contentType,
       size: file.size,
+      uploadId: uploadRecord?.id || null,
     })
   } catch (error) {
     console.error('User upload error:', error)
