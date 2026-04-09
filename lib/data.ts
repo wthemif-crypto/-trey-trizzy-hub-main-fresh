@@ -20,7 +20,7 @@ const STATIC_DATE = new Date('2024-01-01T00:00:00.000Z')
 export const RELEASE_COVER_ART: Record<string, string> = {
   '1': '/images/oh-my-cover.jpeg', // Oh My single cover
   '2': '/images/grandmas-cover.jpeg', // Grandma's single cover
-  '3': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_22-03-2026-18-49-12-ZUovfvU28QQ9tXRckXbVfTLqw2Zt8G.jpeg', // Golden Hour
+  '3': '/images/releases/treasured.jpeg', // Treasured single cover
 }
 
 // YouTube video thumbnails (auto-generated from video ID)
@@ -31,6 +31,7 @@ export const VIDEO_DATA: Record<string, { youtubeId: string; thumbnail: string }
   '1': { youtubeId: 'hLl7q_DGgZQ', thumbnail: getYouTubeThumbnail('hLl7q_DGgZQ') },
   '2': { youtubeId: 'ape_krPeemQ', thumbnail: getYouTubeThumbnail('ape_krPeemQ') },
   '3': { youtubeId: 'Zvs3m4tEEUE', thumbnail: getYouTubeThumbnail('Zvs3m4tEEUE') },
+  '4': { youtubeId: '73jYZV-8t4c', thumbnail: getYouTubeThumbnail('73jYZV-8t4c') },
 }
 
 // Helper to get release cover art
@@ -128,14 +129,17 @@ export const releases: Release[] = [
   },
   {
     id: '3',
-    title: 'Golden Hour',
+    title: 'Treasured',
     type: 'single',
-    releaseDate: new Date('2024-09-20T00:00:00.000Z'),
-    description: 'Smooth vibes for the evening.',
+    releaseDate: new Date('2026-02-02T00:00:00.000Z'),
+    description: 'Real love is staying down until you both come up. "Treasured" is dedicated to the day ones who saw the vision before the diamonds.',
     tracks: [],
     streamingLinks: {
-      spotify: 'https://spotify.com',
-      appleMusic: 'https://music.apple.com',
+      spotify: 'https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq',
+      appleMusic: 'https://music.apple.com/us/album/treasured-single/1872964448',
+      youtube: 'https://www.youtube.com/watch?v=ape_krPeemQ',
+      youtubeMusic: 'https://m.youtube.com/playlist?list=OLAK5uy_nRDTK8dKjC8bCE2uVBBuTzymqSg0PKQaE',
+      amazonMusic: 'https://www.amazon.com/Treasured-Trey-Trizzy/dp/B0GK7HZY5L',
     },
     isFeatured: false,
     isPublic: true,
@@ -189,8 +193,8 @@ export const tracks: Track[] = [
   },
   {
     id: '5',
-    title: 'Golden Hour',
-    duration: 256,
+    title: 'Treasured',
+    duration: 258,
     trackNumber: 1,
     isExplicit: false,
     releaseId: '3',
@@ -240,6 +244,20 @@ export const videos: Video[] = [
     isPublic: true,
     isMembersOnly: false,
     tags: ['official', 'music video', 'box'],
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '4',
+    title: 'Trey Trizzy - Genre Roulette: Parts 1 & 2 (Achy Breaky Heart + Somebody That I Used to Know)',
+    description: 'Watch Trey Trizzy take on the Genre Roulette challenge, putting his own spin on classic hits "Achy Breaky Heart" and "Somebody That I Used to Know." Two iconic songs, reimagined with that Trey Trizzy flavor.',
+    type: 'music_video',
+    duration: 245, // ~4:05
+    releaseDate: new Date('2026-03-01T00:00:00.000Z'),
+    isFeatured: false,
+    isPublic: true,
+    isMembersOnly: false,
+    tags: ['official', 'music video', 'genre roulette', 'cover'],
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
