@@ -94,7 +94,7 @@ export function FeaturedRelease() {
                     className="group rounded-full bg-[#1DB954] px-6 py-3 text-white font-semibold transition-all duration-300 hover:bg-[#1ed760] hover:shadow-lg-dark hover:scale-105 active:scale-95"
                   >
                     <a 
-                      href={release.streamingLinks.spotify} 
+                      href={release.streaming_links.spotify} 
                       target="_blank" 
                       rel="noopener noreferrer"
                     >

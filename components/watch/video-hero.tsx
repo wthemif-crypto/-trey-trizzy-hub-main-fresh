@@ -8,7 +8,7 @@ import { Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 interface VideoHeroProps {
-  video: Video
+  video: DbVideo
 }
 
 export function VideoHero({ video }: VideoHeroProps) {
@@ -20,7 +20,7 @@ export function VideoHero({ video }: VideoHeroProps) {
       {/* Background */}
       <div className="absolute inset-0 bg-secondary">
         {/* Video thumbnail */}
-        {thumbnail && (
+        {thumbnail ? (
           <Image
             src={thumbnail}
             alt={video.title}
@@ -29,6 +29,10 @@ export function VideoHero({ video }: VideoHeroProps) {
             className="object-cover object-center"
             sizes="100vw"
           />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+            <VideoIcon className="h-24 w-24 text-muted-foreground/10" />
+          </div>
         )}
         
         {/* Overlays */}
@@ -42,7 +46,7 @@ export function VideoHero({ video }: VideoHeroProps) {
           <div className="max-w-3xl">
             {/* Badge */}
             <span className="inline-block rounded-full bg-accent/15 border border-accent/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-accent glow-text">
-              ✦ Featured Video
+              Featured Video
             </span>
 
             {/* Title */}

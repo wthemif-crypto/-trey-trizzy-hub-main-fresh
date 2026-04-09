@@ -95,7 +95,7 @@ export default function VideosAdmin() {
         <CardHeader>
           <CardTitle>All Videos</CardTitle>
           <CardDescription>
-            {videos.length} video{videos.length !== 1 ? 's' : ''} total
+            {videos?.length || 0} video{videos?.length !== 1 ? 's' : ''} total
           </CardDescription>
         </CardHeader>
         <CardContent>

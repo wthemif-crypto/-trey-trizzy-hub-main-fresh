@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Release, Video } from '@/types'
+import { DbRelease, DbVideo } from '@/lib/data-service'
 import { Music, Play, Video as VideoIcon } from 'lucide-react'
 import { formatDuration, RELEASE_COVER_ART, VIDEO_DATA } from '@/lib/data'
 import { SectionHeader } from '@/components/ui/section-header'
@@ -8,9 +8,8 @@ import { SectionHeader } from '@/components/ui/section-header'
 interface ContentShelfProps {
   title: string
   subtitle?: string
-  items: (Release | Video)[]
+  items: (DbRelease | DbVideo)[]
   type: 'releases' | 'videos'
-  mood?: string
 }
 
 export function ContentShelf({ title, subtitle, items, type }: ContentShelfProps) {
@@ -37,12 +36,10 @@ export function ContentShelf({ title, subtitle, items, type }: ContentShelfProps
                 href={type === 'releases' ? `/listen/${item.id}` : `/watch/${item.id}`}
                 className="group flex-shrink-0"
               >
-                {'type' in item && item.type !== 'single' && item.type !== 'ep' && item.type !== 'album' && item.type !== 'mixtape' ? (
-                  // Video card
-                  <VideoCard video={item as Video} />
+                {type === 'videos' ? (
+                  <VideoCard video={item as DbVideo} />
                 ) : (
-                  // Release card
-                  <ReleaseCard release={item as Release} />
+                  <ReleaseCard release={item as DbRelease} />
                 )}
               </Link>
             ))}

@@ -102,6 +102,25 @@ export const siteSettings: SiteSettings = {
 // Sample releases - replace with actual content
 export const releases: Release[] = [
   {
+    id: '4',
+    title: "Grandma's",
+    type: 'single',
+    releaseDate: new Date('2026-04-01T00:00:00.000Z'),
+    description: 'A tribute to family, roots, and the love that shaped us. Out now on all platforms.',
+    tracks: [],
+    streamingLinks: {
+      spotify: 'https://open.spotify.com/album/0NdCRA8REi3lrIPPDC60N2?si=bFnzLtwPSoWcHJiRLl2fxw',
+      appleMusic: 'https://music.apple.com/us/album/grandmas/1885573674?i=1885573675',
+      amazonMusic: 'https://music.amazon.com/albums/B0GSGKL478?ref=dm_sh_iiXolmQlnYGgjSLVcBO1FlKFb',
+      youtube: 'https://youtube.com/playlist?list=OLAK5uy_kevX2Z_bTx5qo5L-oDwTdMchAYVmLTZmI&si=',
+    },
+    isFeatured: true,
+    isPublic: true,
+    mood: ['Smooth Vibes', 'Raw Confessions'],
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
     id: '1',
     title: 'Oh My',
     type: 'single',
@@ -115,7 +134,7 @@ export const releases: Release[] = [
       amazonMusic: 'https://music.amazon.com/albums/B0GWFPGG9Y',
       bandlab: 'https://www.bandlab.com/post/9763f3cb1b3b435b817d6270108998f2_1f3267cb97494fd9b55d29bb5f1d0d88',
     },
-    isFeatured: true,
+    isFeatured: false,
     isPublic: true,
     mood: ['New', 'Single', 'Out Now'],
     createdAt: STATIC_DATE,

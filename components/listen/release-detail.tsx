@@ -331,21 +331,29 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
       {Object.entries(release.streamingLinks).some(([, url]) => url) && (
         <div className="mx-auto max-w-7xl px-6 pb-12">
           <h2 className="mb-4 text-sm font-medium uppercase tracking-wider text-muted-foreground">
-            Also Available On
+            Stream Everywhere
           </h2>
           <div className="flex flex-wrap gap-3">
             {Object.entries(release.streamingLinks).map(([platform, url]) => {
               if (!url) return null
+              const platformNames: Record<string, string> = {
+                spotify: 'Spotify',
+                appleMusic: 'Apple Music',
+                amazonMusic: 'Amazon Music',
+                youtube: 'YouTube',
+                soundcloud: 'SoundCloud',
+                tidal: 'Tidal',
+              }
               return (
                 <a
                   key={platform}
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-medium transition-colors hover:bg-secondary/80"
+                  className="flex items-center gap-2 rounded-full bg-secondary px-5 py-2.5 text-sm font-medium transition-all hover:bg-accent/20 hover:scale-105"
                 >
                   <Music className="h-4 w-4" />
-                  {platform.replace(/([A-Z])/g, ' $1').trim()}
+                  {platformNames[platform] || platform}
                   <ExternalLink className="h-3 w-3 text-muted-foreground" />
                 </a>
               )

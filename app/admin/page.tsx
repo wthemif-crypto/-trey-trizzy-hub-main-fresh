@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { releases, videos, posts, tracks } from '@/lib/data'
-import { Disc3, Video, FileText, Music, TrendingUp, Users, Clock, Zap } from 'lucide-react'
+import { createClient } from '@/lib/supabase/server'
+import { Disc3, Video, FileText, Music, TrendingUp, Users, Clock, Zap, Calendar, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { getAdminSession } from '@/lib/admin-auth'
 import { MessagesPanel } from '@/components/admin/messages-panel'
@@ -48,10 +48,10 @@ const stats = [
 ]
 
 const quickActions = [
-  { label: 'Add Release', href: '/admin/releases', icon: Disc3 },
-  { label: 'Upload Video', href: '/admin/videos', icon: Video },
-  { label: 'Write Post', href: '/admin/posts', icon: FileText },
-  { label: 'Site Settings', href: '/admin/settings', icon: Zap },
+  { label: 'Add Release', href: '/admin/releases/new', icon: Disc3 },
+  { label: 'Upload Video', href: '/admin/videos/new', icon: Video },
+  { label: 'Write Post', href: '/admin/posts/new', icon: FileText },
+  { label: 'Add Show', href: '/admin/shows/new', icon: Calendar },
 ]
 
 export default async function AdminDashboard() {
@@ -126,24 +126,31 @@ export default async function AdminDashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {releases.slice(0, 3).map((release) => (
-                <div key={release.id} className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary">
-                    <Music className="h-5 w-5 text-muted-foreground" />
+              {recentReleases.data?.map((release) => (
+                <Link key={release.id} href={`/admin/releases/${release.id}`} className="flex items-center gap-4 rounded-lg p-2 transition-colors hover:bg-secondary">
+                  <div className="relative h-12 w-12 overflow-hidden rounded-lg bg-secondary">
+                    {release.cover_art_url ? (
+                      <Image src={release.cover_art_url} alt={release.title} fill className="object-cover" sizes="48px" />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center">
+                        <Music className="h-5 w-5 text-muted-foreground" />
+                      </div>
+                    )}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">{release.title}</p>
                     <p className="text-sm text-muted-foreground capitalize">{release.type}</p>
                   </div>
                   <span className="text-xs text-muted-foreground">
-                    {release.releaseDate.toLocaleDateString()}
+                    {new Date(release.release_date).toLocaleDateString()}
                   </span>
-                </div>
+                </Link>
               ))}
-              {releases.length === 0 && (
-                <p className="py-4 text-center text-sm text-muted-foreground">
-                  No releases yet
-                </p>
+              {(!recentReleases.data || recentReleases.data.length === 0) && (
+                <Link href="/admin/releases/new" className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border p-6 text-center transition-colors hover:bg-secondary">
+                  <Plus className="mb-2 h-8 w-8 text-muted-foreground" />
+                  <p className="text-sm text-muted-foreground">Add your first release</p>
+                </Link>
               )}
             </div>
           </CardContent>
@@ -159,26 +166,27 @@ export default async function AdminDashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {posts.slice(0, 3).map((post) => (
-                <div key={post.id} className="flex items-center gap-4">
+              {recentPosts.data?.map((post) => (
+                <Link key={post.id} href={`/admin/posts/${post.id}`} className="flex items-center gap-4 rounded-lg p-2 transition-colors hover:bg-secondary">
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary">
                     <FileText className="h-5 w-5 text-muted-foreground" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">{post.title}</p>
                     <p className="text-sm capitalize text-muted-foreground">
-                      {post.category.replace('_', ' ')}
+                      {post.category?.replace('_', ' ') || 'Post'}
                     </p>
                   </div>
                   <span className="text-xs text-muted-foreground">
-                    {post.publishedAt.toLocaleDateString()}
+                    {post.published_at ? new Date(post.published_at).toLocaleDateString() : 'Draft'}
                   </span>
-                </div>
+                </Link>
               ))}
-              {posts.length === 0 && (
-                <p className="py-4 text-center text-sm text-muted-foreground">
-                  No posts yet
-                </p>
+              {(!recentPosts.data || recentPosts.data.length === 0) && (
+                <Link href="/admin/posts/new" className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border p-6 text-center transition-colors hover:bg-secondary">
+                  <Plus className="mb-2 h-8 w-8 text-muted-foreground" />
+                  <p className="text-sm text-muted-foreground">Write your first post</p>
+                </Link>
               )}
             </div>
           </CardContent>

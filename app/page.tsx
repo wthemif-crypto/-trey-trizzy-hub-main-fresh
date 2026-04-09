@@ -9,18 +9,29 @@ import { Footer } from '@/components/layout/footer'
 import { PromoCallout } from '@/components/promo/promo-callout'
 import { releases, videos, getReleasesByMood } from '@/lib/data'
 
-export default function HomePage() {
-  // Get releases by mood for content shelves
-  const lateNightReleases = getReleasesByMood('Late Night')
-  const memphisReleases = getReleasesByMood('Memphis Energy')
-  const smoothReleases = getReleasesByMood('Smooth Vibes')
+export default async function HomePage() {
+  // Fetch data from database
+  const [releases, videos] = await Promise.all([
+    getReleases(),
+    getVideos(),
+  ])
   
-  // Build shelves array with stable identities to avoid hydration mismatches
+  // Build shelves array with stable identities
   const shelves = [
-    { id: 'late-night', title: 'Late Night', subtitle: 'For the midnight hours', items: lateNightReleases, type: 'releases' as const, mood: 'Late Night' },
-    { id: 'memphis', title: 'Memphis Energy', subtitle: 'Raw and unfiltered', items: memphisReleases, type: 'releases' as const, mood: 'Memphis Energy' },
-    { id: 'videos', title: 'Visuals', subtitle: 'Watch', items: videos, type: 'videos' as const, mood: undefined },
-    { id: 'smooth', title: 'Smooth Vibes', subtitle: 'Easy listening', items: smoothReleases, type: 'releases' as const, mood: 'Smooth Vibes' },
+    { 
+      id: 'latest', 
+      title: 'Latest Releases', 
+      subtitle: 'Fresh from the studio', 
+      items: releases.slice(0, 6), 
+      type: 'releases' as const 
+    },
+    { 
+      id: 'videos', 
+      title: 'Visuals', 
+      subtitle: 'Watch', 
+      items: videos.slice(0, 6), 
+      type: 'videos' as const 
+    },
   ].filter(shelf => shelf.items.length > 0)
   
   return (
@@ -49,7 +60,6 @@ export default function HomePage() {
           subtitle={shelf.subtitle}
           items={shelf.items}
           type={shelf.type}
-          mood={shelf.mood}
         />
       ))}
       

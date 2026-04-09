@@ -7,7 +7,7 @@ import { Play } from 'lucide-react'
 import { formatDuration, RELEASE_COVER_ART } from '@/lib/data'
 
 interface ReleaseGridProps {
-  releases: (Release & { tracks: Track[] })[]
+  releases: DbRelease[]
 }
 
 export function ReleaseGrid({ releases }: ReleaseGridProps) {
@@ -29,7 +29,7 @@ function ReleaseCard({ release }: { release: Release & { tracks: Track[] } }) {
     <Link href={`/listen/${release.id}`} className="group">
       <div className="relative aspect-square overflow-hidden rounded-xl bg-secondary transition-all group-hover:ring-2 group-hover:ring-accent/50">
         {/* Cover art */}
-        {coverArt && (
+        {coverArt ? (
           <Image
             src={coverArt}
             alt={`${release.title} single cover by Trey Trizzy`}
@@ -37,6 +37,10 @@ function ReleaseCard({ release }: { release: Release & { tracks: Track[] } }) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-secondary/80">
+            <Music className="h-16 w-16 text-muted-foreground/15" />
+          </div>
         )}
         
         {/* Play overlay */}
@@ -52,7 +56,7 @@ function ReleaseCard({ release }: { release: Release & { tracks: Track[] } }) {
         </div>
 
         {/* Featured badge */}
-        {release.isFeatured && (
+        {release.is_featured && (
           <div className="absolute right-3 top-3 rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground">
             Featured
           </div>
@@ -65,8 +69,12 @@ function ReleaseCard({ release }: { release: Release & { tracks: Track[] } }) {
         </h3>
         <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
           <span>{releaseYear}</span>
-          <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
-          <span>{release.tracks.length} tracks</span>
+          {tracks.length > 0 && (
+            <>
+              <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
+              <span>{tracks.length} track{tracks.length !== 1 ? 's' : ''}</span>
+            </>
+          )}
           {totalDuration > 0 && (
             <>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
