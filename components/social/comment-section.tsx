@@ -21,7 +21,7 @@ interface Comment {
   created_at: string
   updated_at: string
   user_id: string
-  profiles: Profile | null
+  profile: Profile | null
 }
 
 interface CommentSectionProps {

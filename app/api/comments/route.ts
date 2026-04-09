@@ -17,31 +17,47 @@ export async function GET(request: NextRequest) {
 
     const supabase = await createClient()
 
+    // First, get comments
     let query = supabase
       .from('comments')
-      .select(`
-        id,
-        text,
-        created_at,
-        updated_at,
-        user_id,
-        profiles (
-          id,
-          username,
-          display_name,
-          avatar_url
-        )
-      `)
+      .select('id, text, created_at, updated_at, user_id')
       .order('created_at', { ascending: false })
     
     if (contentId) query = query.eq('content_id', contentId)
     if (trackId) query = query.eq('track_id', trackId)
     
-    const { data, error } = await query
+    const { data: comments, error } = await query
 
     if (error) throw error
 
-    return NextResponse.json({ comments: data || [] })
+    if (!comments || comments.length === 0) {
+      return NextResponse.json({ comments: [] })
+    }
+
+    // Get unique user IDs
+    const userIds = [...new Set(comments.map(c => c.user_id))]
+
+    // Fetch profiles for those users
+    const { data: profiles } = await supabase
+      .from('profiles')
+      .select('id, username, display_name, avatar_url')
+      .in('id', userIds)
+
+    // Create a map for quick lookup
+    const profileMap = new Map(profiles?.map(p => [p.id, p]) || [])
+
+    // Combine comments with profile data
+    const commentsWithProfiles = comments.map(comment => ({
+      ...comment,
+      profile: profileMap.get(comment.user_id) || {
+        id: comment.user_id,
+        username: 'Anonymous',
+        display_name: 'Anonymous User',
+        avatar_url: null
+      }
+    }))
+
+    return NextResponse.json({ comments: commentsWithProfiles })
   } catch (error) {
     console.error('Error fetching comments:', error)
     return NextResponse.json({ error: 'Failed to fetch comments' }, { status: 500 })
@@ -83,7 +99,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { data, error } = await supabase
+    // Insert comment
+    const { data: comment, error } = await supabase
       .from('comments')
       .insert({
         user_id: user.id,
@@ -91,24 +108,29 @@ export async function POST(request: NextRequest) {
         track_id: track_id || null,
         text: text.trim(),
       })
-      .select(`
-        id,
-        text,
-        created_at,
-        updated_at,
-        user_id,
-        profiles (
-          id,
-          username,
-          display_name,
-          avatar_url
-        )
-      `)
+      .select('id, text, created_at, updated_at, user_id')
       .single()
 
     if (error) throw error
 
-    return NextResponse.json({ comment: data })
+    // Fetch the user's profile
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('id, username, display_name, avatar_url')
+      .eq('id', user.id)
+      .single()
+
+    return NextResponse.json({ 
+      comment: {
+        ...comment,
+        profile: profile || {
+          id: user.id,
+          username: 'Anonymous',
+          display_name: 'Anonymous User',
+          avatar_url: null
+        }
+      }
+    })
   } catch (error) {
     console.error('Error creating comment:', error)
     return NextResponse.json({ error: 'Failed to create comment' }, { status: 500 })
