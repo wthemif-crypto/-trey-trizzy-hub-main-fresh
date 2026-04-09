@@ -10,10 +10,10 @@ interface Message {
   id: string
   name: string
   email: string
-  subject: string
   message: string
   is_read: boolean
   created_at: string
+  user_id: string | null
 }
 
 export function MessagesPanel() {
@@ -26,7 +26,7 @@ export function MessagesPanel() {
     const supabase = createClient()
     
     const { data, error } = await supabase
-      .from("messages")
+      .from("fan_mail")
       .select("*")
       .order("created_at", { ascending: false })
 
@@ -44,8 +44,8 @@ export function MessagesPanel() {
     // Set up real-time subscription
     const supabase = createClient()
     const subscription = supabase
-      .channel("messages_changes")
-      .on("postgres_changes", { event: "*", schema: "public", table: "messages" }, () => {
+      .channel("fan_mail_changes")
+      .on("postgres_changes", { event: "*", schema: "public", table: "fan_mail" }, () => {
         fetchMessages()
       })
       .subscribe()
@@ -58,7 +58,7 @@ export function MessagesPanel() {
   const markAsRead = async (id: string) => {
     const supabase = createClient()
     await supabase
-      .from("messages")
+      .from("fan_mail")
       .update({ is_read: true })
       .eq("id", id)
     
@@ -68,7 +68,7 @@ export function MessagesPanel() {
   const deleteMessage = async (id: string) => {
     const supabase = createClient()
     await supabase
-      .from("messages")
+      .from("fan_mail")
       .delete()
       .eq("id", id)
     
@@ -91,7 +91,7 @@ export function MessagesPanel() {
       <div className="p-4 border-b border-border flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Mail className="w-5 h-5 text-primary" />
-          <h3 className="font-semibold">Contact Messages</h3>
+          <h3 className="font-semibold">Fan Mail</h3>
           {unreadCount > 0 && (
             <span className="px-2 py-0.5 bg-primary text-primary-foreground text-xs rounded-full">
               {unreadCount} new
@@ -131,7 +131,7 @@ export function MessagesPanel() {
                       )}
                       <p className="font-medium truncate">{msg.name}</p>
                     </div>
-                    <p className="text-sm text-muted-foreground truncate">{msg.subject}</p>
+                    <p className="text-sm text-muted-foreground truncate">{msg.message.substring(0, 50)}...</p>
                   </div>
                   <span className="text-xs text-muted-foreground flex-shrink-0">
                     {formatDistanceToNow(new Date(msg.created_at), { addSuffix: true })}
@@ -148,9 +148,9 @@ export function MessagesPanel() {
             <div className="space-y-4">
               <div className="flex items-start justify-between">
                 <div>
-                  <h4 className="font-semibold">{selectedMessage.subject}</h4>
+                  <h4 className="font-semibold">Fan Mail from {selectedMessage.name}</h4>
                   <p className="text-sm text-muted-foreground">
-                    From: {selectedMessage.name} ({selectedMessage.email})
+                    {selectedMessage.email}
                   </p>
                   <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
                     <Clock className="w-3 h-3" />
@@ -172,7 +172,7 @@ export function MessagesPanel() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => window.open(`mailto:${selectedMessage.email}?subject=Re: ${selectedMessage.subject}`)}
+                onClick={() => window.open(`mailto:${selectedMessage.email}?subject=Re: Your message to Trey Trizzy`)}
               >
                 Reply via Email
               </Button>
