@@ -162,38 +162,35 @@ export const releases: Release[] = [
   },
 ]
 
-// Sample tracks
+// Audio URLs mapping - add blob URLs here when uploaded
+// The keys match track IDs. Add your uploaded audio file URLs here.
+export const TRACK_AUDIO_URLS: Record<string, string> = {
+  // Example format (add your uploaded blob URLs):
+  // '6': 'https://yourblobstorage.blob.vercel-storage.com/oh-my.mp3',
+  // '4': 'https://yourblobstorage.blob.vercel-storage.com/grandmas.mp3',
+  // '5': 'https://yourblobstorage.blob.vercel-storage.com/treasured.mp3',
+  // '7': 'https://yourblobstorage.blob.vercel-storage.com/box.mp3',
+}
+
+// Helper to get track audio URL
+export function getTrackAudioUrl(trackId: string): string | undefined {
+  return TRACK_AUDIO_URLS[trackId]
+}
+
+// Sample tracks - each release now has a single track matching the title
 export const tracks: Track[] = [
+  // Oh My release tracks
   {
-    id: '1',
-    title: 'Intro',
-    duration: 142,
+    id: '6',
+    title: 'Oh My',
+    duration: 195,
     trackNumber: 1,
     isExplicit: false,
     releaseId: '1',
     isPublic: true,
     isMembersOnly: false,
   },
-  {
-    id: '2',
-    title: 'Late Night Drive',
-    duration: 234,
-    trackNumber: 2,
-    isExplicit: true,
-    releaseId: '1',
-    isPublic: true,
-    isMembersOnly: false,
-  },
-  {
-    id: '3',
-    title: 'Confessions',
-    duration: 198,
-    trackNumber: 3,
-    isExplicit: true,
-    releaseId: '1',
-    isPublic: true,
-    isMembersOnly: false,
-  },
+  // Grandma's release track
   {
     id: '4',
     title: "Grandma's",
@@ -204,6 +201,7 @@ export const tracks: Track[] = [
     isPublic: true,
     isMembersOnly: false,
   },
+  // Treasured release track
   {
     id: '5',
     title: 'Treasured',

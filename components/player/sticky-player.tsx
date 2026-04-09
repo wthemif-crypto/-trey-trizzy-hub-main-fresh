@@ -12,8 +12,11 @@ import {
   Volume2, 
   VolumeX,
   Maximize2,
-  Music
+  Music,
+  Lock,
+  Loader2
 } from 'lucide-react'
+import Link from 'next/link'
 import { useState, useRef, useEffect } from 'react'
 import { FullscreenPlayer } from './fullscreen-player'
 import { Slider } from '@/components/ui/slider'
@@ -34,6 +37,8 @@ export function StickyPlayer() {
     setVolume,
     toggleMute,
     seek,
+    audioState,
+    isAuthenticated,
   } = usePlayer()
 
   const [fullscreenOpen, setFullscreenOpen] = useState(false)
@@ -125,17 +130,34 @@ export function StickyPlayer() {
                   >
                     <SkipBack className="h-5 w-5 transition-transform hover:scale-110" />
                   </button>
-                  <button
-                    onClick={isPlaying ? pause : resume}
-                    className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background transition-all duration-200 hover:scale-110 active:scale-95 shadow-md-dark"
-                    aria-label={isPlaying ? 'Pause' : 'Play'}
-                  >
-                    {isPlaying ? (
-                      <Pause className="h-5 w-5" fill="currentColor" />
-                    ) : (
-                      <Play className="h-5 w-5 translate-x-0.5" fill="currentColor" />
-                    )}
-                  </button>
+                  {audioState === 'requires-auth' ? (
+                    <Link
+                      href="/auth/login"
+                      className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent transition-all duration-200 hover:scale-110 active:scale-95 shadow-md-dark"
+                      title="Sign in to listen"
+                    >
+                      <Lock className="h-5 w-5" />
+                    </Link>
+                  ) : audioState === 'loading' ? (
+                    <button
+                      disabled
+                      className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground/70 text-background transition-all duration-200 shadow-md-dark"
+                    >
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                    </button>
+                  ) : (
+                    <button
+                      onClick={isPlaying ? pause : resume}
+                      className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background transition-all duration-200 hover:scale-110 active:scale-95 shadow-md-dark"
+                      aria-label={isPlaying ? 'Pause' : 'Play'}
+                    >
+                      {isPlaying ? (
+                        <Pause className="h-5 w-5" fill="currentColor" />
+                      ) : (
+                        <Play className="h-5 w-5 translate-x-0.5" fill="currentColor" />
+                      )}
+                    </button>
+                  )}
                   <button
                     onClick={next}
                     className="flex h-10 w-10 items-center justify-center rounded-full transition-all duration-200 hover:bg-secondary/60 active:scale-95"
@@ -225,19 +247,34 @@ export function StickyPlayer() {
               {currentRelease?.title || 'Unknown Release'}
             </p>
           </div>
-          <div
-            onClick={(e) => {
-              e.stopPropagation()
-              isPlaying ? pause() : resume()
-            }}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background transition-all duration-200 hover:scale-110 active:scale-95"
-          >
-            {isPlaying ? (
-              <Pause className="h-4 w-4" fill="currentColor" />
-            ) : (
-              <Play className="h-4 w-4 translate-x-0.5" fill="currentColor" />
-            )}
-          </div>
+          {audioState === 'requires-auth' ? (
+            <Link
+              href="/auth/login"
+              onClick={(e) => e.stopPropagation()}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/20 text-accent transition-all duration-200 hover:scale-110 active:scale-95"
+              title="Sign in to listen"
+            >
+              <Lock className="h-4 w-4" />
+            </Link>
+          ) : audioState === 'loading' ? (
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground/70 text-background">
+              <Loader2 className="h-4 w-4 animate-spin" />
+            </div>
+          ) : (
+            <div
+              onClick={(e) => {
+                e.stopPropagation()
+                isPlaying ? pause() : resume()
+              }}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background transition-all duration-200 hover:scale-110 active:scale-95"
+            >
+              {isPlaying ? (
+                <Pause className="h-4 w-4" fill="currentColor" />
+              ) : (
+                <Play className="h-4 w-4 translate-x-0.5" fill="currentColor" />
+              )}
+            </div>
+          )}
         </button>
         
         {/* Progress indicator */}

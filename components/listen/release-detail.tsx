@@ -14,7 +14,9 @@ import {
   ArrowLeft,
   Clock,
   Shuffle,
-  MoreHorizontal
+  MoreHorizontal,
+  Lock,
+  Loader2
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
@@ -32,7 +34,9 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
     pause, 
     resume,
     setQueue,
-    toggleShuffle 
+    toggleShuffle,
+    audioState,
+    isAuthenticated,
   } = usePlayer()
 
   const isCurrentRelease = currentTrack?.releaseId === release.id
@@ -127,6 +131,17 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
               </p>
             )}
 
+            {/* Auth prompt for logged-out users */}
+            {!isAuthenticated && (
+              <div className="mt-6 flex items-center gap-3 rounded-xl bg-accent/10 border border-accent/20 px-4 py-3">
+                <Lock className="h-5 w-5 text-accent flex-shrink-0" />
+                <p className="text-sm text-muted-foreground">
+                  <Link href="/auth/login" className="text-accent font-medium hover:underline">Sign in</Link>
+                  {' '}to listen to full tracks
+                </p>
+              </div>
+            )}
+
             {/* Actions */}
             <div className="mt-8 flex flex-wrap gap-3">
               <Button 
@@ -134,8 +149,14 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                 size="lg"
                 className="group rounded-full bg-foreground px-8 py-3 text-background font-semibold transition-all duration-300 hover:shadow-lg-dark hover:scale-105 active:scale-95"
               >
-                <Play className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" fill="currentColor" />
-                Play Album
+                {audioState === 'loading' ? (
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                ) : !isAuthenticated ? (
+                  <Lock className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+                ) : (
+                  <Play className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" fill="currentColor" />
+                )}
+                {isAuthenticated ? 'Play Album' : 'Sign in to Play'}
               </Button>
               <Button 
                 onClick={handleShufflePlay}
@@ -197,7 +218,16 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                   >
                     {/* Track Number / Play Icon */}
                     <div className="flex h-8 w-8 items-center justify-center flex-shrink-0">
-                      {isTrackPlaying ? (
+                      {!isAuthenticated ? (
+                        <>
+                          <span className={cn(
+                            'group-hover:hidden text-xs font-medium text-muted-foreground'
+                          )}>
+                            {track.trackNumber}
+                          </span>
+                          <Lock className="hidden h-4 w-4 group-hover:block text-accent/70" />
+                        </>
+                      ) : isTrackPlaying ? (
                         <Pause className="h-4 w-4 text-accent" fill="currentColor" />
                       ) : (
                         <>

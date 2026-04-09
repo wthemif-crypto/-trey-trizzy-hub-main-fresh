@@ -16,8 +16,11 @@ import {
   Shuffle,
   ChevronDown,
   ListMusic,
-  Music
+  Music,
+  Lock,
+  Loader2
 } from 'lucide-react'
+import Link from 'next/link'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Slider } from '@/components/ui/slider'
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
@@ -54,6 +57,8 @@ export function FullscreenPlayer({
     toggleShuffle,
     cycleRepeatMode,
     seek,
+    audioState,
+    isAuthenticated,
   } = usePlayer()
 
   if (!currentTrack) return null
@@ -174,18 +179,38 @@ export function FullscreenPlayer({
             <SkipBack className="h-7 w-7" fill="currentColor" />
           </button>
           
-          <button
-            onClick={isPlaying ? pause : resume}
-            className="flex h-18 w-18 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105 active:scale-95"
-            style={{ width: '72px', height: '72px' }}
-            aria-label={isPlaying ? 'Pause' : 'Play'}
-          >
-            {isPlaying ? (
-              <Pause className="h-8 w-8" fill="currentColor" />
-            ) : (
-              <Play className="h-8 w-8 translate-x-1" fill="currentColor" />
-            )}
-          </button>
+          {audioState === 'requires-auth' ? (
+            <Link
+              href="/auth/login"
+              onClick={() => onOpenChange(false)}
+              className="flex items-center justify-center rounded-full bg-accent/20 text-accent transition-transform hover:scale-105 active:scale-95"
+              style={{ width: '72px', height: '72px' }}
+              title="Sign in to listen"
+            >
+              <Lock className="h-8 w-8" />
+            </Link>
+          ) : audioState === 'loading' ? (
+            <button
+              disabled
+              className="flex items-center justify-center rounded-full bg-foreground/70 text-background"
+              style={{ width: '72px', height: '72px' }}
+            >
+              <Loader2 className="h-8 w-8 animate-spin" />
+            </button>
+          ) : (
+            <button
+              onClick={isPlaying ? pause : resume}
+              className="flex items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105 active:scale-95"
+              style={{ width: '72px', height: '72px' }}
+              aria-label={isPlaying ? 'Pause' : 'Play'}
+            >
+              {isPlaying ? (
+                <Pause className="h-8 w-8" fill="currentColor" />
+              ) : (
+                <Play className="h-8 w-8 translate-x-1" fill="currentColor" />
+              )}
+            </button>
+          )}
           
           <button
             onClick={next}
