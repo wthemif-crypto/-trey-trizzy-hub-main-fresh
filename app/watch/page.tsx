@@ -7,6 +7,7 @@ import { DynamicVideoGrid } from '@/components/watch/dynamic-video-grid'
 import { Footer } from '@/components/layout/footer'
 import { Video } from 'lucide-react'
 import { EmptyState } from '@/components/ui/empty-state'
+import { PromoCallout } from '@/components/promo/promo-callout'
 
 export const metadata: Metadata = {
   title: 'Watch',
@@ -38,6 +39,13 @@ export default function WatchPage() {
           </div>
         </div>
       )}
+
+      {/* Promo Callout - TEMPORARY */}
+      <div className="mt-8 md:mt-10">
+        <div className="mx-auto max-w-7xl px-6">
+          <PromoCallout variant="compact" />
+        </div>
+      </div>
 
       {/* Filters */}
       <div className="mt-10 md:mt-14 pb-4">

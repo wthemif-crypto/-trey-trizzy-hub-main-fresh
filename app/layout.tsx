@@ -7,6 +7,8 @@ import { MobileNav } from '@/components/navigation/mobile-nav'
 import { DesktopNav } from '@/components/navigation/desktop-nav'
 import { MobileHeader } from '@/components/navigation/mobile-header'
 import { StickyPlayer } from '@/components/player/sticky-player'
+import { PromoBanner } from '@/components/promo/promo-banner'
+import { PromoModal } from '@/components/promo/promo-modal'
 import './globals.css'
 
 const inter = Inter({
@@ -91,14 +93,17 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <PlayerProvider>
+            {/* Promotional Banner - TEMPORARY */}
+            <PromoBanner />
+            
             {/* Desktop Navigation */}
             <DesktopNav />
             
             {/* Mobile Header */}
             <MobileHeader />
             
-            {/* Main Content */}
-            <main className="min-h-screen pt-14 pb-32 md:pt-0 md:pb-24">
+            {/* Main Content - extra top padding for promo banner */}
+            <main className="min-h-screen pt-24 pb-32 md:pt-10 md:pb-24">
               {children}
             </main>
             
@@ -107,6 +112,9 @@ export default function RootLayout({
             
             {/* Mobile Bottom Navigation */}
             <MobileNav />
+            
+            {/* Promotional Modal - TEMPORARY */}
+            <PromoModal />
           </PlayerProvider>
         </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
