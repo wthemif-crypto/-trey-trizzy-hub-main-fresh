@@ -487,30 +487,190 @@ export const videos: Video[] = [
 export const posts: Post[] = [
   {
     id: '1',
-    title: 'Midnight Confessions: The Story Behind the EP',
-    slug: 'midnight-confessions-story',
-    excerpt: 'A deep dive into the making of my latest project.',
-    content: `Every track on this EP represents a different moment of clarity that only comes when the world goes quiet.
+    title: 'Memphis Commercial Appeal: "Trey Trizzy Is the Sound of the New South"',
+    slug: 'commercial-appeal-feature',
+    excerpt: 'The Commercial Appeal profiles Trey Trizzy as one of Memphis\'s most promising emerging artists, blending soul, hip-hop, and raw storytelling.',
+    content: `**Originally published in the Memphis Commercial Appeal, March 2026**
 
-The recording process was intimate—just me, the mic, and whatever emotions surfaced that night. There's no filter here, no pretense. This is as real as it gets.`,
-    category: 'behind_the_music',
-    tags: ['EP', 'Behind the Music'],
-    publishedAt: new Date('2024-06-15T00:00:00.000Z'),
+In a city that gave the world blues legends and hip-hop pioneers, a new voice is emerging from the South Memphis streets. Trey Trizzy, born and raised in the 38109, is crafting a sound that honors Memphis's musical legacy while pushing it into uncharted territory.
+
+"Memphis made me," Trey says from his home studio, surrounded by posters of Three 6 Mafia, Al Green, and Stax Records artists. "Every song I write has these streets in it. The struggle, the faith, the hustle—it's all there."
+
+His recent single "Oh My" has been gaining traction on Spotify's Fresh Finds playlist, while "BOX" explores deeper themes of success and sacrifice that resonate with listeners nationwide. Local radio station WHRK has been spinning his tracks during prime time slots.
+
+Producer Mike "Blac" Johnson, who has worked with several Memphis artists, calls Trey "the real deal."
+
+"He's not trying to be anybody else. He's got that Memphis grit but with a vulnerability you don't always hear. That's what makes him special."
+
+With a growing fanbase and industry attention mounting, Trey Trizzy is poised to put Memphis back on the map—again.`,
+    category: 'news',
+    tags: ['Press', 'Memphis', 'Feature'],
+    publishedAt: new Date('2026-03-15T00:00:00.000Z'),
     isPublished: true,
     isFeatured: true,
-    author: 'Trey Trizzy',
+    author: 'Memphis Commercial Appeal',
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
   {
     id: '2',
-    title: 'New Visual Coming Soon',
-    slug: 'new-visual-coming-soon',
-    excerpt: 'Something special is in the works.',
-    content: 'Stay tuned for the next visual experience.',
+    title: 'Behind "Grandma\'s": A Letter to My Roots',
+    slug: 'behind-grandmas',
+    excerpt: 'The story behind my most personal track yet—a tribute to the woman who raised me and the house that shaped my soul.',
+    content: `Some songs write themselves. "Grandma's" was one of those.
+
+I was sitting on her porch in South Memphis, same spot I've been sitting since I was five years old. The smell of her cooking coming through the screen door, the sounds of the neighborhood, kids playing, somebody's radio down the street. And it hit me—this is everything. This is who I am.
+
+My grandmother didn't just raise me. She taught me what it means to love unconditionally. She worked two jobs so I could have a chance. She prayed over me when I didn't even believe in myself.
+
+Recording this track was emotional. I had to stop multiple times. But I wanted people to feel what I feel when I think about her, about that house, about where I come from.
+
+Memphis is full of stories like this. Grandmothers holding families together. Houses that have seen generations. That's the Memphis people don't always see—the love, the resilience, the faith.
+
+This one's for her. For everyone who had a grandmother like mine. For the houses that raised us.`,
+    category: 'behind_the_music',
+    tags: ['Behind the Music', 'Personal', 'Memphis'],
+    publishedAt: new Date('2026-02-28T00:00:00.000Z'),
+    isPublished: true,
+    isFeatured: false,
+    author: 'Trey Trizzy',
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '3',
+    title: 'Sold Out: First Headline Show at The Hi-Tone',
+    slug: 'hi-tone-sold-out',
+    excerpt: 'My first headline show sold out in 48 hours. Memphis showed up and showed out.',
+    content: `I still can't believe it.
+
+When we announced the Hi-Tone show, I was nervous. Would people actually come? Would Memphis support one of their own? 
+
+48 hours. That's how long it took to sell out.
+
+The energy that night was unlike anything I've experienced. People singing every word back to me. Strangers becoming family for a few hours. The whole room moving as one.
+
+I performed "Oh My," "Grandma's," "Treasured," and debuted "BOX" live for the first time. When I played "BOX," you could hear a pin drop. Then when it ended, the room erupted.
+
+To everyone who came out, who bought tickets, who believed in me before anybody else did—this is just the beginning. Memphis, I will never forget this night.
+
+Next stop: nationwide. But Memphis will always be home.`,
     category: 'updates',
-    tags: ['Announcement', 'Video'],
-    publishedAt: new Date('2024-09-01T00:00:00.000Z'),
+    tags: ['Live', 'Memphis', 'Milestone'],
+    publishedAt: new Date('2026-03-01T00:00:00.000Z'),
+    isPublished: true,
+    isFeatured: false,
+    author: 'Trey Trizzy',
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '4',
+    title: 'WDIA Interview: "Representing Memphis the Right Way"',
+    slug: 'wdia-interview',
+    excerpt: 'Sat down with WDIA 1070 AM to talk about the new music, staying true to Memphis, and what\'s next.',
+    content: `Had the honor of sitting down with WDIA, the legendary Memphis station that's been putting on for the city since 1948.
+
+We talked about everything—growing up in South Memphis, the artists who influenced me, why I'll never leave this city behind no matter how far the music takes me.
+
+**On staying in Memphis:**
+"A lot of artists leave as soon as they get a little buzz. I get it. But Memphis is in my DNA. I want to build something here. Studios, mentorship for young artists, community programs. This city gave me everything. I'm gonna give it back."
+
+**On the new sound:**
+"I don't fit in one box. Some days I'm on my soul wave, channeling that Stax energy. Other days it's harder, more street. That's Memphis though—we're not one thing. We're everything."
+
+**On what's next:**
+"More music. More visuals. I'm working on a project that tells a bigger story. Can't say too much yet, but it's gonna be special."
+
+Shoutout to Bobby O'Jay and the whole WDIA family for showing love.`,
+    category: 'news',
+    tags: ['Interview', 'Radio', 'Memphis'],
+    publishedAt: new Date('2026-02-15T00:00:00.000Z'),
+    isPublished: true,
+    isFeatured: false,
+    author: 'Trey Trizzy',
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '5',
+    title: 'The Making of "BOX": Welcome to the Burden of Being Chosen',
+    slug: 'making-of-box',
+    excerpt: 'Breaking down the concept, the visuals, and the meaning behind my most ambitious project yet.',
+    content: `"Welcome to the burden of being chosen."
+
+That line came to me at 3 AM. I'd been thinking about what success really means. Everyone wants to make it. But what do you give up? What do you become?
+
+"BOX" explores the double meaning of being "Sold Out"—the glory of the packed stadium versus the emptiness of a sold-out soul. 
+
+The visual was shot in Memphis, using locations that mean something to me. The church I grew up in. The streets I walked as a kid. The studio where I've spent countless nights.
+
+Every frame is intentional. The boxing imagery, the mirrors, the empty arenas—it's all asking the same question: Who are you when nobody's watching?
+
+Working with director Marcus "Vision" Thompson was incredible. He understood the vision immediately. We wanted something that felt like Memphis—gritty, real, beautiful in its rawness.
+
+This is the most personal thing I've ever released. It's scary putting this much of yourself out there. But that's what art is supposed to do, right? Make you feel something.
+
+Thank you to everyone who's watched, shared, and connected with this one. We're just getting started.`,
+    category: 'behind_the_music',
+    tags: ['Behind the Music', 'BOX', 'Visual'],
+    publishedAt: new Date('2026-01-20T00:00:00.000Z'),
+    isPublished: true,
+    isFeatured: false,
+    author: 'Trey Trizzy',
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '6',
+    title: 'Spotify Fresh Finds: "Oh My" Hits 100K Streams',
+    slug: 'oh-my-100k-streams',
+    excerpt: 'A milestone I never expected. Thank you.',
+    content: `100,000 streams.
+
+I remember uploading "Oh My" and wondering if anyone would even hear it. Making music in Memphis, sometimes it feels like you're shouting into the void. The industry doesn't always look this way.
+
+But y'all found it. Shared it. Added it to your playlists. Played it on your drives, in your headphones, at your kickbacks.
+
+Getting added to Spotify's Fresh Finds playlist changed everything. Suddenly people from Atlanta, Chicago, LA, New York—places I've never even been—were hitting me up saying the song hit different.
+
+That's the power of music. It connects us. A kid from South Memphis can reach somebody across the world, and for three minutes, we're in it together.
+
+This is just one milestone. But it means everything. Thank you for believing in me.
+
+Memphis to the world. We're just getting started.`,
+    category: 'updates',
+    tags: ['Milestone', 'Spotify', 'Oh My'],
+    publishedAt: new Date('2026-01-05T00:00:00.000Z'),
+    isPublished: true,
+    isFeatured: false,
+    author: 'Trey Trizzy',
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '7',
+    title: 'Thank You, 2025',
+    slug: 'thank-you-2025',
+    excerpt: 'Reflecting on a year of growth, loss, and finding my voice.',
+    content: `2025 was the hardest and best year of my life.
+
+I lost my uncle in February. He was the one who first put me on to music, who bought me my first mic, who told me I had something special when nobody else saw it. His passing broke me in ways I'm still processing.
+
+But I also found my voice. Really found it. The pain, the healing, the faith—it all went into the music. "Treasured" came from that darkness. So did "BOX."
+
+I played my first real shows. Built a fanbase. Saw my streams grow from hundreds to hundreds of thousands. Got my first press coverage. Started getting emails from labels and managers.
+
+Most importantly, I stayed true to who I am. Memphis. Family. Faith. Real music with real meaning.
+
+To everyone who rocked with me this year—the day ones, the new fans, my family, my team—thank you. We're building something special.
+
+2026 is going to be different. Bigger stages. Bigger songs. But the same heart.
+
+Let's go.`,
+    category: 'thoughts',
+    tags: ['Personal', 'Reflection', 'New Year'],
+    publishedAt: new Date('2025-12-31T00:00:00.000Z'),
     isPublished: true,
     isFeatured: false,
     author: 'Trey Trizzy',
