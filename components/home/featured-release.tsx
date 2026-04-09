@@ -37,10 +37,10 @@ export function FeaturedRelease() {
           <div className="flex flex-col md:flex-row md:items-center">
             {/* Album Art */}
             <div className="relative aspect-square w-full md:w-5/12 lg:w-2/5">
-              {releaseCoverArt[release.id] ? (
+              {RELEASE_COVER_ART[release.id] ? (
                 <Image
-                  src={releaseCoverArt[release.id]}
-                  alt={release.id === '1' ? 'Oh My single cover by Trey Trizzy' : `${release.title} cover art`}
+                  src={RELEASE_COVER_ART[release.id]}
+                  alt={`${release.title} single cover by Trey Trizzy`}
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 40vw"
