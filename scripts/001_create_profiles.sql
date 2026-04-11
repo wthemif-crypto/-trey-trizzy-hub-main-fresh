@@ -1,8 +1,12 @@
 -- Create profiles table to store user data
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
+  username text unique,
+  display_name text,
   full_name text,
   avatar_url text,
+  bio text,
+  is_admin boolean default false,
   is_day_one boolean default true,
   created_at timestamp with time zone default timezone('utc'::text, now()) not null,
   updated_at timestamp with time zone default timezone('utc'::text, now()) not null
@@ -11,10 +15,18 @@ create table if not exists public.profiles (
 -- Enable Row Level Security
 alter table public.profiles enable row level security;
 
+-- Drop existing policies if they exist
+drop policy if exists "Users can view their own profile" on public.profiles;
+drop policy if exists "Users can insert their own profile" on public.profiles;
+drop policy if exists "Users can update their own profile" on public.profiles;
+drop policy if exists "Users can delete their own profile" on public.profiles;
+drop policy if exists "profiles_select_all" on public.profiles;
+
 -- Create policies for profiles table
-create policy "Users can view their own profile" 
+-- Anyone can view all profiles (needed for comments/social features)
+create policy "profiles_select_all" 
   on public.profiles for select 
-  using (auth.uid() = id);
+  using (true);
 
 create policy "Users can insert their own profile" 
   on public.profiles for insert 
@@ -36,9 +48,11 @@ security definer
 set search_path = public
 as $$
 begin
-  insert into public.profiles (id, full_name, avatar_url)
+  insert into public.profiles (id, username, display_name, full_name, avatar_url)
   values (
     new.id,
+    coalesce(new.raw_user_meta_data ->> 'username', null),
+    coalesce(new.raw_user_meta_data ->> 'display_name', new.raw_user_meta_data ->> 'full_name', null),
     coalesce(new.raw_user_meta_data ->> 'full_name', null),
     coalesce(new.raw_user_meta_data ->> 'avatar_url', null)
   )

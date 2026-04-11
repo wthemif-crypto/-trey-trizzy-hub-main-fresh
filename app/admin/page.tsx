@@ -7,45 +7,7 @@ import { getAdminSession } from '@/lib/admin-auth'
 import { MessagesPanel } from '@/components/admin/messages-panel'
 import { FanMailPanel } from '@/components/admin/fan-mail-panel'
 import { FanPostsManager } from '@/components/admin/fan-posts-manager'
-
-const stats = [
-  {
-    title: 'Releases',
-    value: releases.length.toString(),
-    description: 'Total releases',
-    icon: Disc3,
-    href: '/admin/releases',
-    color: 'text-blue-500',
-    bgColor: 'bg-blue-500/10',
-  },
-  {
-    title: 'Tracks',
-    value: tracks.length.toString(),
-    description: 'Total tracks',
-    icon: Music,
-    href: '/admin/releases',
-    color: 'text-emerald-500',
-    bgColor: 'bg-emerald-500/10',
-  },
-  {
-    title: 'Videos',
-    value: videos.length.toString(),
-    description: 'Total videos',
-    icon: Video,
-    href: '/admin/videos',
-    color: 'text-purple-500',
-    bgColor: 'bg-purple-500/10',
-  },
-  {
-    title: 'Posts',
-    value: posts.length.toString(),
-    description: 'Blog posts',
-    icon: FileText,
-    href: '/admin/posts',
-    color: 'text-amber-500',
-    bgColor: 'bg-amber-500/10',
-  },
-]
+import { createClient } from '@/lib/supabase/server'
 
 const quickActions = [
   { label: 'Add Release', href: '/admin/releases/new', icon: Disc3 },
@@ -60,6 +22,76 @@ export default async function AdminDashboard() {
   if (!session) {
     redirect('/admin/login')
   }
+
+  const supabase = await createClient()
+
+  // Helper to get content count by type from Supabase
+  async function getContentCount(type: string): Promise<number> {
+    try {
+      const { count, error } = await supabase
+        .from('content')
+        .select('id', { count: 'exact', head: true })
+        .eq('type', type)
+      
+      if (error || count === null) {
+        // Fallback to static data counts
+        if (type === 'music') return tracks.length
+        if (type === 'video') return videos.length
+        return 0
+      }
+      return count
+    } catch {
+      // Fallback to static data counts
+      if (type === 'music') return tracks.length
+      if (type === 'video') return videos.length
+      return 0
+    }
+  }
+
+  // Fetch dynamic counts
+  const [musicCount, videoCount] = await Promise.all([
+    getContentCount('music'),
+    getContentCount('video'),
+  ])
+
+  const stats = [
+    {
+      title: 'Releases',
+      value: releases.length.toString(),
+      description: 'Total releases',
+      icon: Disc3,
+      href: '/admin/releases',
+      color: 'text-blue-500',
+      bgColor: 'bg-blue-500/10',
+    },
+    {
+      title: 'Tracks',
+      value: musicCount.toString(),
+      description: 'Total tracks',
+      icon: Music,
+      href: '/admin/releases',
+      color: 'text-emerald-500',
+      bgColor: 'bg-emerald-500/10',
+    },
+    {
+      title: 'Videos',
+      value: videoCount.toString(),
+      description: 'Total videos',
+      icon: Video,
+      href: '/admin/videos',
+      color: 'text-purple-500',
+      bgColor: 'bg-purple-500/10',
+    },
+    {
+      title: 'Posts',
+      value: posts.length.toString(),
+      description: 'Blog posts',
+      icon: FileText,
+      href: '/admin/posts',
+      color: 'text-amber-500',
+      bgColor: 'bg-amber-500/10',
+    },
+  ]
 
   return (
     <div className="space-y-8 pb-20 md:pb-8">
