@@ -1,16 +1,45 @@
 'use client'
 
 import { usePhotos, type Content } from '@/hooks/use-content'
-import Image from 'next/image'
 import { useState } from 'react'
-import { Lock, Loader2, X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Lock, Loader2, X, ChevronLeft, ChevronRight, ImageIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
-import { ImageIcon } from 'lucide-react'
+
+const STATIC_PHOTOS: Content[] = [
+  {
+    id: 'editorial-portrait-apr-2026',
+    title: 'Editorial Portrait',
+    description: 'High-fashion studio editorial portrait.',
+    type: 'photo',
+    url: 'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:aa67bcba-b975-465c-85a1-01007efa5be3',
+    thumbnail_url: 'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:aa67bcba-b975-465c-85a1-01007efa5be3',
+    is_premium: false,
+    is_published: true,
+    metadata: {
+      source: 'static-gallery',
+      placement: 'gallery',
+    },
+    created_at: '2026-04-12T21:30:00.000Z',
+    updated_at: '2026-04-12T21:30:00.000Z',
+  },
+]
+
+function mergePhotos(dynamicPhotos: Content[]): Content[] {
+  const merged = [...STATIC_PHOTOS, ...dynamicPhotos]
+  const deduped = merged.filter(
+    (item, index, items) => items.findIndex((entry) => entry.id === item.id) === index
+  )
+
+  return deduped.sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  )
+}
 
 export function GalleryGrid() {
   const { content: photos, isLoading } = usePhotos()
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
+  const allPhotos = mergePhotos(photos)
 
   if (isLoading) {
     return (
@@ -20,7 +49,7 @@ export function GalleryGrid() {
     )
   }
 
-  if (photos.length === 0) {
+  if (allPhotos.length === 0) {
     return (
       <EmptyState
         icon={ImageIcon}
@@ -30,7 +59,7 @@ export function GalleryGrid() {
     )
   }
 
-  const selectedPhoto = selectedIndex !== null ? photos[selectedIndex] : null
+  const selectedPhoto = selectedIndex !== null ? allPhotos[selectedIndex] : null
 
   const handlePrev = () => {
     if (selectedIndex !== null && selectedIndex > 0) {
@@ -39,7 +68,7 @@ export function GalleryGrid() {
   }
 
   const handleNext = () => {
-    if (selectedIndex !== null && selectedIndex < photos.length - 1) {
+    if (selectedIndex !== null && selectedIndex < allPhotos.length - 1) {
       setSelectedIndex(selectedIndex + 1)
     }
   }
@@ -48,7 +77,7 @@ export function GalleryGrid() {
     <>
       {/* Masonry-style Grid */}
       <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
-        {photos.map((photo, index) => (
+        {allPhotos.map((photo, index) => (
           <GalleryItem
             key={photo.id}
             photo={photo}
@@ -86,7 +115,7 @@ export function GalleryGrid() {
             size="icon"
             className="absolute right-4 top-1/2 -translate-y-1/2 disabled:opacity-30"
             onClick={handleNext}
-            disabled={selectedIndex === photos.length - 1}
+            disabled={selectedIndex === allPhotos.length - 1}
           >
             <ChevronRight className="h-8 w-8" />
           </Button>
