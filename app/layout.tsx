@@ -1,29 +1,18 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
 import { PlayerProvider } from '@/contexts/player-context'
-import { MobileNav } from '@/components/navigation/mobile-nav'
-import { DesktopNav } from '@/components/navigation/desktop-nav'
-import { MobileHeader } from '@/components/navigation/mobile-header'
+import { MobileNav } from '../components/navigation/mobile-nav'
+import { DesktopNav } from '../components/navigation/desktop-nav'
+import { MobileHeader } from '../components/navigation/mobile-header'
 import { StickyPlayer } from '@/components/player/sticky-player'
 import { PromoBanner } from '@/components/promo/promo-banner'
 import { PromoModal } from '@/components/promo/promo-modal'
+import { SITE_URL } from '@/lib/site-config'
 import './globals.css'
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair',
-  display: 'swap',
-})
-
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Trey Trizzy | Official Artist Hub',
     template: '%s | Trey Trizzy',
@@ -47,6 +36,9 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+  verification: {
+    google: 'Qnv5OnO461adf0kytNj9s6i_LOdPE5kZzWhcLvOKKUo',
   },
   icons: {
     icon: [
@@ -76,6 +68,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({
@@ -85,7 +78,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`} suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@400..900&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="app-body font-sans antialiased" suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -103,7 +104,7 @@ export default function RootLayout({
             <MobileHeader />
             
             {/* Main Content - extra top padding for promo banner */}
-            <main className="min-h-screen pt-24 pb-32 md:pt-10 md:pb-24">
+            <main className="app-main-shell pt-24 pb-32 md:pt-10 md:pb-24">
               {children}
             </main>
             

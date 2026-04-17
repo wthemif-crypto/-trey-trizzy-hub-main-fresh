@@ -206,10 +206,10 @@ export function CommentSection({ contentId, trackId, className }: CommentSection
             <div key={comment.id} className="flex gap-3">
               {/* Avatar */}
               <div className="flex-shrink-0">
-                {comment.profiles?.avatar_url ? (
+                {comment.profile?.avatar_url ? (
                   <Image
-                    src={comment.profiles.avatar_url}
-                    alt={comment.profiles.display_name || 'User'}
+                    src={comment.profile.avatar_url}
+                    alt={comment.profile.display_name || 'User'}
                     width={40}
                     height={40}
                     className="rounded-full"
@@ -225,7 +225,7 @@ export function CommentSection({ contentId, trackId, className }: CommentSection
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="font-medium">
-                    {comment.profiles?.display_name || comment.profiles?.username || 'Anonymous'}
+                    {comment.profile?.display_name || comment.profile?.username || 'Anonymous'}
                   </span>
                   <span className="text-xs text-muted-foreground">
                     {formatDate(comment.created_at)}

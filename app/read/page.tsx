@@ -1,54 +1,45 @@
 import { Metadata } from 'next'
-import { posts } from '@/lib/data'
-import { PostGrid } from '@/components/read/post-grid'
-import { PostFilters } from '@/components/read/post-filters'
+import { getFeaturedRelease, posts } from '@/lib/data'
+import { ReadHub } from '@/components/read/read-hub'
 import { Footer } from '@/components/layout/footer'
-import { FileText } from 'lucide-react'
-import { EmptyState } from '@/components/ui/empty-state'
 
 export const metadata: Metadata = {
-  title: 'Read',
-  description: 'News, updates, stories behind the music, and more from Trey Trizzy.',
+  title: 'Read the story',
+  description:
+    'A curated storytelling hub for Trey Trizzy: press, rollout updates, behind-the-music stories, and the songs that matter now.',
 }
 
 export default function ReadPage() {
-  const publishedPosts = posts.filter(p => p.isPublished)
+  const publishedPosts = posts
+    .filter((post) => post.isPublished)
+    .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime())
+  const featuredRelease = getFeaturedRelease()
   const hasPosts = publishedPosts.length > 0
 
   return (
     <>
-      {/* Page Header */}
       <div className="pt-28 md:pt-36 pb-4">
         <div className="mx-auto max-w-7xl px-6">
           <div className="max-w-3xl">
             <h1 className="font-serif text-5xl font-bold italic leading-tight text-balance sm:text-6xl md:text-7xl lg:text-8xl">
-              Read
+              Read the story
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-muted-foreground/80">
-              News, stories behind the music, and thoughts from the journey.
+              Start here to understand Trey Trizzy's current era, the music behind the moments,
+              and the stories that connect you deeper.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="mt-10 md:mt-14 pb-4">
-        <div className="mx-auto max-w-7xl px-6">
-          <PostFilters />
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="mt-10 md:mt-14 py-12">
+      <div className="mt-10 md:mt-14">
         <div className="mx-auto max-w-7xl px-6">
           {hasPosts ? (
-            <PostGrid posts={publishedPosts} />
+            <ReadHub posts={publishedPosts} currentEraRelease={featuredRelease} />
           ) : (
-            <EmptyState
-              icon={FileText}
-              title="Stories Coming Soon"
-              description="New posts and updates are on the way. Check back soon."
-            />
+            <div className="py-20">
+              <p className="text-center text-lg text-muted-foreground/80">Stories are being curated. Check back soon.</p>
+            </div>
           )}
         </div>
       </div>

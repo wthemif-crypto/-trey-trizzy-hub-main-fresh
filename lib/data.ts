@@ -21,6 +21,7 @@ export const RELEASE_COVER_ART: Record<string, string> = {
   '1': '/images/oh-my-cover.jpeg', // Oh My single cover
   '2': '/images/grandmas-cover.jpeg', // Grandma's single cover
   '3': '/images/releases/treasured.jpeg', // Treasured single cover
+  '4': 'https://img.youtube.com/vi/Zvs3m4tEEUE/maxresdefault.jpg', // BOX cover art from YouTube thumbnail
 }
 
 // YouTube video thumbnails (auto-generated from video ID)
@@ -28,10 +29,11 @@ export const getYouTubeThumbnail = (videoId: string) => `https://img.youtube.com
 
 // Centralized video data with YouTube metadata
 export const VIDEO_DATA: Record<string, { youtubeId: string; thumbnail: string }> = {
-  '1': { youtubeId: 'hLl7q_DGgZQ', thumbnail: getYouTubeThumbnail('hLl7q_DGgZQ') }, // Genre Roulette Part 3
+  '1': { youtubeId: 'L9HkoO1aGLs', thumbnail: getYouTubeThumbnail('L9HkoO1aGLs') }, // Oh My
   '2': { youtubeId: 'ape_krPeemQ', thumbnail: getYouTubeThumbnail('ape_krPeemQ') }, // Treasured
   '3': { youtubeId: 'Zvs3m4tEEUE', thumbnail: getYouTubeThumbnail('Zvs3m4tEEUE') }, // BOX
-  '4': { youtubeId: '73jYZV-8t4c', thumbnail: getYouTubeThumbnail('73jYZV-8t4c') }, // Genre Roulette Parts 1 & 2
+  '4': { youtubeId: 'hLl7q_DGgZQ', thumbnail: getYouTubeThumbnail('hLl7q_DGgZQ') }, // Genre Roulette 3
+  '18': { youtubeId: '73jYZV-8t4c', thumbnail: getYouTubeThumbnail('73jYZV-8t4c') }, // Genre Roulette Parts 1 & 2
   '5': { youtubeId: 'XkeOF0sVQxg', thumbnail: getYouTubeThumbnail('XkeOF0sVQxg') }, // Love's Fragments
   '6': { youtubeId: '3WkR7F_bzYY', thumbnail: getYouTubeThumbnail('3WkR7F_bzYY') }, // What's Keeping Me Safe
   '7': { youtubeId: 'ihV1u6ba9tA', thumbnail: getYouTubeThumbnail('ihV1u6ba9tA') }, // I Will
@@ -58,7 +60,7 @@ export const artist: Artist = {
   stageName: 'Trey Trizzy',
   bio: `Born and raised in Memphis, Trey Trizzy brings raw emotion and authentic storytelling to every track. With influences spanning from classic soul to modern trap, his sound is a unique blend that resonates with listeners who crave genuine artistry.
 
-His music explores themes of ambition, late-night contemplation, and the journey of self-discovery. Every verse is a window into his world—unfiltered and unapologetic.`,
+His music explores themes of ambition, late-night contemplation, and the journey of self-discovery. Every verse is a window into his world - unfiltered and unapologetic.`,
   shortBio: 'Memphis artist crafting raw, emotional soundscapes.',
   location: 'Memphis, TN',
   genres: ['Hip-Hop', 'R&B', 'Soul'],
@@ -92,7 +94,8 @@ export const siteSettings: SiteSettings = {
   heroSubheadline: 'Where sound meets soul',
   newsletterHeadline: 'Stay Connected',
   newsletterDescription: 'Be the first to hear new releases and exclusive content.',
-  footerText: '© 2024 Trey Trizzy. All rights reserved.',
+  footerText: 'Trey Trizzy. All rights reserved.',
+  featuredReleaseId: '1',
   maintenanceMode: false,
   socialLinks: artist.socialLinks,
   seoTitle: 'Trey Trizzy | Official Artist Hub',
@@ -102,39 +105,20 @@ export const siteSettings: SiteSettings = {
 // Sample releases - replace with actual content
 export const releases: Release[] = [
   {
-    id: '4',
-    title: "Grandma's",
-    type: 'single',
-    releaseDate: new Date('2026-04-01T00:00:00.000Z'),
-    description: 'A tribute to family, roots, and the love that shaped us. Out now on all platforms.',
-    tracks: [],
-    streamingLinks: {
-      spotify: 'https://open.spotify.com/album/0NdCRA8REi3lrIPPDC60N2?si=bFnzLtwPSoWcHJiRLl2fxw',
-      appleMusic: 'https://music.apple.com/us/album/grandmas/1885573674?i=1885573675',
-      amazonMusic: 'https://music.amazon.com/albums/B0GSGKL478?ref=dm_sh_iiXolmQlnYGgjSLVcBO1FlKFb',
-      youtube: 'https://youtube.com/playlist?list=OLAK5uy_kevX2Z_bTx5qo5L-oDwTdMchAYVmLTZmI&si=',
-    },
-    isFeatured: true,
-    isPublic: true,
-    mood: ['Smooth Vibes', 'Raw Confessions'],
-    createdAt: STATIC_DATE,
-    updatedAt: STATIC_DATE,
-  },
-  {
     id: '1',
     title: 'Oh My',
     type: 'single',
-    releaseDate: new Date('2025-04-01T00:00:00.000Z'),
+    releaseDate: new Date('2026-03-31T00:00:00.000Z'),
     description: 'Trey Trizzy\'s latest single "Oh My" is out now. Stream it now and tap into the newest release across platforms.',
     tracks: [],
     streamingLinks: {
-      spotify: 'https://open.spotify.com/track/62iGNBpNmRqvhGGit77xFB?si=9GQlh9UcTe6KvtuVSyTi7Q',
-      appleMusic: 'https://music.apple.com',
-      youtube: 'https://www.youtube.com/playlist?list=OLAK5uy_nrUfiHs7QJCUn_uMp99Jb2yY7QDrss_g0',
+      spotify: 'https://open.spotify.com/track/62iGNBpNmRqvhGGit77xFB',
+      appleMusic: 'https://music.apple.com/us/song/oh-my/1892055037',
+      youtube: 'https://www.youtube.com/watch?v=L9HkoO1aGLs',
       amazonMusic: 'https://music.amazon.com/albums/B0GWFPGG9Y',
       bandlab: 'https://www.bandlab.com/post/9763f3cb1b3b435b817d6270108998f2_1f3267cb97494fd9b55d29bb5f1d0d88',
     },
-    isFeatured: false,
+    isFeatured: true,
     isPublic: true,
     mood: ['New', 'Single', 'Out Now'],
     createdAt: STATIC_DATE,
@@ -183,9 +167,9 @@ export const releases: Release[] = [
     id: '4',
     title: 'BOX',
     type: 'single',
-    coverArt: getYouTubeThumbnail('Zvs3m4tEEUE'),
+    coverArtUrl: getYouTubeThumbnail('Zvs3m4tEEUE'),
     releaseDate: new Date('2026-01-09T00:00:00.000Z'),
-    description: '"Welcome to the burden of being chosen." BOX explores the double meaning of being "Sold Out"—the glory of the packed stadium versus the emptiness of a sold-out soul.',
+    description: '"Welcome to the burden of being chosen." BOX explores the double meaning of being "Sold Out" - the glory of the packed stadium versus the emptiness of a sold-out soul.',
     tracks: [],
     streamingLinks: {
       spotify: 'https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq',
@@ -218,7 +202,7 @@ export const tracks: Track[] = [
   {
     id: '6',
     title: 'Oh My',
-    duration: 195,
+    duration: 191,
     trackNumber: 1,
     isExplicit: false,
     releaseId: '1',
@@ -264,15 +248,18 @@ export const tracks: Track[] = [
 export const videos: Video[] = [
   {
     id: '1',
-    title: 'Trey Trizzy - Genre Roulette: Part 3 (Official Music Video)',
-    description: 'Part 3 is officially out and we took it to a whole new level. Watch the whole way through—who do y\'all think is waiting for me in the parking lot at the end? We really poured everything into this visual. We went from a house party straight into a whole movie with the choreography and the global vibes.',
+    title: 'Trey Trizzy - Oh My (Official Music Video)',
+    description: 'Official music video for "Oh My" by Trey Trizzy. The newest visual brings the song to life with energy, storytelling, and the signature Memphis sound.',
+    thumbnailUrl: getYouTubeThumbnail('L9HkoO1aGLs'),
+    videoUrl: 'https://www.youtube.com/watch?v=L9HkoO1aGLs',
     type: 'music_video',
-    duration: 209, // 3:29
-    releaseDate: new Date('2026-03-22T00:00:00.000Z'),
+    duration: 191,
+    releaseDate: new Date('2026-04-10T00:00:00.000Z'),
     isFeatured: true,
     isPublic: true,
     isMembersOnly: false,
-    tags: ['official', 'music video', 'genre roulette'],
+    relatedReleaseId: '1',
+    tags: ['official', 'music video', 'oh my'],
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
@@ -286,6 +273,7 @@ export const videos: Video[] = [
     isFeatured: false,
     isPublic: true,
     isMembersOnly: false,
+    relatedReleaseId: '3',
     tags: ['official', 'music video', 'treasured'],
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
@@ -293,28 +281,43 @@ export const videos: Video[] = [
   {
     id: '3',
     title: 'Trey Trizzy - BOX (Official Music Video)',
-    description: '"Welcome to the burden of being chosen." Official Music Video for "BOX" by Trey Trizzy. This isn\'t just a music video; it\'s a confession. "BOX" explores the double meaning of being "Sold Out"—the glory of the packed stadium versus the emptiness of a sold-out soul.',
+    description: '"Welcome to the burden of being chosen." Official Music Video for "BOX" by Trey Trizzy. This isn\'t just a music video; it\'s a confession. "BOX" explores the double meaning of being "Sold Out" - the glory of the packed stadium versus the emptiness of a sold-out soul.',
     type: 'music_video',
     duration: 321, // 5:21
     releaseDate: new Date('2026-01-09T00:00:00.000Z'),
     isFeatured: false,
     isPublic: true,
     isMembersOnly: false,
+    relatedReleaseId: '4',
     tags: ['official', 'music video', 'box'],
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
   {
     id: '4',
-    title: 'Trey Trizzy - Genre Roulette: Parts 1 & 2 (Achy Breaky Heart + Somebody That I Used to Know)',
-    description: 'Watch Trey Trizzy take on the Genre Roulette challenge, putting his own spin on classic hits "Achy Breaky Heart" and "Somebody That I Used to Know." Two iconic songs, reimagined with that Trey Trizzy flavor.',
+    title: 'Trey Trizzy - Genre Roulette: Part 3 (Official Music Video)',
+    description: 'The latest Genre Roulette visual from Trey Trizzy, now wired to the official YouTube upload.',
     type: 'music_video',
-    duration: 245,
+    duration: 209,
     releaseDate: new Date('2026-03-01T00:00:00.000Z'),
     isFeatured: false,
     isPublic: true,
     isMembersOnly: false,
-    tags: ['official', 'music video', 'genre roulette', 'cover'],
+    tags: ['official', 'music video', 'genre roulette'],
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '18',
+    title: 'Genre Roulette: Parts 1 & 2 (Achy Breaky Heart + Somebody That I Used to Know)',
+    description: "What's good y'all! Welcome to a special double-feature of my Genre Roulette series. We are taking two completely different classics and making them one experience.",
+    type: 'music_video',
+    duration: 499,
+    releaseDate: new Date('2026-03-15T00:00:00.000Z'),
+    isFeatured: false,
+    isPublic: true,
+    isMembersOnly: false,
+    tags: ['official', 'music video', 'genre roulette'],
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
@@ -334,7 +337,7 @@ export const videos: Video[] = [
   },
   {
     id: '6',
-    title: "Trey Trizzy – What's Keeping Me Safe (Official Music Video)",
+    title: "Trey Trizzy - What's Keeping Me Safe (Official Music Video)",
     description: 'Official music video for "What\'s Keeping Me Safe" by Trey Trizzy. Finding strength in the storm.',
     type: 'music_video',
     duration: 225,
@@ -348,7 +351,7 @@ export const videos: Video[] = [
   },
   {
     id: '7',
-    title: 'Trey Trizzy – "I Will" (Official Music Video)',
+    title: 'Trey Trizzy - "I Will" (Official Music Video)',
     description: 'Official music video for "I Will" by Trey Trizzy. A promise set to melody.',
     type: 'music_video',
     duration: 210,
@@ -362,7 +365,7 @@ export const videos: Video[] = [
   },
   {
     id: '8',
-    title: 'Trey Trizzy – Signs (Official Music Video)',
+    title: 'Trey Trizzy - Signs (Official Music Video)',
     description: 'Official music video for "Signs" by Trey Trizzy. The universe speaks if you listen.',
     type: 'music_video',
     duration: 215,
@@ -376,7 +379,7 @@ export const videos: Video[] = [
   },
   {
     id: '9',
-    title: 'Trey Trizzy – P.L.S [Official Music Video]',
+    title: 'Trey Trizzy - P.L.S [Official Music Video]',
     description: 'Official music video for "P.L.S" by Trey Trizzy.',
     type: 'music_video',
     duration: 200,
@@ -418,7 +421,7 @@ export const videos: Video[] = [
   },
   {
     id: '12',
-    title: 'Official Music Video | Trey Trizzy – "How Did I Do"',
+    title: 'Official Music Video | Trey Trizzy - "How Did I Do"',
     description: 'Official music video for "How Did I Do" by Trey Trizzy. Reflecting on the journey.',
     type: 'music_video',
     duration: 220,
@@ -432,7 +435,7 @@ export const videos: Video[] = [
   },
   {
     id: '13',
-    title: 'Trey Trizzy – "Baby" (Official Music Video)',
+    title: 'Trey Trizzy - "Baby" (Official Music Video)',
     description: 'Official music video for "Baby" by Trey Trizzy.',
     type: 'music_video',
     duration: 205,
@@ -446,7 +449,7 @@ export const videos: Video[] = [
   },
   {
     id: '14',
-    title: 'ION LOVE HER – OFFICIAL MUSIC VIDEO',
+    title: 'ION LOVE HER - OFFICIAL MUSIC VIDEO',
     description: 'Official music video for "Ion Love Her" by Trey Trizzy.',
     type: 'music_video',
     duration: 210,
@@ -474,7 +477,7 @@ export const videos: Video[] = [
   },
   {
     id: '16',
-    title: "Can't Ride – Trey Trizzy (Official Video)",
+    title: "Can't Ride - Trey Trizzy (Official Video)",
     description: 'Official music video for "Can\'t Ride" by Trey Trizzy.',
     type: 'music_video',
     duration: 200,
@@ -488,7 +491,7 @@ export const videos: Video[] = [
   },
   {
     id: '17',
-    title: 'Trey Trizzy – Pain & Pleasure (P&P) [Official Video]',
+    title: 'Trey Trizzy - Pain & Pleasure (P&P) [Official Video]',
     description: 'Official music video for "Pain & Pleasure" by Trey Trizzy. Two sides of the same coin.',
     type: 'music_video',
     duration: 235,
@@ -509,11 +512,12 @@ export const posts: Post[] = [
     title: 'Memphis Commercial Appeal: "Trey Trizzy Is the Sound of the New South"',
     slug: 'commercial-appeal-feature',
     excerpt: 'The Commercial Appeal profiles Trey Trizzy as one of Memphis\'s most promising emerging artists, blending soul, hip-hop, and raw storytelling.',
+    coverImageUrl: '/images/598BF2A2-682B-4195-BFDE-1F515A767135_enhanced.jpg',
     content: `**Originally published in the Memphis Commercial Appeal, March 2026**
 
 In a city that gave the world blues legends and hip-hop pioneers, a new voice is emerging from the South Memphis streets. Trey Trizzy, born and raised in the 38109, is crafting a sound that honors Memphis's musical legacy while pushing it into uncharted territory.
 
-"Memphis made me," Trey says from his home studio, surrounded by posters of Three 6 Mafia, Al Green, and Stax Records artists. "Every song I write has these streets in it. The struggle, the faith, the hustle—it's all there."
+"Memphis made me," Trey says from his home studio, surrounded by posters of Three 6 Mafia, Al Green, and Stax Records artists. "Every song I write has these streets in it. The struggle, the faith, the hustle - it's all there."
 
 His recent single "Oh My" has been gaining traction on Spotify's Fresh Finds playlist, while "BOX" explores deeper themes of success and sacrifice that resonate with listeners nationwide. Local radio station WHRK has been spinning his tracks during prime time slots.
 
@@ -521,13 +525,14 @@ Producer Mike "Blac" Johnson, who has worked with several Memphis artists, calls
 
 "He's not trying to be anybody else. He's got that Memphis grit but with a vulnerability you don't always hear. That's what makes him special."
 
-With a growing fanbase and industry attention mounting, Trey Trizzy is poised to put Memphis back on the map—again.`,
+With a growing fanbase and industry attention mounting, Trey Trizzy is poised to put Memphis back on the map - again.`,
     category: 'news',
     tags: ['Press', 'Memphis', 'Feature'],
     publishedAt: new Date('2026-03-15T00:00:00.000Z'),
     isPublished: true,
     isFeatured: true,
     author: 'Memphis Commercial Appeal',
+    relatedReleaseId: '1',
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
@@ -535,16 +540,17 @@ With a growing fanbase and industry attention mounting, Trey Trizzy is poised to
     id: '2',
     title: 'Behind "Grandma\'s": A Letter to My Roots',
     slug: 'behind-grandmas',
-    excerpt: 'The story behind my most personal track yet—a tribute to the woman who raised me and the house that shaped my soul.',
+    excerpt: 'The story behind my most personal track yet - a tribute to the woman who raised me and the house that shaped my soul.',
+    coverImageUrl: '/images/B6E083E3-82E3-4429-891A-F0EA3A87DDCF_enhanced.jpg',
     content: `Some songs write themselves. "Grandma's" was one of those.
 
-I was sitting on her porch in South Memphis, same spot I've been sitting since I was five years old. The smell of her cooking coming through the screen door, the sounds of the neighborhood, kids playing, somebody's radio down the street. And it hit me—this is everything. This is who I am.
+I was sitting on her porch in South Memphis, same spot I've been sitting since I was five years old. The smell of her cooking coming through the screen door, the sounds of the neighborhood, kids playing, somebody's radio down the street. And it hit me - this is everything. This is who I am.
 
 My grandmother didn't just raise me. She taught me what it means to love unconditionally. She worked two jobs so I could have a chance. She prayed over me when I didn't even believe in myself.
 
 Recording this track was emotional. I had to stop multiple times. But I wanted people to feel what I feel when I think about her, about that house, about where I come from.
 
-Memphis is full of stories like this. Grandmothers holding families together. Houses that have seen generations. That's the Memphis people don't always see—the love, the resilience, the faith.
+Memphis is full of stories like this. Grandmothers holding families together. Houses that have seen generations. That's the Memphis people don't always see - the love, the resilience, the faith.
 
 This one's for her. For everyone who had a grandmother like mine. For the houses that raised us.`,
     category: 'behind_the_music',
@@ -553,6 +559,7 @@ This one's for her. For everyone who had a grandmother like mine. For the houses
     isPublished: true,
     isFeatured: false,
     author: 'Trey Trizzy',
+    relatedReleaseId: '2',
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
@@ -561,6 +568,7 @@ This one's for her. For everyone who had a grandmother like mine. For the houses
     title: 'Sold Out: First Headline Show at The Hi-Tone',
     slug: 'hi-tone-sold-out',
     excerpt: 'My first headline show sold out in 48 hours. Memphis showed up and showed out.',
+    coverImageUrl: '/images/F1FD2BAB-745B-4B61-A914-E2B903EE88F3_enhanced.jpg',
     content: `I still can't believe it.
 
 When we announced the Hi-Tone show, I was nervous. Would people actually come? Would Memphis support one of their own? 
@@ -571,7 +579,7 @@ The energy that night was unlike anything I've experienced. People singing every
 
 I performed "Oh My," "Grandma's," "Treasured," and debuted "BOX" live for the first time. When I played "BOX," you could hear a pin drop. Then when it ended, the room erupted.
 
-To everyone who came out, who bought tickets, who believed in me before anybody else did—this is just the beginning. Memphis, I will never forget this night.
+To everyone who came out, who bought tickets, who believed in me before anybody else did - this is just the beginning. Memphis, I will never forget this night.
 
 Next stop: nationwide. But Memphis will always be home.`,
     category: 'updates',
@@ -580,6 +588,7 @@ Next stop: nationwide. But Memphis will always be home.`,
     isPublished: true,
     isFeatured: false,
     author: 'Trey Trizzy',
+    relatedReleaseId: '1',
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
@@ -588,15 +597,16 @@ Next stop: nationwide. But Memphis will always be home.`,
     title: 'WDIA Interview: "Representing Memphis the Right Way"',
     slug: 'wdia-interview',
     excerpt: 'Sat down with WDIA 1070 AM to talk about the new music, staying true to Memphis, and what\'s next.',
+    coverImageUrl: '/images/0A31C049-B849-40E7-A820-E6DAD33625AE_enhanced.jpg',
     content: `Had the honor of sitting down with WDIA, the legendary Memphis station that's been putting on for the city since 1948.
 
-We talked about everything—growing up in South Memphis, the artists who influenced me, why I'll never leave this city behind no matter how far the music takes me.
+We talked about everything - growing up in South Memphis, the artists who influenced me, why I'll never leave this city behind no matter how far the music takes me.
 
 **On staying in Memphis:**
 "A lot of artists leave as soon as they get a little buzz. I get it. But Memphis is in my DNA. I want to build something here. Studios, mentorship for young artists, community programs. This city gave me everything. I'm gonna give it back."
 
 **On the new sound:**
-"I don't fit in one box. Some days I'm on my soul wave, channeling that Stax energy. Other days it's harder, more street. That's Memphis though—we're not one thing. We're everything."
+"I don't fit in one box. Some days I'm on my soul wave, channeling that Stax energy. Other days it's harder, more street. That's Memphis though - we're not one thing. We're everything."
 
 **On what's next:**
 "More music. More visuals. I'm working on a project that tells a bigger story. Can't say too much yet, but it's gonna be special."
@@ -608,6 +618,7 @@ Shoutout to Bobby O'Jay and the whole WDIA family for showing love.`,
     isPublished: true,
     isFeatured: false,
     author: 'Trey Trizzy',
+    relatedReleaseId: '4',
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
@@ -616,17 +627,18 @@ Shoutout to Bobby O'Jay and the whole WDIA family for showing love.`,
     title: 'The Making of "BOX": Welcome to the Burden of Being Chosen',
     slug: 'making-of-box',
     excerpt: 'Breaking down the concept, the visuals, and the meaning behind my most ambitious project yet.',
+    coverImageUrl: '/images/896CD564-BC5F-4A81-AF77-62860B4B6AEC_enhanced.jpg',
     content: `"Welcome to the burden of being chosen."
 
 That line came to me at 3 AM. I'd been thinking about what success really means. Everyone wants to make it. But what do you give up? What do you become?
 
-"BOX" explores the double meaning of being "Sold Out"—the glory of the packed stadium versus the emptiness of a sold-out soul. 
+"BOX" explores the double meaning of being "Sold Out" - the glory of the packed stadium versus the emptiness of a sold-out soul. 
 
 The visual was shot in Memphis, using locations that mean something to me. The church I grew up in. The streets I walked as a kid. The studio where I've spent countless nights.
 
-Every frame is intentional. The boxing imagery, the mirrors, the empty arenas—it's all asking the same question: Who are you when nobody's watching?
+Every frame is intentional. The boxing imagery, the mirrors, the empty arenas - it's all asking the same question: Who are you when nobody's watching?
 
-Working with director Marcus "Vision" Thompson was incredible. He understood the vision immediately. We wanted something that felt like Memphis—gritty, real, beautiful in its rawness.
+Working with director Marcus "Vision" Thompson was incredible. He understood the vision immediately. We wanted something that felt like Memphis - gritty, real, beautiful in its rawness.
 
 This is the most personal thing I've ever released. It's scary putting this much of yourself out there. But that's what art is supposed to do, right? Make you feel something.
 
@@ -637,6 +649,7 @@ Thank you to everyone who's watched, shared, and connected with this one. We're 
     isPublished: true,
     isFeatured: false,
     author: 'Trey Trizzy',
+    relatedReleaseId: '1',
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
   },
@@ -645,13 +658,14 @@ Thank you to everyone who's watched, shared, and connected with this one. We're 
     title: 'Spotify Fresh Finds: "Oh My" Hits 100K Streams',
     slug: 'oh-my-100k-streams',
     excerpt: 'A milestone I never expected. Thank you.',
+    coverImageUrl: '/images/F1842B8A-7929-4847-99CB-CF6A14756129_enhanced.jpg',
     content: `100,000 streams.
 
 I remember uploading "Oh My" and wondering if anyone would even hear it. Making music in Memphis, sometimes it feels like you're shouting into the void. The industry doesn't always look this way.
 
 But y'all found it. Shared it. Added it to your playlists. Played it on your drives, in your headphones, at your kickbacks.
 
-Getting added to Spotify's Fresh Finds playlist changed everything. Suddenly people from Atlanta, Chicago, LA, New York—places I've never even been—were hitting me up saying the song hit different.
+Getting added to Spotify's Fresh Finds playlist changed everything. Suddenly people from Atlanta, Chicago, LA, New York - places I've never even been - were hitting me up saying the song hit different.
 
 That's the power of music. It connects us. A kid from South Memphis can reach somebody across the world, and for three minutes, we're in it together.
 
@@ -672,17 +686,18 @@ Memphis to the world. We're just getting started.`,
     title: 'Thank You, 2025',
     slug: 'thank-you-2025',
     excerpt: 'Reflecting on a year of growth, loss, and finding my voice.',
+    coverImageUrl: '/images/trey-studio.jpeg',
     content: `2025 was the hardest and best year of my life.
 
 I lost my uncle in February. He was the one who first put me on to music, who bought me my first mic, who told me I had something special when nobody else saw it. His passing broke me in ways I'm still processing.
 
-But I also found my voice. Really found it. The pain, the healing, the faith—it all went into the music. "Treasured" came from that darkness. So did "BOX."
+But I also found my voice. Really found it. The pain, the healing, the faith - it all went into the music. "Treasured" came from that darkness. So did "BOX."
 
 I played my first real shows. Built a fanbase. Saw my streams grow from hundreds to hundreds of thousands. Got my first press coverage. Started getting emails from labels and managers.
 
 Most importantly, I stayed true to who I am. Memphis. Family. Faith. Real music with real meaning.
 
-To everyone who rocked with me this year—the day ones, the new fans, my family, my team—thank you. We're building something special.
+To everyone who rocked with me this year - the day ones, the new fans, my family, my team - thank you. We're building something special.
 
 2026 is going to be different. Bigger stages. Bigger songs. But the same heart.
 
@@ -713,25 +728,13 @@ export const featuredShelves: FeaturedShelf[] = [
     updatedAt: STATIC_DATE,
   },
   {
-    id: '2',
-    title: "Grandma's",
-    subtitle: 'Family and roots',
-    type: 'releases',
-    mood: 'Soulful',
-    itemIds: ['2'],
-    order: 2,
-    isActive: true,
-    createdAt: STATIC_DATE,
-    updatedAt: STATIC_DATE,
-  },
-  {
     id: '3',
     title: 'Smooth Vibes',
     subtitle: 'Easy listening',
     type: 'releases',
     mood: 'Smooth Vibes',
     itemIds: ['3'],
-    order: 3,
+    order: 2,
     isActive: true,
     createdAt: STATIC_DATE,
     updatedAt: STATIC_DATE,
@@ -763,6 +766,14 @@ export function getFeaturedVideo(): Video | undefined {
   return videos.find(v => v.isFeatured)
 }
 
+export function getVideoByReleaseId(releaseId: string): Video | undefined {
+  return videos.find(v => v.relatedReleaseId === releaseId)
+}
+
+export function getVideosByReleaseId(releaseId: string): Video[] {
+  return videos.filter(v => v.relatedReleaseId === releaseId)
+}
+
 export function getReleasesByMood(mood: string): Release[] {
   return releases.filter(r => r.mood?.includes(mood))
 }
@@ -772,3 +783,5 @@ export function formatDuration(seconds: number): string {
   const secs = seconds % 60
   return `${mins}:${secs.toString().padStart(2, '0')}`
 }
+
+

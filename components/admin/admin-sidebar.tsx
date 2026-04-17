@@ -14,6 +14,7 @@ import {
   ExternalLink,
   Music,
   Image,
+  Calendar,
 } from 'lucide-react'
 
 const navItems = [

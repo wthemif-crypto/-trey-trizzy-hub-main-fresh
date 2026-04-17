@@ -2,27 +2,15 @@
 
 import Link from 'next/link'
 import { artist, siteSettings } from '@/lib/data'
-import { 
-  Music2,
-  Youtube,
-  Instagram,
-  Twitter
-} from 'lucide-react'
-
-const socialIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  spotify: Music2,
-  appleMusic: Music2,
-  soundcloud: Music2,
-  youtube: Youtube,
-  instagram: Instagram,
-  twitter: Twitter,
-  tiktok: Music2,
-}
+import { PlatformLogo, getPlatformLabel } from '@/components/ui/platform-logo'
+import { getValidSocialLinks } from '@/lib/social-links'
+import { latestCampaign } from '@/lib/latest-campaign'
 
 const footerLinks = [
   {
     title: 'Explore',
     links: [
+      { label: 'Latest', href: '/latest' },
       { label: 'Listen', href: '/listen' },
       { label: 'Watch', href: '/watch' },
       { label: 'Read', href: '/read' },
@@ -48,7 +36,8 @@ const footerLinks = [
 ]
 
 export function Footer() {
-  const socialLinks = Object.entries(artist.socialLinks).filter(([, url]) => url)
+  const socialLinks = getValidSocialLinks(artist.socialLinks)
+  const currentYear = new Date().getFullYear()
 
   return (
     <footer className="border-t border-border/30 bg-background">
@@ -65,24 +54,31 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground/80">
               {artist.shortBio}
             </p>
-            
+            <Link
+              href="/latest"
+              className="mt-5 inline-flex rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent/90 transition hover:border-accent/35 hover:bg-accent/15"
+            >
+              New | {latestCampaign.title}
+            </Link>
+
             {/* Social links */}
             <div className="mt-8 flex gap-3">
-              {socialLinks.map(([platform, url]) => {
-                const Icon = socialIcons[platform] || Music2
-                return (
-                  <a
-                    key={platform}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex h-10 w-10 items-center justify-center rounded-full bg-secondary/50 text-muted-foreground/60 transition-all duration-200 hover:bg-accent hover:text-accent-foreground hover:scale-110 active:scale-95"
-                    aria-label={platform}
-                  >
-                    <Icon className="h-5 w-5 transition-transform group-hover:scale-110" />
-                  </a>
-                )
-              })}
+              {socialLinks.map(([platform, url]) => (
+                <a
+                  key={platform}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-10 w-10 items-center justify-center rounded-full bg-secondary/50 text-muted-foreground/60 transition-all duration-200 hover:bg-accent hover:text-accent-foreground hover:scale-110 active:scale-95"
+                  aria-label={getPlatformLabel(platform)}
+                >
+                  <PlatformLogo
+                    platform={platform}
+                    brand
+                    className="h-5 w-5 transition-transform transition-colors group-hover:scale-110 group-hover:text-accent-foreground"
+                  />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -97,7 +93,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm font-medium text-muted-foreground/80 transition-colors duration-200 hover:text-foreground hover:translate-x-0.5 inline-block"
+                      className="inline-block text-sm font-medium text-muted-foreground/80 transition-colors duration-200 hover:translate-x-0.5 hover:text-foreground"
                     >
                       {link.label}
                     </Link>
@@ -110,14 +106,15 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-border/20 pt-8 md:flex-row">
-          <p className="text-xs font-medium text-muted-foreground/60 uppercase tracking-widest">
-            {siteSettings.footerText}
+          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground/60">
+            Copyright {currentYear} {siteSettings.footerText}
           </p>
-          <p className="text-xs font-medium text-muted-foreground/60 uppercase tracking-widest">
-            ✦ Built with love
+          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground/60">
+            Official Trey Trizzy site
           </p>
         </div>
       </div>
     </footer>
   )
 }
+

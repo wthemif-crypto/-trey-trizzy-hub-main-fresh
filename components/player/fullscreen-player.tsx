@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { usePlayer } from '@/contexts/player-context'
-import { formatDuration, RELEASE_COVER_ART } from '@/lib/data'
+import { formatDuration, getReleaseById, RELEASE_COVER_ART } from '@/lib/data'
 import { cn } from '@/lib/utils'
 import { 
   Play, 
@@ -64,7 +64,11 @@ export function FullscreenPlayer({
   if (!currentTrack) return null
 
   const progress = duration > 0 ? (localTime / duration) * 100 : 0
-  const coverArt = currentRelease?.id ? RELEASE_COVER_ART[currentRelease.id] : undefined
+  const resolvedRelease = currentRelease ?? getReleaseById(currentTrack.releaseId) ?? null
+  const coverArt =
+    resolvedRelease?.coverArtUrl ??
+    (resolvedRelease?.id ? RELEASE_COVER_ART[resolvedRelease.id] : undefined) ??
+    RELEASE_COVER_ART[currentTrack.releaseId]
 
   const handleProgressChange = (value: number[]) => {
     const newTime = Math.floor((value[0] / 100) * duration)
@@ -97,7 +101,7 @@ export function FullscreenPlayer({
             <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Now Playing
             </p>
-            <p className="text-sm font-medium">{currentRelease?.title || 'Unknown'}</p>
+            <p className="text-sm font-medium">{resolvedRelease?.title || 'Unknown'}</p>
           </div>
           <button
             className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-secondary"
@@ -113,7 +117,7 @@ export function FullscreenPlayer({
             {coverArt ? (
               <Image
                 src={coverArt}
-                alt={currentRelease?.title || 'Album art'}
+                alt={resolvedRelease?.title || 'Album art'}
                 fill
                 className="object-cover"
                 sizes="384px"
@@ -133,7 +137,7 @@ export function FullscreenPlayer({
         <div className="px-8 text-center">
           <h2 className="text-balance text-2xl font-bold">{currentTrack.title}</h2>
           <p className="mt-1 text-muted-foreground">
-            {currentRelease?.title || 'Unknown Release'}
+            {resolvedRelease?.title || 'Unknown Release'}
           </p>
           {currentTrack.isExplicit && (
             <span className="mt-2 inline-block rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium uppercase">

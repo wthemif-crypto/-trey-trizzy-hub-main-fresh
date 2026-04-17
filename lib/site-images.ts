@@ -1,0 +1,15 @@
+export const siteImages = {
+  heroDesktop: "/images/F1FD2BAB-745B-4B61-A914-E2B903EE88F3_enhanced.jpg",
+  heroMobile: "/images/B7F6CA20-6BA9-4E46-978D-F875174ECB3E_enhanced.jpg",
+  about: "/images/B6E083E3-82E3-4429-891A-F0EA3A87DDCF_enhanced.jpg",
+  releases: "/images/0A31C049-B849-40E7-A820-E6DAD33625AE_enhanced.jpg",
+  press: "/images/598BF2A2-682B-4195-BFDE-1F515A767135_enhanced.jpg",
+  story: "/images/896CD564-BC5F-4A81-AF77-62860B4B6AEC_enhanced.jpg",
+  contact: "/images/CD0A863E-E65E-4497-9A4E-149AACA1EC10_enhanced.jpg",
+  galleryOne: "/images/trey-cityscape.jpeg",
+  galleryTwo: "/images/trey-rooftop.jpeg",
+  galleryThree: "/images/trey-studio.jpeg",
+  galleryCityscape: "/images/trey-cityscape.jpeg",
+  galleryRooftop: "/images/trey-rooftop.jpeg",
+  galleryStudio: "/images/trey-studio.jpeg",
+}

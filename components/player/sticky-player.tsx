@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { usePlayer } from '@/contexts/player-context'
-import { formatDuration, RELEASE_COVER_ART } from '@/lib/data'
+import { formatDuration, getReleaseById, RELEASE_COVER_ART } from '@/lib/data'
 import { cn } from '@/lib/utils'
 import { 
   Play, 
@@ -72,7 +72,11 @@ export function StickyPlayer() {
   if (!currentTrack) return null
 
   const progress = duration > 0 ? (localTime / duration) * 100 : 0
-  const coverArt = currentRelease?.id ? RELEASE_COVER_ART[currentRelease.id] : undefined
+  const resolvedRelease = currentRelease ?? getReleaseById(currentTrack.releaseId) ?? null
+  const coverArt =
+    resolvedRelease?.coverArtUrl ??
+    (resolvedRelease?.id ? RELEASE_COVER_ART[resolvedRelease.id] : undefined) ??
+    RELEASE_COVER_ART[currentTrack.releaseId]
 
   const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!progressRef.current) return
@@ -100,7 +104,7 @@ export function StickyPlayer() {
                   {coverArt ? (
                     <Image
                       src={coverArt}
-                      alt={currentRelease?.title || 'Album art'}
+                      alt={resolvedRelease?.title || 'Album art'}
                       fill
                       className="object-cover"
                       sizes="56px"
@@ -115,7 +119,7 @@ export function StickyPlayer() {
                 <div className="min-w-0">
                   <p className="truncate font-medium text-sm">{currentTrack.title}</p>
                   <p className="truncate text-xs text-muted-foreground/70">
-                    {currentRelease?.title || 'Unknown Release'}
+                    {resolvedRelease?.title || 'Unknown Release'}
                   </p>
                 </div>
               </div>
@@ -232,7 +236,7 @@ export function StickyPlayer() {
             {coverArt ? (
               <Image
                 src={coverArt}
-                alt={currentRelease?.title || 'Album art'}
+                alt={resolvedRelease?.title || 'Album art'}
                 fill
                 className="object-cover"
                 sizes="48px"
@@ -244,7 +248,7 @@ export function StickyPlayer() {
           <div className="min-w-0 flex-1 text-left">
             <p className="truncate text-sm font-medium">{currentTrack.title}</p>
             <p className="truncate text-xs text-muted-foreground/70">
-              {currentRelease?.title || 'Unknown Release'}
+              {resolvedRelease?.title || 'Unknown Release'}
             </p>
           </div>
           {audioState === 'requires-auth' ? (

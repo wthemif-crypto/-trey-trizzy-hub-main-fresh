@@ -5,6 +5,7 @@ import { ArtistBio } from '@/components/about/artist-bio'
 import { AtAGlance } from '@/components/about/at-a-glance'
 import { AppPurpose } from '@/components/about/app-purpose'
 import { AboutClosing } from '@/components/about/about-closing'
+import { InquirySection } from '@/components/contact/inquiry-section'
 import { ContactSection } from '@/components/about/contact-section'
 import { Footer } from '@/components/layout/footer'
 
@@ -21,6 +22,7 @@ export default function AboutPage() {
       <AtAGlance />
       <AppPurpose />
       <AboutClosing />
+      <InquirySection />
       <ContactSection />
       <Footer />
     </>

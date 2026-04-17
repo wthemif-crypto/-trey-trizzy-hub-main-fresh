@@ -6,15 +6,6 @@ import { Button } from '@/components/ui/button'
 import { Bell, Menu, Search, Plus, LogOut } from 'lucide-react'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { AdminSidebarMobile } from './admin-sidebar-mobile'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import type { User as SupabaseUser } from '@supabase/supabase-js'
 
 const pageTitles: Record<string, string> = {
   '/admin': 'Dashboard',
@@ -27,11 +18,7 @@ const pageTitles: Record<string, string> = {
   '/admin/settings': 'Settings',
 }
 
-interface AdminHeaderProps {
-  user: SupabaseUser
-}
-
-export function AdminHeader({ user }: AdminHeaderProps) {
+export function AdminHeader() {
   const pathname = usePathname()
   const router = useRouter()
   const title = pageTitles[pathname || ''] || 'Admin'

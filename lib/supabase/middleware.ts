@@ -43,17 +43,36 @@ export async function updateSession(request: NextRequest) {
       data: { user },
     } = await supabase.auth.getUser()
 
-    // Protect user dashboard routes
-    if (request.nextUrl.pathname.startsWith('/dashboard') && !user) {
+    const protectedUserRoutes = [
+      '/dashboard',
+      '/fan-access/premium',
+      '/fan-hub',
+    ]
+
+    const guestOnlyRoutes = [
+      '/auth/login',
+      '/auth/sign-up',
+    ]
+
+    if (
+      protectedUserRoutes.some((path) =>
+        request.nextUrl.pathname.startsWith(path),
+      ) &&
+      !user
+    ) {
       const url = request.nextUrl.clone()
       url.pathname = '/auth/login'
       return NextResponse.redirect(url)
     }
 
-    // Protect fan-access routes for logged-in users only
-    if (request.nextUrl.pathname.startsWith('/fan-access/premium') && !user) {
+    if (
+      guestOnlyRoutes.some((path) =>
+        request.nextUrl.pathname.startsWith(path),
+      ) &&
+      user
+    ) {
       const url = request.nextUrl.clone()
-      url.pathname = '/auth/login'
+      url.pathname = '/fan-hub'
       return NextResponse.redirect(url)
     }
 

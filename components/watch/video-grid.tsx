@@ -3,11 +3,13 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Video } from '@/types'
-import { formatDuration, VIDEO_DATA } from '@/lib/data'
-import { Play } from 'lucide-react'
+import { formatRuntime, formatVideoPublishedLabel } from '@/lib/content-metadata'
+import { getReleaseById } from '@/lib/data'
+import { getVideoThumbnail } from '@/lib/video-utils'
+import { Play, Video as VideoIcon } from 'lucide-react'
 
 interface VideoGridProps {
-  videos: DbVideo[]
+  videos: Video[]
 }
 
 export function VideoGrid({ videos }: VideoGridProps) {
@@ -21,9 +23,9 @@ export function VideoGrid({ videos }: VideoGridProps) {
 }
 
 function VideoCard({ video }: { video: Video }) {
-  const videoData = VIDEO_DATA[video.id]
-  const thumbnail = videoData?.thumbnail
-  
+  const thumbnail = getVideoThumbnail(video)
+  const release = video.relatedReleaseId ? getReleaseById(video.relatedReleaseId) : undefined
+
   return (
     <Link href={`/watch/${video.id}`} className="group">
       <div className="relative aspect-video overflow-hidden rounded-xl bg-secondary transition-all group-hover:ring-2 group-hover:ring-accent/50">
@@ -51,7 +53,7 @@ function VideoCard({ video }: { video: Video }) {
 
         {/* Duration badge */}
         <div className="absolute right-3 bottom-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
-          {formatDuration(video.duration)}
+          {formatRuntime(video.duration)}
         </div>
 
         {/* Type badge */}
@@ -69,14 +71,15 @@ function VideoCard({ video }: { video: Video }) {
             {video.description}
           </p>
         )}
-        <p className="mt-2 text-xs text-muted-foreground" suppressHydrationWarning>
-          {new Date(video.releaseDate).toLocaleDateString('en-US', { 
-            year: 'numeric', 
-            month: 'short',
-            day: 'numeric',
-            timeZone: 'UTC'
-          })}
-        </p>
+        {release ? (
+          <p className="mt-2 text-xs font-semibold text-accent">
+            Stream {release.title}
+          </p>
+        ) : (
+          <p className="mt-2 text-xs text-muted-foreground" suppressHydrationWarning>
+            {formatVideoPublishedLabel(video.releaseDate)}
+          </p>
+        )}
       </div>
     </Link>
   )

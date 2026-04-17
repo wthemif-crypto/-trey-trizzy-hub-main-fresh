@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { PromoCountdown } from '@/components/promo/promo-countdown'
 import { PROMO_CONFIG, PROMO_ENABLED } from '@/lib/promo-config'
 import { cn } from '@/lib/utils'
 
@@ -42,8 +43,9 @@ export function PromoCallout({ variant = 'compact', className }: PromoCalloutPro
                 {PROMO_CONFIG.title}
               </h3>
               <p className="text-sm text-muted-foreground">
-                {PROMO_CONFIG.releaseDate}
+                Midnight April 23
               </p>
+              <PromoCountdown className="mt-3" />
             </div>
           </div>
         </div>
@@ -55,9 +57,9 @@ export function PromoCallout({ variant = 'compact', className }: PromoCalloutPro
   return (
     <div className={cn('w-full', className)}>
       <div className="glass-card rounded-2xl overflow-hidden">
-        <div className="flex flex-col md:flex-row">
+        <div className="promo-callout-full flex flex-col md:flex-row">
           {/* Album Cover */}
-          <div className="relative w-full md:w-1/2 aspect-square md:aspect-auto">
+          <div className="promo-callout-cover relative aspect-square w-full md:w-1/2 md:aspect-auto">
             <Image
               src={PROMO_CONFIG.coverImage}
               alt={`${PROMO_CONFIG.title} by ${PROMO_CONFIG.artist}`}
@@ -70,7 +72,7 @@ export function PromoCallout({ variant = 'compact', className }: PromoCalloutPro
           </div>
           
           {/* Content */}
-          <div className="flex-1 p-6 md:p-8 flex flex-col justify-center -mt-16 md:mt-0 relative">
+          <div className="promo-callout-body relative -mt-16 flex flex-1 flex-col justify-center p-6 md:mt-0 md:p-8">
             {/* Tag */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/20 w-fit mb-4">
               <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
@@ -92,9 +94,11 @@ export function PromoCallout({ variant = 'compact', className }: PromoCalloutPro
             {/* Release Date */}
             <div className="flex items-center gap-2 text-gold">
               <span className="text-sm font-semibold uppercase tracking-wider">
-                Coming {PROMO_CONFIG.releaseDate}
+                Counting down to midnight April 23
               </span>
             </div>
+
+            <PromoCountdown variant="panel" className="mt-6" />
           </div>
         </div>
       </div>

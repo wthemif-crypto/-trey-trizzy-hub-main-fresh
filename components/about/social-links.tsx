@@ -1,32 +1,17 @@
 'use client'
 
 import type { SocialLinks as SocialLinksType } from '@/types'
-import { 
-  Music2,
-  Youtube,
-  Instagram,
-  Twitter,
-  ExternalLink
-} from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
+import { PlatformLogo, getPlatformLabel } from '@/components/ui/platform-logo'
 import { SectionHeader } from '@/components/ui/section-header'
+import { getValidSocialLinks } from '@/lib/social-links'
 
 interface SocialLinksProps {
   socialLinks: SocialLinksType
 }
 
-const platformConfig: Record<string, { icon: typeof Music2; label: string }> = {
-  spotify: { icon: Music2, label: 'Spotify' },
-  appleMusic: { icon: Music2, label: 'Apple Music' },
-  soundcloud: { icon: Music2, label: 'SoundCloud' },
-  youtube: { icon: Youtube, label: 'YouTube' },
-  instagram: { icon: Instagram, label: 'Instagram' },
-  twitter: { icon: Twitter, label: 'X (Twitter)' },
-  tiktok: { icon: Music2, label: 'TikTok' },
-  website: { icon: ExternalLink, label: 'Website' },
-}
-
 export function SocialLinks({ socialLinks }: SocialLinksProps) {
-  const links = Object.entries(socialLinks).filter(([, url]) => url)
+  const links = getValidSocialLinks(socialLinks)
 
   if (links.length === 0) return null
 
@@ -40,10 +25,6 @@ export function SocialLinks({ socialLinks }: SocialLinksProps) {
         
         <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
           {links.map(([platform, url]) => {
-            const config = platformConfig[platform]
-            if (!config) return null
-            const Icon = config.icon
-
             return (
               <a
                 key={platform}
@@ -53,11 +34,15 @@ export function SocialLinks({ socialLinks }: SocialLinksProps) {
                 className="group glass-card flex items-center gap-4 rounded-xl p-5"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
-                  <Icon className="h-5 w-5" />
+                  <PlatformLogo
+                    platform={platform}
+                    brand
+                    className="h-5 w-5 transition-colors group-hover:text-accent-foreground"
+                  />
                 </div>
                 <div className="min-w-0 flex-1">
                   <h3 className="font-medium transition-colors group-hover:text-accent">
-                    {config.label}
+                    {getPlatformLabel(platform)}
                   </h3>
                   <p className="truncate text-sm text-muted-foreground">
                     Follow

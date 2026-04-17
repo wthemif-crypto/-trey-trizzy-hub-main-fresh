@@ -13,7 +13,7 @@ export function ContactSection() {
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">Contact</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Have a question, business inquiry, or just want to say what&apos;s up? Drop a message below.
+            General questions, press requests, and other messages can be shared here. For booking and feature inquiries, use the dedicated forms above.
           </p>
         </div>
 

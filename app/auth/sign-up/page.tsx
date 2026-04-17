@@ -9,6 +9,9 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { createClient } from '@/lib/supabase/client'
+import { FAN_ACCESS_COPY } from '@/lib/fan-access'
+
+const signUpCopy = FAN_ACCESS_COPY.signUpPage
 
 export default function SignUpPage() {
   const router = useRouter()
@@ -82,9 +85,9 @@ export default function SignUpPage() {
             <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-accent/20 backdrop-blur-sm">
               <Star className="h-7 w-7 text-accent" />
             </div>
-            <h1 className="font-serif text-3xl font-bold">Join Fan Access</h1>
+            <h1 className="font-serif text-3xl font-bold">{signUpCopy.headline}</h1>
             <p className="mt-2 text-muted-foreground">
-              Create your account to unlock exclusive content
+              {signUpCopy.subheadline}
             </p>
           </div>
 
@@ -92,9 +95,9 @@ export default function SignUpPage() {
           <div className="mb-6 flex items-center gap-3 rounded-xl border border-accent/30 bg-accent/5 p-4">
             <Star className="h-5 w-5 flex-shrink-0 text-accent" />
             <div>
-              <p className="text-sm font-medium">Become a Day One</p>
+              <p className="text-sm font-medium">{signUpCopy.dayOneHeadline}</p>
               <p className="text-xs text-muted-foreground">
-                Early supporters receive exclusive lifetime benefits
+                {signUpCopy.dayOneSubtext}
               </p>
             </div>
           </div>
@@ -126,7 +129,7 @@ export default function SignUpPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="your@email.com"
+                placeholder={signUpCopy.emailPlaceholder}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -187,7 +190,7 @@ export default function SignUpPage() {
                 <Loader2 className="h-5 w-5 animate-spin" />
               ) : (
                 <>
-                  Create Account
+                  {signUpCopy.button}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </>
               )}
