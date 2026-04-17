@@ -1,8 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import type { Video } from '@/types'
-import { formatDuration, VIDEO_DATA } from '@/lib/data'
+import type { Release, Video } from '@/types'
+import { formatRuntimeLabel, formatVideoPublishedLabel } from '@/lib/content-metadata'
+import { getVideoYouTubeId } from '@/lib/video-utils'
 import { 
   ArrowLeft, 
   Share2,
@@ -13,11 +14,11 @@ import { Button } from '@/components/ui/button'
 
 interface VideoPlayerProps {
   video: Video
+  relatedRelease?: Release | null
 }
 
 export function VideoPlayer({ video }: VideoPlayerProps) {
-  const videoData = VIDEO_DATA[video.id]
-  const youtubeId = videoData?.youtubeId
+  const youtubeId = getVideoYouTubeId(video)
 
   return (
     <div className="pt-16 md:pt-0">
@@ -73,13 +74,9 @@ export function VideoPlayer({ video }: VideoPlayerProps) {
 
             {/* Meta */}
             <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-              <span>{new Date(video.releaseDate).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-              })}</span>
+              <span suppressHydrationWarning>{formatVideoPublishedLabel(video.releaseDate, 'long')}</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
-              <span>{formatDuration(video.duration)}</span>
+              <span>{formatRuntimeLabel(video.duration)}</span>
             </div>
 
             {/* Description */}
@@ -100,6 +97,23 @@ export function VideoPlayer({ video }: VideoPlayerProps) {
                     #{tag}
                   </span>
                 ))}
+              </div>
+            )}
+
+            {relatedRelease && (
+              <div className="mt-6 rounded-3xl border border-accent/20 bg-accent/5 p-5 text-sm text-foreground shadow-sm shadow-black/5">
+                <p className="font-semibold">Stream the matching song</p>
+                <p className="mt-2 text-muted-foreground/80">
+                  {relatedRelease.title} is the release this video was built for. Listen now or explore the full release page.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Button asChild size="sm" className="rounded-full px-4 py-2">
+                    <Link href={`/listen/${relatedRelease.id}`}>Listen now</Link>
+                  </Button>
+                  <Button asChild variant="outline" size="sm" className="rounded-full px-4 py-2">
+                    <Link href={`/listen/${relatedRelease.id}`}>Release details</Link>
+                  </Button>
+                </div>
               </div>
             )}
           </div>

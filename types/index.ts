@@ -90,6 +90,7 @@ export interface Video {
   description?: string
   thumbnailUrl?: string // Connect to Vercel Blob
   videoUrl?: string // Connect to Mux for playback
+  publishedLabel?: string
   muxPlaybackId?: string // Mux integration
   muxAssetId?: string
   type: 'music_video' | 'promo' | 'behind_the_scenes' | 'visualizer' | 'interview' | 'live'
@@ -117,8 +118,34 @@ export interface Post {
   isPublished: boolean
   isFeatured: boolean
   author: string
+  relatedReleaseId?: string
+  relatedVideoId?: string
   createdAt: Date
   updatedAt: Date
+}
+
+export interface GalleryItem {
+  id: string
+  title: string
+  description?: string
+  imageUrl: string
+  category: 'campaign' | 'press' | 'studio' | 'artwork'
+  badge?: string
+  featured?: boolean
+  relatedHref?: string
+  publishedAt?: Date
+}
+
+export interface GalleryItem {
+  id: string
+  title: string
+  description?: string
+  imageUrl: string
+  category: 'campaign' | 'press' | 'studio' | 'artwork'
+  badge?: string
+  featured?: boolean
+  relatedHref?: string
+  publishedAt?: Date
 }
 
 export interface Playlist {

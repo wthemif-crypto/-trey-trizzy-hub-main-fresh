@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { X } from 'lucide-react'
 import Image from 'next/image'
+import { PromoCountdown } from '@/components/promo/promo-countdown'
 import { PROMO_CONFIG, PROMO_ENABLED } from '@/lib/promo-config'
 import { cn } from '@/lib/utils'
 
@@ -46,7 +47,7 @@ export function PromoModal() {
   return (
     <div
       className={cn(
-        'fixed inset-0 z-[100] flex items-center justify-center p-4 transition-all duration-400',
+        'promo-modal-shell fixed inset-0 z-[100] flex items-center justify-center transition-all duration-400',
         isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       )}
       onClick={handleBackdropClick}
@@ -57,7 +58,7 @@ export function PromoModal() {
       {/* Modal */}
       <div
         className={cn(
-          'relative w-full max-w-md transform transition-all duration-400 ease-out',
+          'promo-modal-card relative w-full max-w-md transform transition-all duration-400 ease-out',
           isVisible ? 'scale-100 opacity-100 translate-y-0' : 'scale-95 opacity-0 translate-y-4'
         )}
       >
@@ -109,6 +110,13 @@ export function PromoModal() {
             <p className="text-sm text-muted-foreground mb-6">
               {PROMO_CONFIG.modalSubtext}
             </p>
+
+            <div className="mb-6">
+              <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gold/80">
+                Countdown to midnight April 23
+              </p>
+              <PromoCountdown variant="panel" />
+            </div>
             
             {/* CTA Button */}
             {PROMO_CONFIG.ctaUrl ? (

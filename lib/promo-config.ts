@@ -19,16 +19,17 @@ export const PROMO_CONFIG = {
   artist: 'Trey Trizzy',
   type: 'EP',
   releaseDate: 'April 23',
-  releaseDateFull: new Date('2026-04-23'),
+  releaseDateFull: new Date('2026-04-23T00:00:00-05:00'),
+  countdownTarget: '2026-04-23T00:00:00-05:00',
   
   // Cover Art
   coverImage: '/images/releases/the-consultation.jpeg',
   
   // Copy
   tagline: 'New EP',
-  bannerText: 'The Consultation — New EP Coming April 23',
-  modalHeadline: 'New Music Loading',
-  modalSubtext: 'The wait is almost over.',
+  bannerText: 'The Consultation — New EP drops April 23',
+  modalHeadline: 'New EP Coming',
+  modalSubtext: 'The Consultation drops April 23.',
   
   // CTA (set to null if no destination yet)
   ctaText: 'Coming April 23',

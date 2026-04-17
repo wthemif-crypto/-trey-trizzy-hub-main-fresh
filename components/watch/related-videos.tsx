@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Video } from '@/types'
-import { formatDuration, VIDEO_DATA } from '@/lib/data'
+import { formatDuration } from '@/lib/data'
+import { getVideoThumbnail } from '@/lib/video-utils'
 import { Play, Video as VideoIcon } from 'lucide-react'
 import { SectionHeader } from '@/components/ui/section-header'
 
@@ -24,9 +25,8 @@ export function RelatedVideos({ videos }: RelatedVideosProps) {
       
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {videos.map((video) => {
-          const videoData = VIDEO_DATA[video.id]
-          const thumbnail = videoData?.thumbnail
-          
+          const thumbnail = getVideoThumbnail(video)
+
           return (
           <Link key={video.id} href={`/watch/${video.id}`} className="group">
             <div className="relative aspect-video overflow-hidden rounded-lg bg-secondary transition-all group-hover:ring-2 group-hover:ring-accent/50">

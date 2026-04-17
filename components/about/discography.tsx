@@ -40,7 +40,7 @@ export function Discography({ releases }: DiscographyProps) {
                       {release.title}
                     </h3>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      {new Date(release.releaseDate).getFullYear()} • {release.type.toUpperCase()}
+                      {new Date(release.releaseDate).getFullYear()} | {release.type.toUpperCase()}
                     </p>
                   </div>
                 </Link>
@@ -49,7 +49,7 @@ export function Discography({ releases }: DiscographyProps) {
           ) : (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/50 py-16 text-center">
               <Music className="mb-4 h-12 w-12 text-muted-foreground/30" />
-              <p className="text-muted-foreground">Catalog coming soon</p>
+              <p className="text-muted-foreground">Catalog updates land here as the discography grows.</p>
             </div>
           )}
         </div>
@@ -57,3 +57,4 @@ export function Discography({ releases }: DiscographyProps) {
     </section>
   )
 }
+

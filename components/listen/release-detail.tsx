@@ -4,7 +4,12 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Release, Track } from '@/types'
 import { usePlayer } from '@/contexts/player-context'
-import { formatDuration, RELEASE_COVER_ART } from '@/lib/data'
+import { formatDuration, RELEASE_COVER_ART, getVideoByReleaseId } from '@/lib/data'
+import {
+  formatLongDate,
+  formatRuntimeLabel,
+  formatTrackCount,
+} from '@/lib/content-metadata'
 import { cn } from '@/lib/utils'
 import { 
   Music, 
@@ -21,6 +26,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
+import { PlatformLogo, getPlatformLabel } from '@/components/ui/platform-logo'
 import { LikeButton } from '@/components/social/like-button'
 import { CommentSection } from '@/components/social/comment-section'
 
@@ -33,7 +39,6 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
   const { 
     currentTrack, 
     isPlaying, 
-    play, 
     pause, 
     resume,
     setQueue,
@@ -44,23 +49,20 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
 
   const isCurrentRelease = currentTrack?.releaseId === release.id
   const totalDuration = tracks.reduce((acc, t) => acc + t.duration, 0)
-  const releaseDate = new Date(release.releaseDate).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC'
-  })
+  const releaseDate = formatLongDate(release.releaseDate)
+  const coverArt = release.coverArtUrl ?? RELEASE_COVER_ART[release.id]
+  const releaseVideo = getVideoByReleaseId(release.id)
 
   const handlePlayAll = () => {
     if (tracks.length > 0) {
-      setQueue(tracks, 0)
+      setQueue(tracks, 0, release)
     }
   }
 
   const handleShufflePlay = () => {
     if (tracks.length > 0) {
       const shuffled = [...tracks].sort(() => Math.random() - 0.5)
-      setQueue(shuffled, 0)
+      setQueue(shuffled, 0, release)
       toggleShuffle()
     }
   }
@@ -69,8 +71,22 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
     if (currentTrack?.id === track.id) {
       isPlaying ? pause() : resume()
     } else {
-      play(track, release)
-      setQueue(tracks, tracks.findIndex(t => t.id === track.id))
+      setQueue(tracks, tracks.findIndex(t => t.id === track.id), release)
+    }
+  }
+
+  const handleTrackShare = async (track: Track) => {
+    const url = `${window.location.href.split('#')[0]}#track-${track.id}`
+
+    if (navigator.share) {
+      await navigator.share({
+        title: track.title,
+        text: `Listen to ${track.title} by Trey Trizzy.`,
+        url,
+      })
+    } else {
+      await navigator.clipboard.writeText(url)
+      window.alert('Track link copied to clipboard!')
     }
   }
 
@@ -93,9 +109,9 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
           {/* Cover Art */}
           <div className="flex-shrink-0">
             <div className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-3xl bg-secondary shadow-xl-dark md:mx-0 md:w-72 lg:w-80 ring-2 ring-accent/20">
-              {RELEASE_COVER_ART[release.id] ? (
+              {coverArt ? (
                 <Image
-                  src={RELEASE_COVER_ART[release.id]}
+                  src={coverArt}
                   alt={`${release.title} cover art`}
                   fill
                   className="object-cover"
@@ -122,17 +138,34 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
             <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               <span className="font-semibold text-foreground">Trey Trizzy</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
-              <span suppressHydrationWarning>{releaseDate}</span>
+              <span suppressHydrationWarning>Release date {releaseDate}</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
-              <span className="font-medium">{tracks.length} tracks</span>
+              <span className="font-medium">{formatTrackCount(tracks.length)}</span>
               <span className="h-1 w-1 rounded-full bg-muted-foreground/30" />
-              <span className="font-medium">{formatDuration(totalDuration)}</span>
+              <span className="font-medium">{formatRuntimeLabel(totalDuration)}</span>
             </div>
 
             {release.description && (
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground/90">
                 {release.description}
               </p>
+            )}
+
+            {releaseVideo && (
+              <div className="mt-6 rounded-3xl border border-accent/20 bg-accent/5 p-5 text-sm text-foreground shadow-sm shadow-black/5">
+                <p className="font-semibold">Watch the official video</p>
+                <p className="mt-2 text-muted-foreground/80">
+                  This release has a visual premiere on the Watch page. Experience the song in motion and then return to stream the full release.
+                </p>
+                <div className="mt-4">
+                  <Link
+                    href={`/watch/${releaseVideo.id}`}
+                    className="inline-flex rounded-full border border-border/30 bg-background px-5 py-3 text-sm font-semibold text-foreground transition hover:border-accent/40 hover:bg-accent/5"
+                  >
+                    Watch {releaseVideo.title}
+                  </Link>
+                </div>
+              </div>
             )}
 
             {/* Auth prompt for logged-out users */}
@@ -183,8 +216,12 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                     target="_blank" 
                     rel="noopener noreferrer"
                   >
-                    <ExternalLink className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
-                    Stream Everywhere
+                    <PlatformLogo
+                      platform="spotify"
+                      brand
+                      className="mr-2 h-5 w-5 transition-transform group-hover:scale-110"
+                    />
+                    Listen on Spotify
                   </a>
                 </Button>
               )}
@@ -238,6 +275,7 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                 return (
                   <button
                     key={track.id}
+                    id={`track-${track.id}`}
                     onClick={() => handleTrackClick(track)}
                     className={cn(
                       'group flex w-full items-center gap-4 px-4 py-3.5 text-left transition-all duration-200',
@@ -297,14 +335,28 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                     </span>
 
                     {/* More button */}
-                    <div 
-                      className="flex h-8 w-8 items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex-shrink-0"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        // TODO: Open track options menu
-                      }}
-                    >
-                      <MoreHorizontal className="h-5 w-5 text-muted-foreground/60" />
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          void handleTrackShare(track)
+                        }}
+                        className="hidden h-8 rounded-full border border-white/10 bg-background/70 px-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-all duration-200 hover:border-accent/30 hover:text-foreground group-hover:inline-flex"
+                      >
+                        <Share2 className="mr-1 h-4 w-4" />
+                        Share
+                      </button>
+
+                      <div 
+                        className="flex h-8 w-8 items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex-shrink-0"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          // TODO: Open track options menu
+                        }}
+                      >
+                        <MoreHorizontal className="h-5 w-5 text-muted-foreground/60" />
+                      </div>
                     </div>
                   </button>
                 )
@@ -314,8 +366,8 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
         ) : (
           <EmptyState
             icon={Music}
-            title="Tracks Coming Soon"
-            description="This release is being prepared. Check back soon."
+            title="Tracklist Updating"
+            description="This release page will expand as soon as the full tracklist is ready."
           />
         )}
       </div>
@@ -336,14 +388,6 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
           <div className="flex flex-wrap gap-3">
             {Object.entries(release.streamingLinks).map(([platform, url]) => {
               if (!url) return null
-              const platformNames: Record<string, string> = {
-                spotify: 'Spotify',
-                appleMusic: 'Apple Music',
-                amazonMusic: 'Amazon Music',
-                youtube: 'YouTube',
-                soundcloud: 'SoundCloud',
-                tidal: 'Tidal',
-              }
               return (
                 <a
                   key={platform}
@@ -352,8 +396,8 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 rounded-full bg-secondary px-5 py-2.5 text-sm font-medium transition-all hover:bg-accent/20 hover:scale-105"
                 >
-                  <Music className="h-4 w-4" />
-                  {platformNames[platform] || platform}
+                  <PlatformLogo platform={platform} brand className="h-4 w-4" />
+                  {getPlatformLabel(platform)}
                   <ExternalLink className="h-3 w-3 text-muted-foreground" />
                 </a>
               )

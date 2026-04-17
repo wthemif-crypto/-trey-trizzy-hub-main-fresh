@@ -63,7 +63,7 @@ export function SearchModal({ open, onOpenChange }: SearchModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="glass-strong max-w-2xl gap-0 overflow-hidden p-0 sm:rounded-2xl">
+      <DialogContent className="search-modal-shell glass-strong gap-0 overflow-hidden p-0 sm:rounded-2xl">
         <VisuallyHidden>
           <DialogTitle>Search</DialogTitle>
         </VisuallyHidden>

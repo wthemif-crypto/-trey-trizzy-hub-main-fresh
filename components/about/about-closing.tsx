@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 export function AboutClosing() {
   const ref = useRef(null)
@@ -22,8 +23,18 @@ export function AboutClosing() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="font-serif text-2xl font-bold italic leading-relaxed text-foreground md:text-3xl lg:text-4xl"
         >
-          For the ones still becoming, still building, still believing—
-          <span className="text-[var(--gold)]">welcome.</span>
+          For the ones still becoming, still building, still believing,
+          <span className="text-[var(--gold)]"> welcome.</span>
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted-foreground/80"
+        >
+          If the story resonates, the next move should feel obvious: step into the current era,
+          hear the music, and get closer to the rollout while it is still building.
         </motion.p>
 
         {/* CTA Button */}
@@ -31,15 +42,21 @@ export function AboutClosing() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12"
+          className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
-          <Link
-            href="/"
-            className="group inline-flex items-center gap-3 rounded-full border border-[var(--gold)]/30 bg-[var(--gold)]/10 px-8 py-4 font-medium transition-all duration-300 hover:border-[var(--gold)]/50 hover:bg-[var(--gold)]/20"
+          <Button
+            asChild
+            size="lg"
+            className="group rounded-full bg-foreground px-8 text-background transition-all duration-300 hover:scale-[1.02] hover:shadow-lg-dark"
           >
-            <span>Explore the World of Trey Trizzy</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+            <Link href="/fan-access">
+              Join Fan Access
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="rounded-full px-8">
+            <Link href="/latest">See the current rollout</Link>
+          </Button>
         </motion.div>
       </div>
     </section>

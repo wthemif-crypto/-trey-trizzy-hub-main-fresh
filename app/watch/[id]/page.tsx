@@ -1,11 +1,17 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getVideoById, videos } from '@/lib/data'
 import { createClient } from '@/lib/supabase/server'
+import { getReleaseById } from '@/lib/data'
+import {
+  getOfficialTreyTrizzyChannelVideos,
+  getOfficialTreyTrizzyVideoById,
+} from '@/lib/official-youtube-channel'
 import { VideoPlayer } from '@/components/watch/video-player'
 import { DynamicVideoPlayer } from '@/components/watch/dynamic-video-player'
 import { RelatedVideos } from '@/components/watch/related-videos'
 import { Footer } from '@/components/layout/footer'
+
+export const dynamic = 'force-dynamic'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -13,9 +19,8 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
-  
-  // Check static videos first
-  const video = getVideoById(id)
+
+  const video = await getOfficialTreyTrizzyVideoById(id)
   if (video) {
     return {
       title: video.title,
@@ -42,22 +47,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: 'Video Not Found' }
 }
 
-export async function generateStaticParams() {
-  return videos.map((video) => ({
-    id: video.id,
-  }))
-}
-
 export default async function VideoPage({ params }: Props) {
   const { id } = await params
-  
-  // Check static videos first
-  const video = getVideoById(id)
+
+  const [video, officialVideos] = await Promise.all([
+    getOfficialTreyTrizzyVideoById(id),
+    getOfficialTreyTrizzyChannelVideos(),
+  ])
+
   if (video) {
-    const relatedVideos = videos.filter(v => v.id !== id).slice(0, 4)
+    const relatedVideos = officialVideos.filter((entry) => entry.id !== id).slice(0, 4)
+    const relatedRelease = video.relatedReleaseId ? getReleaseById(video.relatedReleaseId) : null
+
     return (
       <>
-        <VideoPlayer video={video} />
+        <VideoPlayer video={video} relatedRelease={relatedRelease} />
         <RelatedVideos videos={relatedVideos} />
         <Footer />
       </>

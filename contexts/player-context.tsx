@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, useCallback, useEffect, useRef, type ReactNode } from 'react'
 import type { Track, Release, PlayerState } from '@/types'
-import { getTrackAudioUrl } from '@/lib/data'
+import { getReleaseById, getTrackAudioUrl } from '@/lib/data'
 import { createClient } from '@/lib/supabase/client'
 
 export type AudioPlaybackState = 'idle' | 'loading' | 'playing' | 'paused' | 'error' | 'no-audio' | 'requires-auth'
@@ -20,7 +20,7 @@ interface PlayerContextType extends PlayerState {
   seek: (time: number) => void
   addToQueue: (track: Track) => void
   clearQueue: () => void
-  setQueue: (tracks: Track[], startIndex?: number) => void
+  setQueue: (tracks: Track[], startIndex?: number, release?: Release) => void
   // Audio state
   audioState: AudioPlaybackState
   isAuthenticated: boolean
@@ -47,6 +47,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [audioState, setAudioState] = useState<AudioPlaybackState>('idle')
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const stateRef = useRef<PlayerState>(defaultState)
+
+  useEffect(() => {
+    stateRef.current = state
+  }, [state])
 
   // Check authentication status
   const checkAuth = useCallback(async (): Promise<boolean> => {
@@ -116,46 +121,92 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     }
   }, [state.volume, state.isMuted])
 
-  const play = useCallback(async (track: Track, release?: Release) => {
-    setState(prev => ({
-      ...prev,
-      currentTrack: track,
-      currentRelease: release || prev.currentRelease,
-      currentTime: 0,
-      duration: track.duration,
-    }))
-    
-    // Check auth before playing
-    const authed = await checkAuth()
-    
-    if (!authed) {
-      setAudioState('requires-auth')
-      setState(prev => ({ ...prev, isPlaying: false }))
-      return
+  const resolveRelease = useCallback((track: Track, release?: Release | null) => {
+    if (release?.id === track.releaseId) {
+      return release
     }
-    
-    // Get the audio URL
-    const audioUrl = getTrackAudioUrl(track.id)
-    
-    if (!audioUrl) {
-      setAudioState('no-audio')
-      setState(prev => ({ ...prev, isPlaying: false }))
-      return
+
+    if (stateRef.current.currentRelease?.id === track.releaseId) {
+      return stateRef.current.currentRelease
     }
-    
-    if (!audioRef.current) return
-    
-    try {
-      setAudioState('loading')
-      audioRef.current.src = audioUrl
-      await audioRef.current.play()
-      setState(prev => ({ ...prev, isPlaying: true }))
-    } catch (err) {
-      console.error('[v0] Audio playback error:', err)
-      setAudioState('error')
-      setState(prev => ({ ...prev, isPlaying: false }))
-    }
-  }, [checkAuth])
+
+    return getReleaseById(track.releaseId) ?? null
+  }, [])
+
+  const startPlayback = useCallback(
+    async (
+      track: Track,
+      options?: {
+        release?: Release | null
+        queue?: Track[]
+      },
+    ) => {
+      const resolvedRelease = resolveRelease(track, options?.release)
+
+      setState(prev => ({
+        ...prev,
+        ...(options?.queue ? { queue: options.queue } : {}),
+        currentTrack: track,
+        currentRelease: resolvedRelease,
+        currentTime: 0,
+        duration: track.duration,
+      }))
+
+      const authed = await checkAuth()
+
+      if (!authed) {
+        if (audioRef.current) {
+          audioRef.current.pause()
+          audioRef.current.src = ''
+        }
+
+        setAudioState('requires-auth')
+        setState(prev => ({ ...prev, isPlaying: false }))
+        return
+      }
+
+      const audioUrl = track.audioUrl ?? getTrackAudioUrl(track.id)
+
+      if (!audioUrl) {
+        if (audioRef.current) {
+          audioRef.current.pause()
+          audioRef.current.src = ''
+        }
+
+        setAudioState('no-audio')
+        setState(prev => ({ ...prev, isPlaying: false }))
+        return
+      }
+
+      if (!audioRef.current) return
+
+      try {
+        setAudioState('loading')
+        audioRef.current.pause()
+        audioRef.current.src = audioUrl
+        audioRef.current.currentTime = 0
+        await audioRef.current.play()
+        setState(prev => ({
+          ...prev,
+          ...(options?.queue ? { queue: options.queue } : {}),
+          currentTrack: track,
+          currentRelease: resolvedRelease,
+          isPlaying: true,
+          currentTime: 0,
+          duration: track.duration,
+        }))
+      } catch (err) {
+        console.error('[v0] Audio playback error:', err)
+        setAudioState('error')
+        setState(prev => ({ ...prev, isPlaying: false }))
+      }
+    },
+    [checkAuth, resolveRelease],
+  )
+
+  const play = useCallback((track: Track, release?: Release) => {
+    void startPlayback(track, { release })
+  }, [startPlayback])
 
   const pause = useCallback(() => {
     if (audioRef.current) {
@@ -173,61 +224,72 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         console.error('[v0] Audio resume error:', err)
         setAudioState('error')
       }
-    } else {
-      // No audio loaded, just update state for simulated playback
-      setState(prev => ({ ...prev, isPlaying: true }))
+    } else if (stateRef.current.currentTrack) {
+      void startPlayback(stateRef.current.currentTrack, {
+        release: stateRef.current.currentRelease,
+        queue: stateRef.current.queue,
+      })
     }
-  }, [])
+  }, [startPlayback])
 
   const next = useCallback(() => {
-    setState(prev => {
-      if (prev.queue.length === 0) return prev
-      const currentIndex = prev.queue.findIndex(t => t.id === prev.currentTrack?.id)
-      let nextIndex = currentIndex + 1
-      
-      if (nextIndex >= prev.queue.length) {
-        if (prev.repeatMode === 'all') {
-          nextIndex = 0
-        } else {
-          return { ...prev, isPlaying: false }
+    const { queue, currentTrack, currentRelease, repeatMode } = stateRef.current
+
+    if (queue.length === 0) return
+
+    if (repeatMode === 'one' && currentTrack) {
+      void startPlayback(currentTrack, { release: currentRelease, queue })
+      return
+    }
+
+    const currentIndex = queue.findIndex(t => t.id === currentTrack?.id)
+    let nextIndex = currentIndex + 1
+
+    if (nextIndex >= queue.length) {
+      if (repeatMode === 'all') {
+        nextIndex = 0
+      } else {
+        if (audioRef.current) {
+          audioRef.current.pause()
         }
+
+        setAudioState('idle')
+        setState(prev => ({ ...prev, isPlaying: false, currentTime: prev.duration }))
+        return
       }
-      
-      const nextTrack = prev.queue[nextIndex]
-      return {
-        ...prev,
-        currentTrack: nextTrack,
-        isPlaying: true,
-        currentTime: 0,
-        duration: nextTrack.duration,
-      }
-    })
-  }, [])
+    }
+
+    const nextTrack = queue[nextIndex]
+    if (!nextTrack) return
+
+    void startPlayback(nextTrack, { release: currentRelease, queue })
+  }, [startPlayback])
 
   const previous = useCallback(() => {
-    setState(prev => {
-      if (prev.queue.length === 0) return prev
-      const currentIndex = prev.queue.findIndex(t => t.id === prev.currentTrack?.id)
-      let prevIndex = currentIndex - 1
-      
-      if (prevIndex < 0) {
-        if (prev.repeatMode === 'all') {
-          prevIndex = prev.queue.length - 1
-        } else {
-          return { ...prev, currentTime: 0 }
+    const { queue, currentTrack, currentRelease, repeatMode } = stateRef.current
+
+    if (queue.length === 0) return
+
+    const currentIndex = queue.findIndex(t => t.id === currentTrack?.id)
+    let prevIndex = currentIndex - 1
+
+    if (prevIndex < 0) {
+      if (repeatMode === 'all') {
+        prevIndex = queue.length - 1
+      } else {
+        if (audioRef.current && audioRef.current.src) {
+          audioRef.current.currentTime = 0
         }
+        setState(prev => ({ ...prev, currentTime: 0 }))
+        return
       }
-      
-      const prevTrack = prev.queue[prevIndex]
-      return {
-        ...prev,
-        currentTrack: prevTrack,
-        isPlaying: true,
-        currentTime: 0,
-        duration: prevTrack.duration,
-      }
-    })
-  }, [])
+    }
+
+    const prevTrack = queue[prevIndex]
+    if (!prevTrack) return
+
+    void startPlayback(prevTrack, { release: currentRelease, queue })
+  }, [startPlayback])
 
   const setVolume = useCallback((volume: number) => {
     const clampedVolume = Math.max(0, Math.min(1, volume))
@@ -276,17 +338,20 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     setState(prev => ({ ...prev, queue: [] }))
   }, [])
 
-  const setQueue = useCallback((tracks: Track[], startIndex = 0) => {
-    const track = tracks[startIndex]
-    setState(prev => ({
-      ...prev,
+  const setQueue = useCallback((tracks: Track[], startIndex = 0, release?: Release) => {
+    if (tracks.length === 0) {
+      setState(prev => ({ ...prev, queue: [] }))
+      return
+    }
+
+    const safeIndex = Math.max(0, Math.min(startIndex, tracks.length - 1))
+    const track = tracks[safeIndex]
+
+    void startPlayback(track, {
+      release,
       queue: tracks,
-      currentTrack: track,
-      isPlaying: true,
-      currentTime: 0,
-      duration: track?.duration || 0,
-    }))
-  }, [])
+    })
+  }, [startPlayback])
 
   return (
     <PlayerContext.Provider

@@ -1,8 +1,9 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getPostBySlug, posts } from '@/lib/data'
+import { getPostBySlug, getReleaseById, posts } from '@/lib/data'
 import { PostContent } from '@/components/read/post-content'
 import { Footer } from '@/components/layout/footer'
+import type { Post } from '@/types'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -11,7 +12,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getPostBySlug(slug)
-  
+
   if (!post) {
     return { title: 'Post Not Found' }
   }
@@ -31,14 +32,22 @@ export async function generateStaticParams() {
 export default async function PostPage({ params }: Props) {
   const { slug } = await params
   const post = getPostBySlug(slug)
-  
+
   if (!post) {
     notFound()
   }
 
+  const relatedRelease = post.relatedReleaseId ? getReleaseById(post.relatedReleaseId) : null
+  const relatedPosts = posts
+    .filter((candidate) => candidate.slug !== post.slug)
+    .filter((candidate) =>
+      candidate.relatedReleaseId === post.relatedReleaseId || candidate.category === post.category
+    )
+    .slice(0, 3)
+
   return (
     <>
-      <PostContent post={post} />
+      <PostContent post={post} relatedRelease={relatedRelease} relatedPosts={relatedPosts} />
       <Footer />
     </>
   )

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { redirect } from 'next/navigation'
 import { AdminSidebar } from '@/components/admin/admin-sidebar'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { getAdminSession } from '@/lib/admin-auth'
@@ -40,19 +39,15 @@ function AdminLayoutContent({
   children: React.ReactNode
   session: { id: string; username: string } | null
 }) {
-  // If user is not logged in, show a minimal layout for the login page
   if (!session) {
     return <>{children}</>
   }
 
   return (
     <div className="flex min-h-screen bg-background">
-      {/* Sidebar */}
-      <AdminSidebar userRole={adminUser.role} />
-      
-      {/* Main Content */}
+      <AdminSidebar userRole="admin" />
       <div className="flex flex-1 flex-col md:ml-64">
-        <AdminHeader user={user} />
+        <AdminHeader />
         <main className="flex-1 p-4 md:p-6 lg:p-8 pb-20 md:pb-8">
           {children}
         </main>

@@ -1,14 +1,15 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { DbRelease, DbVideo } from '@/lib/data-service'
+import type { Release, Video } from '@/types'
 import { Music, Play, Video as VideoIcon } from 'lucide-react'
-import { formatDuration, RELEASE_COVER_ART, VIDEO_DATA } from '@/lib/data'
+import { formatDuration, RELEASE_COVER_ART } from '@/lib/data'
+import { getVideoThumbnail } from '@/lib/video-utils'
 import { SectionHeader } from '@/components/ui/section-header'
 
 interface ContentShelfProps {
   title: string
   subtitle?: string
-  items: (DbRelease | DbVideo)[]
+  items: (Release | Video)[]
   type: 'releases' | 'videos'
 }
 
@@ -37,9 +38,9 @@ export function ContentShelf({ title, subtitle, items, type }: ContentShelfProps
                 className="group flex-shrink-0"
               >
                 {type === 'videos' ? (
-                  <VideoCard video={item as DbVideo} />
+                  <VideoCard video={item as Video} />
                 ) : (
-                  <ReleaseCard release={item as DbRelease} />
+                  <ReleaseCard release={item as Release} />
                 )}
               </Link>
             ))}
@@ -51,7 +52,7 @@ export function ContentShelf({ title, subtitle, items, type }: ContentShelfProps
 }
 
 function ReleaseCard({ release }: { release: Release }) {
-  const coverArt = RELEASE_COVER_ART[release.id]
+  const coverArt = release.coverArtUrl ?? RELEASE_COVER_ART[release.id]
   
   return (
     <div className="w-40 sm:w-48 group cursor-pointer">
@@ -92,8 +93,7 @@ function ReleaseCard({ release }: { release: Release }) {
 }
 
 function VideoCard({ video }: { video: Video }) {
-  const videoData = VIDEO_DATA[video.id]
-  const thumbnail = videoData?.thumbnail
+  const thumbnail = getVideoThumbnail(video)
   
   return (
     <div className="w-64 sm:w-72 group cursor-pointer">

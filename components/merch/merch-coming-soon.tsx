@@ -51,11 +51,11 @@ export function MerchComingSoon() {
 
         {/* Heading */}
         <h1 className="font-serif text-4xl font-bold italic sm:text-5xl md:text-6xl">
-          Merch Coming Soon
+          Merch Capsule Loading
         </h1>
         
         <p className="mx-auto mt-6 max-w-md text-lg text-muted-foreground">
-          Premium apparel and accessories designed for the culture. Be the first to know when it drops.
+          Premium apparel and accessories are being lined up with the same care as the music. Be first in line when the drop opens.
         </p>
 
         {/* Notification signup */}
@@ -109,7 +109,7 @@ export function MerchComingSoon() {
               <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
               <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100">
                 <span className="rounded-full bg-background/80 px-4 py-2 text-sm font-medium backdrop-blur-sm">
-                  Coming Soon
+                  Next Drop
                 </span>
               </div>
             </div>
@@ -117,7 +117,7 @@ export function MerchComingSoon() {
         </div>
 
         <p className="mt-8 text-sm text-muted-foreground">
-          Exclusive designs. Limited drops. Quality first.
+          Exclusive designs. Limited runs. Quality first.
         </p>
       </div>
     </div>
