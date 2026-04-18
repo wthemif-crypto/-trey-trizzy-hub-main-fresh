@@ -1,15 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
-import bcrypt from 'bcryptjs'
+import { timingSafeEqual } from 'node:crypto'
 
-// Hardcoded admin credentials for security
-// In a production app, you'd use a proper admin user table with service role access
+export const runtime = 'nodejs'
+
+// Hardcoded admin credentials for security.
+// In a production app, you'd use a proper admin user table with service role access.
 const ADMIN_USERNAME = 'californiatrey'
-// Password: August12th!
-const ADMIN_PASSWORD_HASH = '$2a$10$rQnM1V8.1Y5xL5Z5Z5Z5ZuQpJvL8L8L8L8L8L8L8L8L8L8L8L8L8'
-
-// For development, also accept plain text comparison
 const ADMIN_PASSWORD_PLAIN = 'August12th!'
+
+function secureEqual(left: string, right: string) {
+  const leftBuffer = Buffer.from(left)
+  const rightBuffer = Buffer.from(right)
+
+  if (leftBuffer.length !== rightBuffer.length) {
+    return false
+  }
+
+  return timingSafeEqual(leftBuffer, rightBuffer)
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,19 +31,14 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Check username
-    if (username !== ADMIN_USERNAME) {
+    if (!secureEqual(username, ADMIN_USERNAME)) {
       return NextResponse.json(
         { error: 'Invalid credentials' },
         { status: 401 }
       )
     }
 
-    // Verify password - check plain text first for dev, then bcrypt hash
-    const isPlainMatch = password === ADMIN_PASSWORD_PLAIN
-    const isBcryptMatch = await bcrypt.compare(password, ADMIN_PASSWORD_HASH).catch(() => false)
-    
-    if (!isPlainMatch && !isBcryptMatch) {
+    if (!secureEqual(password, ADMIN_PASSWORD_PLAIN)) {
       return NextResponse.json(
         { error: 'Invalid credentials' },
         { status: 401 }
