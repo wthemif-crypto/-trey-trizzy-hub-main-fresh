@@ -19,7 +19,9 @@ export async function proxy(request: NextRequest) {
     redirectUrl.port = ''
     redirectUrl.protocol = 'https:'
 
-    return NextResponse.redirect(redirectUrl, 301)
+    // Preserve method and request body when redirecting form submits and API calls
+    // from the apex domain to the canonical www host.
+    return NextResponse.redirect(redirectUrl, 308)
   }
 
   return await updateSession(request)
