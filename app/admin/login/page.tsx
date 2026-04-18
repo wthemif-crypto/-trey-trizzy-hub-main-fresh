@@ -6,6 +6,7 @@ import { Shield, Eye, EyeOff, ArrowRight, Loader2, AlertCircle } from 'lucide-re
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { SITE_URL } from '@/lib/site-config'
 
 export default function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false)
@@ -34,8 +35,8 @@ export default function AdminLoginPage() {
         throw new Error(data.error || 'Login failed')
       }
 
-      // Redirect to admin dashboard using hard navigation to ensure cookie is read
-      window.location.href = '/admin'
+      // Redirect to the canonical host so the admin cookie is read on the same domain.
+      window.location.href = `${SITE_URL}/admin`
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred')
     } finally {
