@@ -44,7 +44,7 @@ export function MessagesPanel() {
     // Set up real-time subscription
     const supabase = createClient()
     const subscription = supabase
-      .channel("fan_mail_changes")
+      .channel("admin_messages_panel_fan_mail_changes")
       .on("postgres_changes", { event: "*", schema: "public", table: "fan_mail" }, () => {
         fetchMessages()
       })

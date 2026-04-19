@@ -43,7 +43,7 @@ export function FanMailPanel() {
     // Set up real-time subscription
     const supabase = createClient()
     const subscription = supabase
-      .channel("fan_mail_changes")
+      .channel("admin_fan_mail_panel_changes")
       .on("postgres_changes", { event: "*", schema: "public", table: "fan_mail" }, () => {
         fetchFanMail()
       })
