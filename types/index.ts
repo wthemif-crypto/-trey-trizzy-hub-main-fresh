@@ -26,6 +26,8 @@ export interface SocialLinks {
   instagram?: string
   twitter?: string
   tiktok?: string
+  facebook?: string
+  snapchat?: string
   website?: string
 }
 
@@ -113,6 +115,17 @@ export interface Post {
   content: string // Markdown or rich text
   coverImageUrl?: string // Connect to Vercel Blob
   category: 'news' | 'lyrics' | 'updates' | 'thoughts' | 'behind_the_music'
+  articleType?: 'release_story' | 'artist_editorial' | 'discovery'
+  seoTitle?: string
+  seoDescription?: string
+  intro?: string
+  discoveryTopic?: string
+  internalLinks?: {
+    label: string
+    title: string
+    description: string
+    href: string
+  }[]
   tags: string[]
   publishedAt: Date
   isPublished: boolean

@@ -12,6 +12,7 @@ import type {
   FeaturedShelf,
   SiteSettings,
 } from '@/types'
+import { TREY_TRIZZY_SOCIAL_LINKS } from '@/lib/official-links'
 
 // Static date to avoid hydration mismatches between server and client
 const STATIC_DATE = new Date('2024-01-01T00:00:00.000Z')
@@ -21,7 +22,7 @@ export const RELEASE_COVER_ART: Record<string, string> = {
   '1': '/images/oh-my-cover.jpeg', // Oh My single cover
   '2': '/images/grandmas-cover.jpeg', // Grandma's single cover
   '3': '/images/releases/treasured.jpeg', // Treasured single cover
-  '4': 'https://img.youtube.com/vi/Zvs3m4tEEUE/maxresdefault.jpg', // BOX cover art from YouTube thumbnail
+  '4': 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/35/90/36359067-2965-c687-9770-64850d27ad58/696317901125.png/1200x1200bb.jpg', // BOX official cover art
 }
 
 // YouTube video thumbnails (auto-generated from video ID)
@@ -58,21 +59,15 @@ export const artist: Artist = {
   id: '1',
   name: 'Trey Trizzy',
   stageName: 'Trey Trizzy',
-  bio: `Born and raised in Memphis, Trey Trizzy brings raw emotion and authentic storytelling to every track. With influences spanning from classic soul to modern trap, his sound is a unique blend that resonates with listeners who crave genuine artistry.
+  bio: `Trey Trizzy is a Memphis independent artist creating Trap R&B, Utility Music™, and The Human Standard™.
 
-His music explores themes of ambition, late-night contemplation, and the journey of self-discovery. Every verse is a window into his world - unfiltered and unapologetic.`,
-  shortBio: 'Memphis artist crafting raw, emotional soundscapes.',
+Born and raised in Memphis, Trey Trizzy brings raw emotion and authentic storytelling to every track. His music moves with ambition, late-night contemplation, and the kind of real-life pressure that turns feeling into records.
+
+From official releases to official music videos, every chapter is built to feel intentional, honest, and undeniable.`,
+  shortBio: 'Memphis independent artist creating Trap R&B, Utility Music™, and The Human Standard™.',
   location: 'Memphis, TN',
-  genres: ['Hip-Hop', 'R&B', 'Soul'],
-  socialLinks: {
-    spotify: 'https://spotify.com',
-    appleMusic: 'https://music.apple.com',
-    soundcloud: 'https://soundcloud.com',
-    youtube: 'https://youtube.com',
-    instagram: 'https://instagram.com',
-    twitter: 'https://twitter.com',
-    tiktok: 'https://tiktok.com',
-  },
+  genres: ['Trap R&B', 'Utility Music™', 'The Human Standard™'],
+  socialLinks: TREY_TRIZZY_SOCIAL_LINKS,
   pressKit: {
     bio: 'Full press bio available upon request.',
     highResPhotos: [],
@@ -98,8 +93,9 @@ export const siteSettings: SiteSettings = {
   featuredReleaseId: '1',
   maintenanceMode: false,
   socialLinks: artist.socialLinks,
-  seoTitle: 'Trey Trizzy | Official Artist Hub',
-  seoDescription: 'The official home of Trey Trizzy. Listen to the latest music, watch exclusive videos, and join the community.',
+  seoTitle: 'Trey Trizzy | Official Website',
+  seoDescription:
+    'Official website of Trey Trizzy, a Memphis independent artist creating Trap R&B, Utility Music™, and The Human Standard™.',
 }
 
 // Sample releases - replace with actual content
@@ -167,7 +163,8 @@ export const releases: Release[] = [
     id: '4',
     title: 'BOX',
     type: 'single',
-    coverArtUrl: getYouTubeThumbnail('Zvs3m4tEEUE'),
+    coverArtUrl:
+      'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/35/90/36359067-2965-c687-9770-64850d27ad58/696317901125.png/1200x1200bb.jpg',
     releaseDate: new Date('2026-01-09T00:00:00.000Z'),
     description: '"Welcome to the burden of being chosen." BOX explores the double meaning of being "Sold Out" - the glory of the packed stadium versus the emptiness of a sold-out soul.',
     tracks: [],
@@ -512,6 +509,12 @@ export const posts: Post[] = [
     title: 'Memphis Commercial Appeal: "Trey Trizzy Is the Sound of the New South"',
     slug: 'commercial-appeal-feature',
     excerpt: 'The Commercial Appeal profiles Trey Trizzy as one of Memphis\'s most promising emerging artists, blending soul, hip-hop, and raw storytelling.',
+    articleType: 'release_story',
+    seoTitle: 'Trey Trizzy press feature | Memphis independent artist story',
+    seoDescription:
+      'Read the Memphis Commercial Appeal feature on Trey Trizzy, a Memphis independent artist shaping a new era of Trap R&B and artist-led storytelling.',
+    intro:
+      'This press feature introduces Trey Trizzy through the lens of Memphis independent artist culture, current releases, and the creative direction shaping the official Trey Trizzy rollout.',
     coverImageUrl: '/images/598BF2A2-682B-4195-BFDE-1F515A767135_enhanced.jpg',
     content: `**Originally published in the Memphis Commercial Appeal, March 2026**
 
@@ -528,6 +531,26 @@ Producer Mike "Blac" Johnson, who has worked with several Memphis artists, calls
 With a growing fanbase and industry attention mounting, Trey Trizzy is poised to put Memphis back on the map - again.`,
     category: 'news',
     tags: ['Press', 'Memphis', 'Feature'],
+    internalLinks: [
+      {
+        label: 'Listen',
+        title: 'Stream "Oh My"',
+        description: 'Hear the official record connected to the current Trey Trizzy moment.',
+        href: '/listen/1',
+      },
+      {
+        label: 'Watch',
+        title: 'Watch the official video',
+        description: 'Move from the article into the visual side of the rollout.',
+        href: '/watch/1',
+      },
+      {
+        label: 'Fan Access',
+        title: 'Join Fan Access',
+        description: 'Get early music, exclusive tracks, and direct updates from Trey.',
+        href: '/fan-access',
+      },
+    ],
     publishedAt: new Date('2026-03-15T00:00:00.000Z'),
     isPublished: true,
     isFeatured: true,
@@ -541,6 +564,12 @@ With a growing fanbase and industry attention mounting, Trey Trizzy is poised to
     title: 'Behind "Grandma\'s": A Letter to My Roots',
     slug: 'behind-grandmas',
     excerpt: 'The story behind my most personal track yet - a tribute to the woman who raised me and the house that shaped my soul.',
+    articleType: 'release_story',
+    seoTitle: 'Behind Grandma\'s | Trey Trizzy release story',
+    seoDescription:
+      'Go deeper into "Grandma\'s" with Trey Trizzy\'s own story about memory, family, Memphis roots, and the emotional world behind the song.',
+    intro:
+      'This release story opens the emotional frame around "Grandma\'s," connecting Trey Trizzy\'s Memphis roots, family memory, and the official music behind one of his most personal records.',
     coverImageUrl: '/images/B6E083E3-82E3-4429-891A-F0EA3A87DDCF_enhanced.jpg',
     content: `Some songs write themselves. "Grandma's" was one of those.
 
@@ -555,6 +584,26 @@ Memphis is full of stories like this. Grandmothers holding families together. Ho
 This one's for her. For everyone who had a grandmother like mine. For the houses that raised us.`,
     category: 'behind_the_music',
     tags: ['Behind the Music', 'Personal', 'Memphis'],
+    internalLinks: [
+      {
+        label: 'Listen',
+        title: 'Listen to "Grandma\'s"',
+        description: 'Go from the story straight into the official release.',
+        href: '/listen/2',
+      },
+      {
+        label: 'Read',
+        title: 'Read more era stories',
+        description: 'Stay inside the editorial side of Trey Trizzy\'s current world.',
+        href: '/read',
+      },
+      {
+        label: 'Fan Access',
+        title: 'Join Fan Access',
+        description: 'Get closer to new music and members-only drops before they go public.',
+        href: '/fan-access',
+      },
+    ],
     publishedAt: new Date('2026-02-28T00:00:00.000Z'),
     isPublished: true,
     isFeatured: false,
@@ -568,6 +617,9 @@ This one's for her. For everyone who had a grandmother like mine. For the houses
     title: 'Sold Out: First Headline Show at The Hi-Tone',
     slug: 'hi-tone-sold-out',
     excerpt: 'My first headline show sold out in 48 hours. Memphis showed up and showed out.',
+    articleType: 'release_story',
+    intro:
+      'This rollout update captures the live side of the Trey Trizzy story, connecting Memphis energy, audience response, and the music that moved the room.',
     coverImageUrl: '/images/F1FD2BAB-745B-4B61-A914-E2B903EE88F3_enhanced.jpg',
     content: `I still can't believe it.
 
@@ -584,6 +636,20 @@ To everyone who came out, who bought tickets, who believed in me before anybody 
 Next stop: nationwide. But Memphis will always be home.`,
     category: 'updates',
     tags: ['Live', 'Memphis', 'Milestone'],
+    internalLinks: [
+      {
+        label: 'Listen',
+        title: 'Hear the songs from the set',
+        description: 'Start with the current official music and follow the setlist energy.',
+        href: '/listen',
+      },
+      {
+        label: 'Watch',
+        title: 'Watch official visuals',
+        description: 'See how the live energy connects back to Trey Trizzy videos.',
+        href: '/watch',
+      },
+    ],
     publishedAt: new Date('2026-03-01T00:00:00.000Z'),
     isPublished: true,
     isFeatured: false,
@@ -597,6 +663,9 @@ Next stop: nationwide. But Memphis will always be home.`,
     title: 'WDIA Interview: "Representing Memphis the Right Way"',
     slug: 'wdia-interview',
     excerpt: 'Sat down with WDIA 1070 AM to talk about the new music, staying true to Memphis, and what\'s next.',
+    articleType: 'artist_editorial',
+    intro:
+      'This interview extends the Trey Trizzy perspective beyond songs alone, bringing Memphis independent artist identity, values, and long-term vision into the Read experience.',
     coverImageUrl: '/images/0A31C049-B849-40E7-A820-E6DAD33625AE_enhanced.jpg',
     content: `Had the honor of sitting down with WDIA, the legendary Memphis station that's been putting on for the city since 1948.
 
@@ -614,6 +683,20 @@ We talked about everything - growing up in South Memphis, the artists who influe
 Shoutout to Bobby O'Jay and the whole WDIA family for showing love.`,
     category: 'news',
     tags: ['Interview', 'Radio', 'Memphis'],
+    internalLinks: [
+      {
+        label: 'Listen',
+        title: 'Listen to the current release',
+        description: 'Hear the music being referenced in the conversation.',
+        href: '/listen',
+      },
+      {
+        label: 'Fan Access',
+        title: 'Get direct updates',
+        description: 'Join free to stay closer to Trey\'s next move.',
+        href: '/fan-access',
+      },
+    ],
     publishedAt: new Date('2026-02-15T00:00:00.000Z'),
     isPublished: true,
     isFeatured: false,
@@ -627,6 +710,12 @@ Shoutout to Bobby O'Jay and the whole WDIA family for showing love.`,
     title: 'The Making of "BOX": Welcome to the Burden of Being Chosen',
     slug: 'making-of-box',
     excerpt: 'Breaking down the concept, the visuals, and the meaning behind my most ambitious project yet.',
+    articleType: 'release_story',
+    seoTitle: 'The making of BOX | Trey Trizzy behind the music',
+    seoDescription:
+      'Read Trey Trizzy\'s behind-the-music breakdown of "BOX," the concept, the visuals, and the storytelling choices shaping the release.',
+    intro:
+      'This behind-the-music story gives the official context around "BOX," showing how visual choices, writing, and rollout strategy all shape the way the song lands.',
     coverImageUrl: '/images/896CD564-BC5F-4A81-AF77-62860B4B6AEC_enhanced.jpg',
     content: `"Welcome to the burden of being chosen."
 
@@ -645,6 +734,26 @@ This is the most personal thing I've ever released. It's scary putting this much
 Thank you to everyone who's watched, shared, and connected with this one. We're just getting started.`,
     category: 'behind_the_music',
     tags: ['Behind the Music', 'BOX', 'Visual'],
+    internalLinks: [
+      {
+        label: 'Listen',
+        title: 'Hear "BOX"',
+        description: 'Listen to the official track after reading the creative breakdown.',
+        href: '/listen/4',
+      },
+      {
+        label: 'Watch',
+        title: 'Watch the "BOX" video',
+        description: 'See how the visual ideas play out on screen.',
+        href: '/watch/3',
+      },
+      {
+        label: 'Read',
+        title: 'Read more behind-the-music stories',
+        description: 'Keep moving through the release stories that deepen the catalog.',
+        href: '/read',
+      },
+    ],
     publishedAt: new Date('2026-01-20T00:00:00.000Z'),
     isPublished: true,
     isFeatured: false,
@@ -658,6 +767,9 @@ Thank you to everyone who's watched, shared, and connected with this one. We're 
     title: 'Spotify Fresh Finds: "Oh My" Hits 100K Streams',
     slug: 'oh-my-100k-streams',
     excerpt: 'A milestone I never expected. Thank you.',
+    articleType: 'release_story',
+    intro:
+      'This update ties discovery momentum back to the official Trey Trizzy music catalog, showing how one record can widen the door for deeper fan connection.',
     coverImageUrl: '/images/F1842B8A-7929-4847-99CB-CF6A14756129_enhanced.jpg',
     content: `100,000 streams.
 
@@ -674,6 +786,20 @@ This is just one milestone. But it means everything. Thank you for believing in 
 Memphis to the world. We're just getting started.`,
     category: 'updates',
     tags: ['Milestone', 'Spotify', 'Oh My'],
+    internalLinks: [
+      {
+        label: 'Listen',
+        title: 'Start with "Oh My"',
+        description: 'Stream the record at the center of this moment.',
+        href: '/listen/1',
+      },
+      {
+        label: 'Watch',
+        title: 'Watch "Oh My"',
+        description: 'Move from the streaming story into the visual world around the song.',
+        href: '/watch/1',
+      },
+    ],
     publishedAt: new Date('2026-01-05T00:00:00.000Z'),
     isPublished: true,
     isFeatured: false,
@@ -686,6 +812,12 @@ Memphis to the world. We're just getting started.`,
     title: 'Thank You, 2025',
     slug: 'thank-you-2025',
     excerpt: 'Reflecting on a year of growth, loss, and finding my voice.',
+    articleType: 'artist_editorial',
+    seoTitle: 'Thank You, 2025 | Trey Trizzy artist reflection',
+    seoDescription:
+      'Read Trey Trizzy\'s year-end reflection on growth, loss, Memphis, music, and the direction shaping the next era.',
+    intro:
+      'This artist editorial widens the story beyond any single release, giving readers a direct Trey Trizzy perspective on growth, grief, faith, and what comes next.',
     coverImageUrl: '/images/trey-studio.jpeg',
     content: `2025 was the hardest and best year of my life.
 
@@ -704,7 +836,330 @@ To everyone who rocked with me this year - the day ones, the new fans, my family
 Let's go.`,
     category: 'thoughts',
     tags: ['Personal', 'Reflection', 'New Year'],
+    internalLinks: [
+      {
+        label: 'Listen',
+        title: 'Listen to the catalog',
+        description: 'Move from reflection into the records that carried the year.',
+        href: '/listen',
+      },
+      {
+        label: 'Fan Access',
+        title: 'Stay close to the next era',
+        description: 'Join free for direct updates when the next chapter opens.',
+        href: '/fan-access',
+      },
+    ],
     publishedAt: new Date('2025-12-31T00:00:00.000Z'),
+    isPublished: true,
+    isFeatured: false,
+    author: 'Trey Trizzy',
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '8',
+    title: 'What Makes a Song Replayable?',
+    slug: 'what-makes-a-song-replayable',
+    excerpt: 'A premium breakdown of why certain records keep pulling listeners back in, from emotion to sequencing to the moment a hook truly lands.',
+    category: 'thoughts',
+    articleType: 'discovery',
+    discoveryTopic: 'Music discovery',
+    seoTitle: 'What makes a song replayable? | Trey Trizzy Read',
+    seoDescription:
+      'Explore what makes a song replayable, from emotional honesty to arrangement, tension, release, and the details that keep listeners coming back.',
+    intro:
+      'What makes a song replayable is rarely one thing. It is the combination of emotional clarity, memorable structure, and a feeling listeners want to live in again. From a Trey Trizzy perspective, replay value starts with truth, then builds through texture, momentum, and restraint.',
+    coverImageUrl: '/images/trey-studio.jpeg',
+    content: `## Replay starts with feeling
+
+The first reason a song gets replayed is simple: it makes somebody feel something immediately. Not later. Not after a long explanation. A replayable record catches emotion on contact.
+
+That does not always mean the song is loud or dramatic. Sometimes replay lives in a line that sounds honest, a melody that feels familiar in a new way, or a groove that gives the listener room to sit inside the mood.
+
+## Structure matters more than people admit
+
+Replay value also lives in arrangement. Great songs give the listener a reason to stay through the next section. The verse sets tension. The hook releases it. The bridge changes perspective. The ending leaves a trace.
+
+When the structure keeps rewarding attention, listeners come back because the song keeps delivering.
+
+## The best records balance clarity and surprise
+
+A song can not be all mystery, and it can not be all predictability. Replay usually happens when the listener understands the emotional center fast, but still finds details on the second, third, and tenth play.
+
+That is where vocal choices, ad-libs, transitions, and production textures matter. They make the record feel bigger over time.
+
+## Why this matters for independent artists
+
+Independent artists do not always get endless chances to make a first impression. A replayable song creates its own momentum. It earns more listens, stronger shares, and deeper fan connection because people want to return to it on their own.
+
+For Trey Trizzy, the goal is not just to make noise. It is to make records people keep with them.
+
+## Start with the records, then go deeper
+
+If you want to hear how replay value plays out in real time, start with the official Trey Trizzy music, then move into the visuals and the deeper stories behind the songs.`,
+    tags: ['Songwriting', 'Music Discovery', 'Replay Value'],
+    internalLinks: [
+      {
+        label: 'Listen',
+        title: 'Start with the official music',
+        description: 'Hear how replay value shows up across Trey Trizzy releases.',
+        href: '/listen',
+      },
+      {
+        label: 'Watch',
+        title: 'Watch the visual side',
+        description: 'See how visual storytelling extends the feeling of the record.',
+        href: '/watch',
+      },
+      {
+        label: 'Fan Access',
+        title: 'Join Fan Access',
+        description: 'Get closer to new music before it goes public.',
+        href: '/fan-access',
+      },
+    ],
+    publishedAt: new Date('2026-04-05T00:00:00.000Z'),
+    isPublished: true,
+    isFeatured: false,
+    author: 'Trey Trizzy',
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '9',
+    title: 'How Independent Artists Build Real Fan Connection',
+    slug: 'how-independent-artists-build-real-fan-connection',
+    excerpt: 'A direct look at how independent artists turn listeners into real supporters through consistency, trust, story, and access.',
+    category: 'thoughts',
+    articleType: 'discovery',
+    discoveryTopic: 'Artist growth',
+    seoTitle: 'How independent artists build real fan connection | Trey Trizzy',
+    seoDescription:
+      'Learn how independent artists build real fan connection through story, access, consistency, and music that gives people a reason to stay close.',
+    intro:
+      'How independent artists build real fan connection has less to do with hacks and more to do with trust. Listeners stay when the music is strong, the world feels consistent, and the artist gives them a real reason to come back.',
+    coverImageUrl: '/images/F1FD2BAB-745B-4B61-A914-E2B903EE88F3_enhanced.jpg',
+    content: `## Connection starts before the algorithm
+
+Real fan connection is not built on one viral moment. It is built through repeated proof. The song lands. The visual supports it. The story feels honest. The next move arrives with intention.
+
+That consistency tells people this is not random. It is a world worth stepping into.
+
+## Story gives the music weight
+
+Fans connect more deeply when they know what a record means, what season it came from, and why the release matters now. Story does not replace the music. It gives the music a stronger frame.
+
+That is why editorial content matters. It helps listeners move from hearing a song once to understanding the artist behind it.
+
+## Access changes everything
+
+Independent artists build stronger relationships when fans have somewhere to go beyond the stream. Fan Access, direct updates, members-only drops, and behind-the-scenes material all give the relationship another layer.
+
+It is not about noise. It is about closeness.
+
+## Why it matters now
+
+The artists who last are usually the ones who turn attention into relationship. They make the song, then give people a reason to stay for the next chapter.
+
+That is the difference between a moment and a real fan base.`,
+    tags: ['Independent Artist', 'Fan Connection', 'Music Marketing'],
+    internalLinks: [
+      {
+        label: 'Fan Access',
+        title: 'See Fan Access in action',
+        description: 'Step into the direct-to-fan side of the Trey Trizzy world.',
+        href: '/fan-access',
+      },
+      {
+        label: 'Read',
+        title: 'Read rollout stories',
+        description: 'See how stories, releases, and visuals connect across the era.',
+        href: '/read',
+      },
+      {
+        label: 'Listen',
+        title: 'Hear the music first',
+        description: 'Connection starts with the records themselves.',
+        href: '/listen',
+      },
+    ],
+    publishedAt: new Date('2026-04-08T00:00:00.000Z'),
+    isPublished: true,
+    isFeatured: false,
+    author: 'Trey Trizzy',
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '10',
+    title: 'One Song, Five Genres: Breaking Down the Concept',
+    slug: 'one-song-five-genres-breaking-down-the-concept',
+    excerpt: 'A closer look at how one song can stretch across multiple styles without losing the emotional center that made it hit in the first place.',
+    category: 'thoughts',
+    articleType: 'discovery',
+    discoveryTopic: 'Creative process',
+    seoTitle: 'One song, five genres: breaking down the concept | Trey Trizzy',
+    seoDescription:
+      'Break down the one song, five genres concept through arrangement, identity, and the creative choices that let one idea move across styles.',
+    intro:
+      'One song, five genres sounds like a challenge, but the deeper idea is creative identity. When the emotional center is strong enough, a record can move through different genres without losing what made it matter in the first place.',
+    coverImageUrl: '/images/0A31C049-B849-40E7-A820-E6DAD33625AE_enhanced.jpg',
+    content: `## The concept only works if the core survives
+
+Changing the genre around a song means nothing if the center of the song disappears. The melody, theme, point of view, or tension has to remain strong enough to survive each new version.
+
+That is what turns the exercise into art instead of novelty.
+
+## Genre becomes a lens, not a costume
+
+The point is not to fake a style. The point is to see what changes when the same emotional idea moves through a different rhythm, texture, or performance approach.
+
+One version may feel intimate. Another may feel cinematic. Another may hit harder live.
+
+## Why listeners respond
+
+People love concepts when the concept reveals something real. A multi-genre approach helps listeners hear the songwriting underneath the production choices.
+
+It also creates natural discovery: a fan may enter through one style and stay for the broader world around the music.
+
+## The bigger takeaway
+
+Great records are not trapped by surface. When the writing is strong, the song can travel.`,
+    tags: ['Genre', 'Songwriting', 'Creative Process'],
+    internalLinks: [
+      {
+        label: 'Watch',
+        title: 'Watch the visual experiments',
+        description: 'See how concept-driven music and visuals expand the world around a song.',
+        href: '/watch',
+      },
+      {
+        label: 'Listen',
+        title: 'Hear the official catalog',
+        description: 'Move from the concept into Trey Trizzy\'s current official music.',
+        href: '/listen',
+      },
+    ],
+    publishedAt: new Date('2026-04-12T00:00:00.000Z'),
+    isPublished: true,
+    isFeatured: false,
+    author: 'Trey Trizzy',
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '11',
+    title: 'Why Story Matters in Music Rollouts',
+    slug: 'why-story-matters-in-music-rollouts',
+    excerpt: 'A sharp editorial on why music rollouts work better when the records, visuals, and messaging all point back to one emotional story.',
+    category: 'thoughts',
+    articleType: 'discovery',
+    discoveryTopic: 'Rollout strategy',
+    seoTitle: 'Why story matters in music rollouts | Trey Trizzy',
+    seoDescription:
+      'Understand why story matters in music rollouts and how songs, visuals, editorial content, and fan access work together to create deeper connection.',
+    intro:
+      'Why story matters in music rollouts comes down to coherence. A release lands harder when the song, visuals, copy, and fan path all feel like they belong to the same emotional world.',
+    coverImageUrl: '/images/896CD564-BC5F-4A81-AF77-62860B4B6AEC_enhanced.jpg',
+    content: `## Songs open the door
+
+The song is still the center. But in a crowded environment, the story around the record helps people understand why this song matters now.
+
+## Visuals make the era visible
+
+Videos, campaign moments, cover art, and editorial framing give the music a world. They help people remember the feeling of the record beyond the audio itself.
+
+## Editorial content deepens the connection
+
+A rollout gets stronger when there is somewhere to read the perspective behind it. That is where release stories, artist thoughts, and discovery articles start working together.
+
+## The best rollouts feel guided
+
+When a visitor can press play, watch the video, and join Fan Access without losing the thread, the story becomes a path instead of a pile of links.
+
+That is what makes a rollout feel intentional.`,
+    tags: ['Rollout', 'Storytelling', 'Music Strategy'],
+    internalLinks: [
+      {
+        label: 'Latest',
+        title: 'See the current rollout',
+        description: 'Follow the campaign path connected to the current Trey Trizzy era.',
+        href: '/latest',
+      },
+      {
+        label: 'Watch',
+        title: 'Watch the current visuals',
+        description: 'See how the rollout story plays out on screen.',
+        href: '/watch',
+      },
+      {
+        label: 'Fan Access',
+        title: 'Join Fan Access',
+        description: 'Stay close to the rollout as new exclusives open up.',
+        href: '/fan-access',
+      },
+    ],
+    publishedAt: new Date('2026-04-15T00:00:00.000Z'),
+    isPublished: true,
+    isFeatured: false,
+    author: 'Trey Trizzy',
+    createdAt: STATIC_DATE,
+    updatedAt: STATIC_DATE,
+  },
+  {
+    id: '12',
+    title: 'A Memphis Independent Artist Perspective on Building Without Permission',
+    slug: 'memphis-independent-artist-perspective',
+    excerpt: 'A perspective piece on building an artist world from Memphis, moving independently, and making work that stays emotionally honest.',
+    category: 'thoughts',
+    articleType: 'discovery',
+    discoveryTopic: 'Memphis perspective',
+    seoTitle: 'Memphis independent artist perspective | Trey Trizzy',
+    seoDescription:
+      'Read a Memphis independent artist perspective on building music, story, and audience without waiting for outside permission.',
+    intro:
+      'A Memphis independent artist perspective carries a different kind of urgency. The work has to stand on its own. The story has to be real. And the artist has to keep building even when there is no outside permission coming.',
+    coverImageUrl: '/images/598BF2A2-682B-4195-BFDE-1F515A767135_enhanced.jpg',
+    content: `## Independence changes the creative posture
+
+When you build independently, every release choice matters more. The song has to work. The visual has to support it. The editorial frame has to help people understand what they are stepping into.
+
+## Memphis gives the work a different edge
+
+Memphis music has always carried pressure, soul, and survival in the same breath. That tension shapes how records feel, but it also shapes how artists build.
+
+There is less room for pretending. The work either carries weight or it does not.
+
+## Why this perspective matters
+
+Discovery traffic is not just about getting clicks. It is about bringing the right people into the right world. A Memphis independent artist perspective helps readers understand the context, values, and pressure behind the music.
+
+## The path forward
+
+The goal is not to imitate somebody else\'s playbook. The goal is to make the songs undeniable, build the world with intention, and invite the right listeners into something that feels real.`,
+    tags: ['Memphis', 'Independent Artist', 'Perspective'],
+    internalLinks: [
+      {
+        label: 'Listen',
+        title: 'Listen to Trey Trizzy',
+        description: 'Start with the official music and hear the perspective in the records.',
+        href: '/listen',
+      },
+      {
+        label: 'Read',
+        title: 'Stay in the Read hub',
+        description: 'Move deeper through the stories shaping the current era.',
+        href: '/read',
+      },
+      {
+        label: 'Fan Access',
+        title: 'Join the direct channel',
+        description: 'Get closer to the next release before it hits the public.',
+        href: '/fan-access',
+      },
+    ],
+    publishedAt: new Date('2026-04-18T00:00:00.000Z'),
     isPublished: true,
     isFeatured: false,
     author: 'Trey Trizzy',
@@ -783,5 +1238,3 @@ export function formatDuration(seconds: number): string {
   const secs = seconds % 60
   return `${mins}:${secs.toString().padStart(2, '0')}`
 }
-
-

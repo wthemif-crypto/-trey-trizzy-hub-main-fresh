@@ -1,32 +1,10 @@
 'use client'
 
-import { useState } from 'react'
 import { siteSettings } from '@/lib/data'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Mail, ArrowRight, Check, Loader2 } from 'lucide-react'
+import { Mail } from 'lucide-react'
+import { SubscribeForm } from '@/components/fans/subscribe-form'
 
 export function NewsletterSection() {
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!email) return
-
-    setStatus('loading')
-    
-    // TODO: Connect to newsletter service (Mailchimp, ConvertKit, etc.)
-    // Simulating API call
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    setStatus('success')
-    setEmail('')
-    
-    // Reset after 3 seconds
-    setTimeout(() => setStatus('idle'), 3000)
-  }
-
   return (
     <section className="px-6 py-20 md:py-28">
       <div className="mx-auto max-w-7xl">
@@ -47,45 +25,12 @@ export function NewsletterSection() {
               {siteSettings.newsletterDescription}
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-10" suppressHydrationWarning>
-              <div className="flex flex-col gap-3 sm:gap-2 sm:flex-row">
-                <div className="relative flex-1">
-                  <Input
-                    type="email"
-                    placeholder="your@email.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    disabled={status === 'loading' || status === 'success'}
-                    className="h-14 rounded-full border border-border/30 bg-background/70 backdrop-blur-sm pl-6 pr-6 text-base font-medium placeholder:text-muted-foreground/50 transition-all duration-300 hover:border-border/50 focus:border-accent/50 focus:ring-2 focus:ring-accent/20"
-                    required
-                    suppressHydrationWarning
-                  />
-                </div>
-                <Button
-                  type="submit"
-                  disabled={status === 'loading' || status === 'success'}
-                  className="group h-14 min-w-[160px] rounded-full bg-foreground px-8 text-base font-semibold text-background transition-all duration-300 hover:shadow-lg-dark hover:scale-105 active:scale-95"
-                >
-                  {status === 'loading' ? (
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                  ) : status === 'success' ? (
-                    <>
-                      <Check className="mr-2 h-5 w-5 transition-transform" />
-                      Joined!
-                    </>
-                  ) : (
-                    <>
-                      Subscribe
-                      <ArrowRight className="ml-2 h-5 w-5 transition-all group-hover:translate-x-1 group-hover:scale-110" />
-                    </>
-                  )}
-                </Button>
-              </div>
-              
-              <p className="mt-5 text-xs font-medium text-muted-foreground/60 uppercase tracking-wider">
-                No spam. Unsubscribe anytime.
-              </p>
-            </form>
+            <SubscribeForm
+              source="homepage"
+              tags={['release_updates']}
+              buttonLabel="Subscribe"
+              className="mt-10"
+            />
           </div>
         </div>
       </div>

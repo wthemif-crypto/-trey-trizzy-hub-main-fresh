@@ -1,3 +1,5 @@
+import { getAdminSession } from '@/lib/admin-auth'
+import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -12,6 +14,11 @@ import {
 import { DeleteShowButton } from '@/components/admin/delete-show-button'
 
 export default async function ShowsAdmin() {
+  const session = await getAdminSession()
+  if (!session) {
+    redirect('/admin/login')
+  }
+  
   const supabase = await createClient()
   
   const { data: shows } = await supabase
@@ -163,3 +170,4 @@ export default async function ShowsAdmin() {
     </div>
   )
 }
+

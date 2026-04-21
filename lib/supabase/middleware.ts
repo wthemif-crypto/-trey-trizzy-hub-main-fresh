@@ -1,12 +1,56 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
+type CookieAdminSession = {
+  id: string
+  username: string
+  exp: number
+}
+
+function getCookieAdminSession(request: NextRequest): CookieAdminSession | null {
+  const sessionCookie = request.cookies.get('admin_session')
+
+  if (!sessionCookie?.value) {
+    return null
+  }
+
+  try {
+    const session = JSON.parse(atob(sessionCookie.value)) as CookieAdminSession
+
+    if (session.exp < Date.now()) {
+      return null
+    }
+
+    return session
+  } catch {
+    return null
+  }
+}
+
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
     request,
   })
+  const pathname = request.nextUrl.pathname
 
   try {
+    if (pathname.startsWith('/admin') && pathname !== '/admin/login') {
+      const cookieAdminSession = getCookieAdminSession(request)
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+      const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+      if (!supabaseUrl || !supabaseAnonKey) {
+        if (cookieAdminSession) {
+          return supabaseResponse
+        }
+
+        const url = request.nextUrl.clone()
+        url.pathname = '/admin/login'
+        url.search = ''
+        return NextResponse.redirect(url)
+      }
+    }
+
     // Check if environment variables are available
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -42,6 +86,40 @@ export async function updateSession(request: NextRequest) {
     const {
       data: { user },
     } = await supabase.auth.getUser()
+
+    if (pathname.startsWith('/admin') && pathname !== '/admin/login') {
+      const cookieAdminSession = getCookieAdminSession(request)
+
+      if (cookieAdminSession) {
+        return supabaseResponse
+      }
+
+      if (!user) {
+        const url = request.nextUrl.clone()
+        url.pathname = '/admin/login'
+        url.search = ''
+        return NextResponse.redirect(url)
+      }
+
+      const isAdminFromMetadata = user.user_metadata?.is_admin === true
+
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('is_admin')
+        .eq('id', user.id)
+        .single()
+
+      const isAdminFromProfile = profile?.is_admin === true
+
+      if (!isAdminFromMetadata && !isAdminFromProfile) {
+        const url = request.nextUrl.clone()
+        url.pathname = '/admin/login'
+        url.search = ''
+        return NextResponse.redirect(url)
+      }
+
+      return supabaseResponse
+    }
 
     const protectedUserRoutes = [
       '/dashboard',
@@ -79,6 +157,18 @@ export async function updateSession(request: NextRequest) {
     return supabaseResponse
   } catch (error) {
     console.error('[v0] Middleware error:', error)
+
+    if (pathname.startsWith('/admin') && pathname !== '/admin/login') {
+      const cookieAdminSession = getCookieAdminSession(request)
+
+      if (!cookieAdminSession) {
+        const url = request.nextUrl.clone()
+        url.pathname = '/admin/login'
+        url.search = ''
+        return NextResponse.redirect(url)
+      }
+    }
+
     return supabaseResponse
   }
 }

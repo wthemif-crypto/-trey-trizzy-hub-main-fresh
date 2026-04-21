@@ -1,0 +1,1637 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e5]:
+    - img "The Consultation cover art" [ref=e7]
+    - paragraph [ref=e9]: The Consultation-New EP|Midnight April 23
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - generic [ref=e12]: "04"
+        - generic [ref=e13]: D
+      - generic [ref=e14]:
+        - generic [ref=e15]: "06"
+        - generic [ref=e16]: H
+      - generic [ref=e17]:
+        - generic [ref=e18]: "25"
+        - generic [ref=e19]: M
+      - generic [ref=e20]:
+        - generic [ref=e21]: "31"
+        - generic [ref=e22]: S
+    - button "Dismiss banner" [ref=e24]:
+      - img [ref=e25]
+  - banner [ref=e28]:
+    - navigation [ref=e30]:
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - link "Trey Trizzy" [ref=e33] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e34]:
+            - generic [ref=e35]: 200+ Monthly Spotify Listeners
+            - generic [ref=e36]: 25k+ Apple Music Streams
+        - generic [ref=e38]:
+          - link "Hub" [ref=e39] [cursor=pointer]:
+            - /url: /
+          - link "Latest" [ref=e40] [cursor=pointer]:
+            - /url: /latest
+          - link "Listen" [ref=e41] [cursor=pointer]:
+            - /url: /listen
+          - link "Watch" [ref=e42] [cursor=pointer]:
+            - /url: /watch
+          - link "Gallery" [ref=e43] [cursor=pointer]:
+            - /url: /gallery
+          - link "Read" [ref=e44] [cursor=pointer]:
+            - /url: /read
+          - link "Merch" [ref=e45] [cursor=pointer]:
+            - /url: /merch
+          - link "About" [ref=e46] [cursor=pointer]:
+            - /url: /about
+        - generic [ref=e47]:
+          - button "Switch to dark mode" [ref=e48]:
+            - img [ref=e49]
+          - button "Search" [ref=e55]:
+            - img [ref=e56]
+          - button "Share" [ref=e59]:
+            - img
+            - generic [ref=e60]: Share
+          - link "Fan Access" [ref=e61] [cursor=pointer]:
+            - /url: /fan-access
+          - link "Login" [ref=e62] [cursor=pointer]:
+            - /url: /auth/login
+          - link "Sign up" [ref=e63] [cursor=pointer]:
+            - /url: /auth/sign-up
+  - main [ref=e64]:
+    - generic [ref=e67]:
+      - paragraph [ref=e68]: Music
+      - heading "Listen" [level=1] [ref=e69]
+      - paragraph [ref=e70]: The catalog, in full. Start with Oh My. Stay for what comes after.
+      - generic [ref=e71]:
+        - generic [ref=e72]:
+          - img [ref=e73]
+          - text: Play on TreyTrizzy.com
+        - generic [ref=e75]:
+          - img [ref=e76]
+          - text: Stream on official platforms
+    - generic [ref=e85]:
+      - generic [ref=e86]:
+        - paragraph [ref=e87]: Latest release
+        - heading "Oh My" [level=2] [ref=e88]
+        - paragraph [ref=e89]: Start here. Explore the full catalog, watch the visual, or go deeper with Fan Access.
+        - generic [ref=e90]:
+          - generic [ref=e91]: Release date March 31, 2026
+          - generic [ref=e93]: 1 track
+          - generic [ref=e95]: Runtime 3:11
+      - generic [ref=e96]:
+        - link "Press Play" [ref=e97] [cursor=pointer]:
+          - /url: /listen/1
+        - link "Watch the visual" [ref=e98] [cursor=pointer]:
+          - /url: /watch
+        - link "Enter Fan Access" [ref=e99] [cursor=pointer]:
+          - /url: /fan-access
+    - iframe [ref=e103]:
+      - generic [active] [ref=f3e1]:
+        - generic [ref=f3e4]:
+          - generic [ref=f3e5]:
+            - button "Play on Spotify" [ref=f3e9] [cursor=pointer]:
+              - img [ref=f3e10]
+            - generic [ref=f3e12]:
+              - heading "Trey Trizzy" [level=1] [ref=f3e13]:
+                - link "Trey Trizzy" [ref=f3e17] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq?go=1&sp_cid=479715781fb14a0e6ac08b398c664058&utm_source=embed_player_p&utm_medium=desktop
+              - generic [ref=f3e18]:
+                - list "Tags" [ref=f3e19]:
+                  - generic "Preview" [ref=f3e20]
+                - heading "Top tracks" [level=2] [ref=f3e21]:
+                  - link "Top tracks" [ref=f3e26] [cursor=pointer]:
+                    - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq?go=1&sp_cid=479715781fb14a0e6ac08b398c664058&utm_source=embed_player_p&utm_medium=desktop
+              - button "Follow" [ref=f3e29] [cursor=pointer]:
+                - generic [ref=f3e30]: Follow
+            - generic [ref=f3e32]:
+              - generic [ref=f3e33]:
+                - button "Previous" [disabled] [ref=f3e34]:
+                  - img [ref=f3e36]
+                - button "Next" [disabled] [ref=f3e38]:
+                  - img [ref=f3e40]
+              - button "More" [ref=f3e42] [cursor=pointer]:
+                - img [ref=f3e43]
+              - button "Play" [ref=f3e46] [cursor=pointer]:
+                - img [ref=f3e47]
+          - list "Track list" [ref=f3e52]:
+            - listitem [ref=f3e53]:
+              - button "Play track" [ref=f3e55] [cursor=pointer]:
+                - generic [ref=f3e56]: "1"
+              - heading "My Heart" [level=3] [ref=f3e57]
+              - heading "Trey Trizzy" [level=4] [ref=f3e58]
+              - generic [ref=f3e59]: 02:55
+            - listitem [ref=f3e60]:
+              - button "Play track" [ref=f3e62] [cursor=pointer]:
+                - generic [ref=f3e63]: "2"
+              - heading "Can't Ride" [level=3] [ref=f3e64]
+              - heading "Explicit Trey Trizzy" [level=4] [ref=f3e65]:
+                - generic "Explicit" [ref=f3e66]: E
+                - text: Trey Trizzy
+              - generic [ref=f3e67]: 03:12
+            - listitem [ref=f3e68]:
+              - button "Play track" [ref=f3e70] [cursor=pointer]:
+                - generic [ref=f3e71]: "3"
+              - heading "Take Two" [level=3] [ref=f3e72]
+              - heading "Trey Trizzy" [level=4] [ref=f3e73]
+              - generic [ref=f3e74]: 04:34
+            - listitem [ref=f3e75]:
+              - button "Play track" [ref=f3e77] [cursor=pointer]:
+                - generic [ref=f3e78]: "4"
+              - heading "Grandma's" [level=3] [ref=f3e79]
+              - heading "Trey Trizzy" [level=4] [ref=f3e80]
+              - generic [ref=f3e81]: 04:03
+            - listitem [ref=f3e82]:
+              - button "Play track" [ref=f3e84] [cursor=pointer]:
+                - generic [ref=f3e85]: "5"
+              - heading "The Gen" [level=3] [ref=f3e86]
+              - heading "Trey Trizzy" [level=4] [ref=f3e87]
+              - generic [ref=f3e88]: 03:23
+            - listitem [ref=f3e89]:
+              - button "Play track" [ref=f3e91] [cursor=pointer]:
+                - generic [ref=f3e92]: "6"
+              - heading "Treasured" [level=3] [ref=f3e93]
+              - heading "Trey Trizzy" [level=4] [ref=f3e94]
+              - generic [ref=f3e95]: 03:41
+            - listitem [ref=f3e96]:
+              - button "Play track" [ref=f3e98] [cursor=pointer]:
+                - generic [ref=f3e99]: "7"
+              - heading "Oh My" [level=3] [ref=f3e100]
+              - heading "Trey Trizzy" [level=4] [ref=f3e101]
+              - generic [ref=f3e102]: 03:10
+            - listitem [ref=f3e103]:
+              - button "Play track" [ref=f3e105] [cursor=pointer]:
+                - generic [ref=f3e106]: "8"
+              - heading "New Year New Me" [level=3] [ref=f3e107]
+              - heading "Trey Trizzy" [level=4] [ref=f3e108]
+              - generic [ref=f3e109]: 05:19
+            - listitem [ref=f3e110]:
+              - button "Play track" [ref=f3e112] [cursor=pointer]:
+                - generic [ref=f3e113]: "9"
+              - heading "Nature/Nurture" [level=3] [ref=f3e114]
+              - heading "Trey Trizzy" [level=4] [ref=f3e115]
+              - generic [ref=f3e116]: 03:51
+            - listitem [ref=f3e117]:
+              - button "Play track" [ref=f3e119] [cursor=pointer]:
+                - generic [ref=f3e120]: "10"
+              - heading "GOLDEN" [level=3] [ref=f3e121]
+              - heading "Trey Trizzy" [level=4] [ref=f3e122]
+              - generic [ref=f3e123]: 03:07
+        - alert [ref=f3e124]
+    - generic [ref=e108]:
+      - img "The Consultation by Trey Trizzy" [ref=e110]
+      - generic [ref=e111]:
+        - generic [ref=e114]: New EP
+        - heading "The Consultation" [level=3] [ref=e115]
+        - paragraph [ref=e116]: Midnight April 23
+        - generic [ref=e117]:
+          - generic [ref=e118]:
+            - generic [ref=e119]: "04"
+            - generic [ref=e120]: D
+          - generic [ref=e121]:
+            - generic [ref=e122]: "06"
+            - generic [ref=e123]: H
+          - generic [ref=e124]:
+            - generic [ref=e125]: "25"
+            - generic [ref=e126]: M
+          - generic [ref=e127]:
+            - generic [ref=e128]: "30"
+            - generic [ref=e129]: S
+    - generic [ref=e132]:
+      - button "All" [ref=e133]
+      - button "Albums" [ref=e134]
+      - button "EPs" [ref=e135]
+      - button "Singles" [ref=e136]
+      - button "Mixtapes" [ref=e137]
+    - generic [ref=e139]:
+      - generic [ref=e141]:
+        - generic [ref=e142]:
+          - paragraph [ref=e143]: Start Here
+          - paragraph [ref=e144]: Start with Oh My, then let the rest of the records follow in sequence.
+        - generic [ref=e145]: Records that move first
+      - generic [ref=e146]:
+        - article [ref=e147]:
+          - link "Oh My cover art by Trey Trizzy single Play on Site Direct playback" [ref=e148] [cursor=pointer]:
+            - /url: /listen/1
+            - generic [ref=e149]:
+              - img "Oh My cover art by Trey Trizzy" [ref=e150]
+              - generic [ref=e153]:
+                - generic [ref=e155]: single
+                - generic [ref=e156]:
+                  - img [ref=e157]
+                  - text: Play on Site
+              - generic [ref=e159]:
+                - generic [ref=e160]:
+                  - img [ref=e161]
+                  - text: Direct playback
+                - img [ref=e163]
+          - generic [ref=e165]:
+            - generic [ref=e166]:
+              - generic [ref=e167]:
+                - generic [ref=e168]: Mar 31, 2026
+                - generic [ref=e170]: 1 track
+                - generic [ref=e172]: Runtime 3:11
+              - generic [ref=e173]:
+                - generic [ref=e174]:
+                  - img [ref=e175]
+                  - text: Play on Site
+                - generic [ref=e177]: Signed-in playback available here
+              - link "Oh My" [ref=e178] [cursor=pointer]:
+                - /url: /listen/1
+              - paragraph [ref=e179]: Trey Trizzy's latest single "Oh My" is out now. Stream it now and tap into the newest release across platforms.
+            - generic [ref=e180]:
+              - link "Press Play" [ref=e181] [cursor=pointer]:
+                - /url: /listen/1
+                - img
+                - text: Press Play
+              - link "Also stream" [ref=e182] [cursor=pointer]:
+                - /url: https://music.apple.com
+                - img
+                - text: Also stream
+            - generic [ref=e183]:
+              - paragraph [ref=e184]: Also Available On
+              - generic [ref=e185]:
+                - link "Spotify" [ref=e186] [cursor=pointer]:
+                  - /url: https://open.spotify.com/track/62iGNBpNmRqvhGGit77xFB?si=9GQlh9UcTe6KvtuVSyTi7Q
+                  - img [ref=e187]
+                  - text: Spotify
+                - link "Apple Music" [ref=e189] [cursor=pointer]:
+                  - /url: https://music.apple.com
+                  - img [ref=e190]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e192] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e193]
+                  - text: YouTube Music
+                - generic [ref=e195]: +5 more
+        - article [ref=e196]:
+          - link "Grandma's cover art by Trey Trizzy single Play on Site Direct playback" [ref=e197] [cursor=pointer]:
+            - /url: /listen/2
+            - generic [ref=e198]:
+              - img "Grandma's cover art by Trey Trizzy" [ref=e199]
+              - generic [ref=e202]:
+                - generic [ref=e204]: single
+                - generic [ref=e205]:
+                  - img [ref=e206]
+                  - text: Play on Site
+              - generic [ref=e208]:
+                - generic [ref=e209]:
+                  - img [ref=e210]
+                  - text: Direct playback
+                - img [ref=e212]
+          - generic [ref=e214]:
+            - generic [ref=e215]:
+              - generic [ref=e216]:
+                - generic [ref=e217]: 2026 release
+                - generic [ref=e219]: 1 track
+                - generic [ref=e221]: Runtime 3:30
+              - generic [ref=e222]:
+                - generic [ref=e223]:
+                  - img [ref=e224]
+                  - text: Play on Site
+                - generic [ref=e226]: Signed-in playback available here
+              - link "Grandma's" [ref=e227] [cursor=pointer]:
+                - /url: /listen/2
+              - paragraph [ref=e228]: A heartfelt tribute to family and roots.
+            - generic [ref=e229]:
+              - link "Press Play" [ref=e230] [cursor=pointer]:
+                - /url: /listen/2
+                - img
+                - text: Press Play
+              - link "Also stream" [ref=e231] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/grandmas/1885573674?i=1885573675
+                - img
+                - text: Also stream
+            - generic [ref=e232]:
+              - paragraph [ref=e233]: Also Available On
+              - generic [ref=e234]:
+                - link "Spotify" [ref=e235] [cursor=pointer]:
+                  - /url: https://open.spotify.com/album/0NdCRA8REi3lrIPPDC60N2?si=bFnzLtwPSoWcHJiRLl2fxw
+                  - img [ref=e236]
+                  - text: Spotify
+                - link "Apple Music" [ref=e238] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/grandmas/1885573674?i=1885573675
+                  - img [ref=e239]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e241] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e242]
+                  - text: YouTube Music
+                - generic [ref=e244]: +5 more
+        - article [ref=e245]:
+          - link "Treasured cover art by Trey Trizzy single Play on Site Direct playback" [ref=e246] [cursor=pointer]:
+            - /url: /listen/3
+            - generic [ref=e247]:
+              - img "Treasured cover art by Trey Trizzy" [ref=e248]
+              - generic [ref=e251]:
+                - generic [ref=e253]: single
+                - generic [ref=e254]:
+                  - img [ref=e255]
+                  - text: Play on Site
+              - generic [ref=e257]:
+                - generic [ref=e258]:
+                  - img [ref=e259]
+                  - text: Direct playback
+                - img [ref=e261]
+          - generic [ref=e263]:
+            - generic [ref=e264]:
+              - generic [ref=e265]:
+                - generic [ref=e266]: Jan 25, 2026
+                - generic [ref=e268]: 1 track
+                - generic [ref=e270]: Runtime 4:18
+              - generic [ref=e271]:
+                - generic [ref=e272]:
+                  - img [ref=e273]
+                  - text: Play on Site
+                - generic [ref=e275]: Signed-in playback available here
+              - link "Treasured" [ref=e276] [cursor=pointer]:
+                - /url: /listen/3
+              - paragraph [ref=e277]: Real love is staying down until you both come up. "Treasured" is dedicated to the day ones who saw the vision before the diamonds.
+            - generic [ref=e278]:
+              - link "Press Play" [ref=e279] [cursor=pointer]:
+                - /url: /listen/3
+                - img
+                - text: Press Play
+              - link "Also stream" [ref=e280] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/treasured-single/1872964448
+                - img
+                - text: Also stream
+            - generic [ref=e281]:
+              - paragraph [ref=e282]: Also Available On
+              - generic [ref=e283]:
+                - link "Spotify" [ref=e284] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e285]
+                  - text: Spotify
+                - link "Apple Music" [ref=e287] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/treasured-single/1872964448
+                  - img [ref=e288]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e290] [cursor=pointer]:
+                  - /url: https://m.youtube.com/playlist?list=OLAK5uy_nRDTK8dKjC8bCE2uVBBuTzymqSg0PKQaE
+                  - img [ref=e291]
+                  - text: YouTube Music
+                - generic [ref=e293]: +5 more
+        - article [ref=e294]:
+          - link "BOX cover art by Trey Trizzy single Play on Site Direct playback" [ref=e295] [cursor=pointer]:
+            - /url: /listen/4
+            - generic [ref=e296]:
+              - img "BOX cover art by Trey Trizzy" [ref=e297]
+              - generic [ref=e300]:
+                - generic [ref=e302]: single
+                - generic [ref=e303]:
+                  - img [ref=e304]
+                  - text: Play on Site
+              - generic [ref=e306]:
+                - generic [ref=e307]:
+                  - img [ref=e308]
+                  - text: Direct playback
+                - img [ref=e310]
+          - generic [ref=e312]:
+            - generic [ref=e313]:
+              - generic [ref=e314]:
+                - generic [ref=e315]: Jan 2026
+                - generic [ref=e317]: 1 track
+                - generic [ref=e319]: Runtime 5:21
+              - generic [ref=e320]:
+                - generic [ref=e321]:
+                  - img [ref=e322]
+                  - text: Play on Site
+                - generic [ref=e324]: Signed-in playback available here
+              - link "BOX" [ref=e325] [cursor=pointer]:
+                - /url: /listen/4
+              - paragraph [ref=e326]: "\"Welcome to the burden of being chosen.\" BOX explores the double meaning of being \"Sold Out\"—the glory of the packed stadium versus the emptiness of a sold-out soul."
+            - generic [ref=e327]:
+              - link "Press Play" [ref=e328] [cursor=pointer]:
+                - /url: /listen/4
+                - img
+                - text: Press Play
+              - link "Also stream" [ref=e329] [cursor=pointer]:
+                - /url: https://www.youtube.com/watch?v=Zvs3m4tEEUE
+                - img
+                - text: Also stream
+            - generic [ref=e330]:
+              - paragraph [ref=e331]: Also Available On
+              - generic [ref=e332]:
+                - link "Spotify" [ref=e333] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e334]
+                  - text: Spotify
+                - link "Apple Music" [ref=e336] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/artist/trey-trizzy/1791117518
+                  - img [ref=e337]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e339] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e340]
+                  - text: YouTube Music
+                - generic [ref=e342]: +5 more
+        - article [ref=e343]:
+          - link "My Heart cover art by Trey Trizzy single Stream Now Spotify" [ref=e344] [cursor=pointer]:
+            - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+            - generic [ref=e345]:
+              - img "My Heart cover art by Trey Trizzy" [ref=e346]
+              - generic [ref=e349]:
+                - generic [ref=e351]: single
+                - generic [ref=e352]:
+                  - img [ref=e353]
+                  - text: Stream Now
+              - generic [ref=e359]:
+                - generic [ref=e360]:
+                  - img [ref=e361]
+                  - text: Spotify
+                - img [ref=e363]
+          - generic [ref=e366]:
+            - generic [ref=e367]:
+              - generic [ref=e369]: 2026 release
+              - generic [ref=e370]:
+                - generic [ref=e371]:
+                  - img [ref=e372]
+                  - text: Stream Now
+                - generic [ref=e378]: Available on official platforms
+              - link "My Heart" [ref=e379] [cursor=pointer]:
+                - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+              - paragraph [ref=e380]: My Heart is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e382] [cursor=pointer]:
+              - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+              - img
+              - text: Choose a Platform
+            - generic [ref=e383]:
+              - paragraph [ref=e384]: Official Platforms
+              - generic [ref=e385]:
+                - link "Spotify" [ref=e386] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e387]
+                  - text: Spotify
+                - link "Apple Music" [ref=e389] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/artist/trey-trizzy/1791117518
+                  - img [ref=e390]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e392] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e393]
+                  - text: YouTube Music
+                - generic [ref=e395]: +5 more
+        - article [ref=e396]:
+          - link "Take Two cover art by Trey Trizzy single Stream Now Apple Music" [ref=e397] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/take-two-single/1881968317
+            - generic [ref=e398]:
+              - img "Take Two cover art by Trey Trizzy" [ref=e399]
+              - generic [ref=e402]:
+                - generic [ref=e404]: single
+                - generic [ref=e405]:
+                  - img [ref=e406]
+                  - text: Stream Now
+              - generic [ref=e412]:
+                - generic [ref=e413]:
+                  - img [ref=e414]
+                  - text: Apple Music
+                - img [ref=e416]
+          - generic [ref=e419]:
+            - generic [ref=e420]:
+              - generic [ref=e422]: 2026 release
+              - generic [ref=e423]:
+                - generic [ref=e424]:
+                  - img [ref=e425]
+                  - text: Stream Now
+                - generic [ref=e431]: Available on official platforms
+              - link "Take Two" [ref=e432] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/take-two-single/1881968317
+              - paragraph [ref=e433]: Take Two is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e435] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/take-two-single/1881968317
+              - img
+              - text: Choose a Platform
+            - generic [ref=e436]:
+              - paragraph [ref=e437]: Official Platforms
+              - generic [ref=e438]:
+                - link "Spotify" [ref=e439] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e440]
+                  - text: Spotify
+                - link "Apple Music" [ref=e442] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/take-two-single/1881968317
+                  - img [ref=e443]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e445] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e446]
+                  - text: YouTube Music
+                - generic [ref=e448]: +5 more
+        - article [ref=e449]:
+          - link "New Year New Me cover art by Trey Trizzy single Stream Now Apple Music" [ref=e450] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/new-year-new-me-single/1863711323
+            - generic [ref=e451]:
+              - img "New Year New Me cover art by Trey Trizzy" [ref=e452]
+              - generic [ref=e455]:
+                - generic [ref=e457]: single
+                - generic [ref=e458]:
+                  - img [ref=e459]
+                  - text: Stream Now
+              - generic [ref=e465]:
+                - generic [ref=e466]:
+                  - img [ref=e467]
+                  - text: Apple Music
+                - img [ref=e469]
+          - generic [ref=e472]:
+            - generic [ref=e473]:
+              - generic [ref=e475]: Jan 1, 2026
+              - generic [ref=e476]:
+                - generic [ref=e477]:
+                  - img [ref=e478]
+                  - text: Stream Now
+                - generic [ref=e484]: Available on official platforms
+              - link "New Year New Me" [ref=e485] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/new-year-new-me-single/1863711323
+              - paragraph [ref=e486]: New Year New Me is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e488] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/new-year-new-me-single/1863711323
+              - img
+              - text: Choose a Platform
+            - generic [ref=e489]:
+              - paragraph [ref=e490]: Official Platforms
+              - generic [ref=e491]:
+                - link "Spotify" [ref=e492] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e493]
+                  - text: Spotify
+                - link "Apple Music" [ref=e495] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/new-year-new-me-single/1863711323
+                  - img [ref=e496]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e498] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e499]
+                  - text: YouTube Music
+                - generic [ref=e501]: +5 more
+        - article [ref=e502]:
+          - link "When Christmas Was Home cover art by Trey Trizzy single Stream Now Apple Music" [ref=e503] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/when-christmas-was-home-single/1863976411
+            - generic [ref=e504]:
+              - img "When Christmas Was Home cover art by Trey Trizzy" [ref=e505]
+              - generic [ref=e508]:
+                - generic [ref=e510]: single
+                - generic [ref=e511]:
+                  - img [ref=e512]
+                  - text: Stream Now
+              - generic [ref=e518]:
+                - generic [ref=e519]:
+                  - img [ref=e520]
+                  - text: Apple Music
+                - img [ref=e522]
+          - generic [ref=e525]:
+            - generic [ref=e526]:
+              - generic [ref=e528]: Dec 19, 2025
+              - generic [ref=e529]:
+                - generic [ref=e530]:
+                  - img [ref=e531]
+                  - text: Stream Now
+                - generic [ref=e537]: Available on official platforms
+              - link "When Christmas Was Home" [ref=e538] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/when-christmas-was-home-single/1863976411
+              - paragraph [ref=e539]: When Christmas Was Home is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e541] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/when-christmas-was-home-single/1863976411
+              - img
+              - text: Choose a Platform
+            - generic [ref=e542]:
+              - paragraph [ref=e543]: Official Platforms
+              - generic [ref=e544]:
+                - link "Spotify" [ref=e545] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e546]
+                  - text: Spotify
+                - link "Apple Music" [ref=e548] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/when-christmas-was-home-single/1863976411
+                  - img [ref=e549]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e551] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e552]
+                  - text: YouTube Music
+                - generic [ref=e554]: +5 more
+        - article [ref=e555]:
+          - link "Belong To cover art by Trey Trizzy single Stream Now Apple Music" [ref=e556] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/belong-to-single/1862800709
+            - generic [ref=e557]:
+              - img "Belong To cover art by Trey Trizzy" [ref=e558]
+              - generic [ref=e561]:
+                - generic [ref=e563]: single
+                - generic [ref=e564]:
+                  - img [ref=e565]
+                  - text: Stream Now
+              - generic [ref=e571]:
+                - generic [ref=e572]:
+                  - img [ref=e573]
+                  - text: Apple Music
+                - img [ref=e575]
+          - generic [ref=e578]:
+            - generic [ref=e579]:
+              - generic [ref=e581]: Dec 16, 2025
+              - generic [ref=e582]:
+                - generic [ref=e583]:
+                  - img [ref=e584]
+                  - text: Stream Now
+                - generic [ref=e590]: Available on official platforms
+              - link "Belong To" [ref=e591] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/belong-to-single/1862800709
+              - paragraph [ref=e592]: Belong To is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e594] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/belong-to-single/1862800709
+              - img
+              - text: Choose a Platform
+            - generic [ref=e595]:
+              - paragraph [ref=e596]: Official Platforms
+              - generic [ref=e597]:
+                - link "Spotify" [ref=e598] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e599]
+                  - text: Spotify
+                - link "Apple Music" [ref=e601] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/belong-to-single/1862800709
+                  - img [ref=e602]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e604] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e605]
+                  - text: YouTube Music
+                - generic [ref=e607]: +5 more
+        - article [ref=e608]:
+          - link "All Aboard cover art by Trey Trizzy single Stream Now Apple Music" [ref=e609] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/all-aboard-single/1856973212
+            - generic [ref=e610]:
+              - img "All Aboard cover art by Trey Trizzy" [ref=e611]
+              - generic [ref=e614]:
+                - generic [ref=e616]: single
+                - generic [ref=e617]:
+                  - img [ref=e618]
+                  - text: Stream Now
+              - generic [ref=e624]:
+                - generic [ref=e625]:
+                  - img [ref=e626]
+                  - text: Apple Music
+                - img [ref=e628]
+          - generic [ref=e631]:
+            - generic [ref=e632]:
+              - generic [ref=e634]: Nov 25, 2025
+              - generic [ref=e635]:
+                - generic [ref=e636]:
+                  - img [ref=e637]
+                  - text: Stream Now
+                - generic [ref=e643]: Available on official platforms
+              - link "All Aboard" [ref=e644] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/all-aboard-single/1856973212
+              - paragraph [ref=e645]: All Aboard is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e647] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/all-aboard-single/1856973212
+              - img
+              - text: Choose a Platform
+            - generic [ref=e648]:
+              - paragraph [ref=e649]: Official Platforms
+              - generic [ref=e650]:
+                - link "Spotify" [ref=e651] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e652]
+                  - text: Spotify
+                - link "Apple Music" [ref=e654] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/all-aboard-single/1856973212
+                  - img [ref=e655]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e657] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e658]
+                  - text: YouTube Music
+                - generic [ref=e660]: +5 more
+        - article [ref=e661]:
+          - link "Something's Gotta Give cover art by Trey Trizzy single Stream Now Apple Music" [ref=e662] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/somethings-gotta-give-single/1856972433
+            - generic [ref=e663]:
+              - img "Something's Gotta Give cover art by Trey Trizzy" [ref=e664]
+              - generic [ref=e667]:
+                - generic [ref=e669]: single
+                - generic [ref=e670]:
+                  - img [ref=e671]
+                  - text: Stream Now
+              - generic [ref=e677]:
+                - generic [ref=e678]:
+                  - img [ref=e679]
+                  - text: Apple Music
+                - img [ref=e681]
+          - generic [ref=e684]:
+            - generic [ref=e685]:
+              - generic [ref=e687]: Nov 25, 2025
+              - generic [ref=e688]:
+                - generic [ref=e689]:
+                  - img [ref=e690]
+                  - text: Stream Now
+                - generic [ref=e696]: Available on official platforms
+              - link "Something's Gotta Give" [ref=e697] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/somethings-gotta-give-single/1856972433
+              - paragraph [ref=e698]: Something's Gotta Give is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e700] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/somethings-gotta-give-single/1856972433
+              - img
+              - text: Choose a Platform
+            - generic [ref=e701]:
+              - paragraph [ref=e702]: Official Platforms
+              - generic [ref=e703]:
+                - link "Spotify" [ref=e704] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e705]
+                  - text: Spotify
+                - link "Apple Music" [ref=e707] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/somethings-gotta-give-single/1856972433
+                  - img [ref=e708]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e710] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e711]
+                  - text: YouTube Music
+                - generic [ref=e713]: +5 more
+        - article [ref=e714]:
+          - link "Show Up cover art by Trey Trizzy single Stream Now Apple Music" [ref=e715] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/show-up-single/1856377899
+            - generic [ref=e716]:
+              - img "Show Up cover art by Trey Trizzy" [ref=e717]
+              - generic [ref=e720]:
+                - generic [ref=e722]: single
+                - generic [ref=e723]:
+                  - img [ref=e724]
+                  - text: Stream Now
+              - generic [ref=e730]:
+                - generic [ref=e731]:
+                  - img [ref=e732]
+                  - text: Apple Music
+                - img [ref=e734]
+          - generic [ref=e737]:
+            - generic [ref=e738]:
+              - generic [ref=e740]: Nov 23, 2025
+              - generic [ref=e741]:
+                - generic [ref=e742]:
+                  - img [ref=e743]
+                  - text: Stream Now
+                - generic [ref=e749]: Available on official platforms
+              - link "Show Up" [ref=e750] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/show-up-single/1856377899
+              - paragraph [ref=e751]: Show Up is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e753] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/show-up-single/1856377899
+              - img
+              - text: Choose a Platform
+            - generic [ref=e754]:
+              - paragraph [ref=e755]: Official Platforms
+              - generic [ref=e756]:
+                - link "Spotify" [ref=e757] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e758]
+                  - text: Spotify
+                - link "Apple Music" [ref=e760] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/show-up-single/1856377899
+                  - img [ref=e761]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e763] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e764]
+                  - text: YouTube Music
+                - generic [ref=e766]: +5 more
+        - article [ref=e767]:
+          - link "W 4 U cover art by Trey Trizzy single Stream Now Apple Music" [ref=e768] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/w-4-u-single/1856040043
+            - generic [ref=e769]:
+              - img "W 4 U cover art by Trey Trizzy" [ref=e770]
+              - generic [ref=e773]:
+                - generic [ref=e775]: single
+                - generic [ref=e776]:
+                  - img [ref=e777]
+                  - text: Stream Now
+              - generic [ref=e783]:
+                - generic [ref=e784]:
+                  - img [ref=e785]
+                  - text: Apple Music
+                - img [ref=e787]
+          - generic [ref=e790]:
+            - generic [ref=e791]:
+              - generic [ref=e793]: Nov 21, 2025
+              - generic [ref=e794]:
+                - generic [ref=e795]:
+                  - img [ref=e796]
+                  - text: Stream Now
+                - generic [ref=e802]: Available on official platforms
+              - link "W 4 U" [ref=e803] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/w-4-u-single/1856040043
+              - paragraph [ref=e804]: W 4 U is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e806] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/w-4-u-single/1856040043
+              - img
+              - text: Choose a Platform
+            - generic [ref=e807]:
+              - paragraph [ref=e808]: Official Platforms
+              - generic [ref=e809]:
+                - link "Spotify" [ref=e810] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e811]
+                  - text: Spotify
+                - link "Apple Music" [ref=e813] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/w-4-u-single/1856040043
+                  - img [ref=e814]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e816] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e817]
+                  - text: YouTube Music
+                - generic [ref=e819]: +5 more
+        - article [ref=e820]:
+          - link "Bargain cover art by Trey Trizzy single Stream Now Spotify" [ref=e821] [cursor=pointer]:
+            - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+            - generic [ref=e822]:
+              - img "Bargain cover art by Trey Trizzy" [ref=e823]
+              - generic [ref=e826]:
+                - generic [ref=e828]: single
+                - generic [ref=e829]:
+                  - img [ref=e830]
+                  - text: Stream Now
+              - generic [ref=e836]:
+                - generic [ref=e837]:
+                  - img [ref=e838]
+                  - text: Spotify
+                - img [ref=e840]
+          - generic [ref=e843]:
+            - generic [ref=e844]:
+              - generic [ref=e846]: 2025 release
+              - generic [ref=e847]:
+                - generic [ref=e848]:
+                  - img [ref=e849]
+                  - text: Stream Now
+                - generic [ref=e855]: Available on official platforms
+              - link "Bargain" [ref=e856] [cursor=pointer]:
+                - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+              - paragraph [ref=e857]: Bargain is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e859] [cursor=pointer]:
+              - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+              - img
+              - text: Choose a Platform
+            - generic [ref=e860]:
+              - paragraph [ref=e861]: Official Platforms
+              - generic [ref=e862]:
+                - link "Spotify" [ref=e863] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e864]
+                  - text: Spotify
+                - link "Apple Music" [ref=e866] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/artist/trey-trizzy/1791117518
+                  - img [ref=e867]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e869] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e870]
+                  - text: YouTube Music
+                - generic [ref=e872]: +5 more
+        - article [ref=e873]:
+          - link "PSA cover art by Trey Trizzy single Stream Now Spotify" [ref=e874] [cursor=pointer]:
+            - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+            - generic [ref=e875]:
+              - img "PSA cover art by Trey Trizzy" [ref=e876]
+              - generic [ref=e879]:
+                - generic [ref=e881]: single
+                - generic [ref=e882]:
+                  - img [ref=e883]
+                  - text: Stream Now
+              - generic [ref=e889]:
+                - generic [ref=e890]:
+                  - img [ref=e891]
+                  - text: Spotify
+                - img [ref=e893]
+          - generic [ref=e896]:
+            - generic [ref=e897]:
+              - generic [ref=e899]: 2025 release
+              - generic [ref=e900]:
+                - generic [ref=e901]:
+                  - img [ref=e902]
+                  - text: Stream Now
+                - generic [ref=e908]: Available on official platforms
+              - link "PSA" [ref=e909] [cursor=pointer]:
+                - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+              - paragraph [ref=e910]: PSA is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e912] [cursor=pointer]:
+              - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+              - img
+              - text: Choose a Platform
+            - generic [ref=e913]:
+              - paragraph [ref=e914]: Official Platforms
+              - generic [ref=e915]:
+                - link "Spotify" [ref=e916] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e917]
+                  - text: Spotify
+                - link "Apple Music" [ref=e919] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/artist/trey-trizzy/1791117518
+                  - img [ref=e920]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e922] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e923]
+                  - text: YouTube Music
+                - generic [ref=e925]: +5 more
+        - article [ref=e926]:
+          - link "Love's Fragments cover art by Trey Trizzy single Stream Now Apple Music" [ref=e927] [cursor=pointer]:
+            - /url: https://music.apple.com/us/song/1849148982
+            - generic [ref=e928]:
+              - img "Love's Fragments cover art by Trey Trizzy" [ref=e929]
+              - generic [ref=e932]:
+                - generic [ref=e934]: single
+                - generic [ref=e935]:
+                  - img [ref=e936]
+                  - text: Stream Now
+              - generic [ref=e942]:
+                - generic [ref=e943]:
+                  - img [ref=e944]
+                  - text: Apple Music
+                - img [ref=e946]
+          - generic [ref=e949]:
+            - generic [ref=e950]:
+              - generic [ref=e952]: Oct 23, 2025
+              - generic [ref=e953]:
+                - generic [ref=e954]:
+                  - img [ref=e955]
+                  - text: Stream Now
+                - generic [ref=e961]: Available on official platforms
+              - link "Love's Fragments" [ref=e962] [cursor=pointer]:
+                - /url: https://music.apple.com/us/song/1849148982
+              - paragraph [ref=e963]: Love's Fragments is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e965] [cursor=pointer]:
+              - /url: https://music.apple.com/us/song/1849148982
+              - img
+              - text: Choose a Platform
+            - generic [ref=e966]:
+              - paragraph [ref=e967]: Official Platforms
+              - generic [ref=e968]:
+                - link "Spotify" [ref=e969] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e970]
+                  - text: Spotify
+                - link "Apple Music" [ref=e972] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/song/1849148982
+                  - img [ref=e973]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e975] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e976]
+                  - text: YouTube Music
+                - generic [ref=e978]: +5 more
+        - article [ref=e979]:
+          - link "Baby (Skins) cover art by Trey Trizzy ep Stream Now Apple Music" [ref=e980] [cursor=pointer]:
+            - /url: https://music.apple.com/us/song/1847892752
+            - generic [ref=e981]:
+              - img "Baby (Skins) cover art by Trey Trizzy" [ref=e982]
+              - generic [ref=e985]:
+                - generic [ref=e987]: ep
+                - generic [ref=e988]:
+                  - img [ref=e989]
+                  - text: Stream Now
+              - generic [ref=e995]:
+                - generic [ref=e996]:
+                  - img [ref=e997]
+                  - text: Apple Music
+                - img [ref=e999]
+          - generic [ref=e1002]:
+            - generic [ref=e1003]:
+              - generic [ref=e1005]: Oct 17, 2025
+              - generic [ref=e1006]:
+                - generic [ref=e1007]:
+                  - img [ref=e1008]
+                  - text: Stream Now
+                - generic [ref=e1014]: Available on official platforms
+              - link "Baby (Skins)" [ref=e1015] [cursor=pointer]:
+                - /url: https://music.apple.com/us/song/1847892752
+              - paragraph [ref=e1016]: Baby (Skins) is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1018] [cursor=pointer]:
+              - /url: https://music.apple.com/us/song/1847892752
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1019]:
+              - paragraph [ref=e1020]: Official Platforms
+              - generic [ref=e1021]:
+                - link "Spotify" [ref=e1022] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1023]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1025] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/song/1847892752
+                  - img [ref=e1026]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1028] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1029]
+                  - text: YouTube Music
+                - generic [ref=e1031]: +5 more
+        - article [ref=e1032]:
+          - link "Can't Ride cover art by Trey Trizzy single Stream Now Apple Music" [ref=e1033] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/cant-ride-single/1831515349
+            - generic [ref=e1034]:
+              - img "Can't Ride cover art by Trey Trizzy" [ref=e1035]
+              - generic [ref=e1038]:
+                - generic [ref=e1040]: single
+                - generic [ref=e1041]:
+                  - img [ref=e1042]
+                  - text: Stream Now
+              - generic [ref=e1048]:
+                - generic [ref=e1049]:
+                  - img [ref=e1050]
+                  - text: Apple Music
+                - img [ref=e1052]
+          - generic [ref=e1055]:
+            - generic [ref=e1056]:
+              - generic [ref=e1058]: 2025 single
+              - generic [ref=e1059]:
+                - generic [ref=e1060]:
+                  - img [ref=e1061]
+                  - text: Stream Now
+                - generic [ref=e1067]: Available on official platforms
+              - link "Can't Ride" [ref=e1068] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/cant-ride-single/1831515349
+              - paragraph [ref=e1069]: Can't Ride is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1071] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/cant-ride-single/1831515349
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1072]:
+              - paragraph [ref=e1073]: Official Platforms
+              - generic [ref=e1074]:
+                - link "Spotify" [ref=e1075] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1076]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1078] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/cant-ride-single/1831515349
+                  - img [ref=e1079]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1081] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1082]
+                  - text: YouTube Music
+                - generic [ref=e1084]: +5 more
+        - article [ref=e1085]:
+          - link "Nature / Nurture cover art by Trey Trizzy single Stream Now Apple Music" [ref=e1086] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/nature-nurture-single/1826774631
+            - generic [ref=e1087]:
+              - img "Nature / Nurture cover art by Trey Trizzy" [ref=e1088]
+              - generic [ref=e1091]:
+                - generic [ref=e1093]: single
+                - generic [ref=e1094]:
+                  - img [ref=e1095]
+                  - text: Stream Now
+              - generic [ref=e1101]:
+                - generic [ref=e1102]:
+                  - img [ref=e1103]
+                  - text: Apple Music
+                - img [ref=e1105]
+          - generic [ref=e1108]:
+            - generic [ref=e1109]:
+              - generic [ref=e1111]: 2025 single
+              - generic [ref=e1112]:
+                - generic [ref=e1113]:
+                  - img [ref=e1114]
+                  - text: Stream Now
+                - generic [ref=e1120]: Available on official platforms
+              - link "Nature / Nurture" [ref=e1121] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/nature-nurture-single/1826774631
+              - paragraph [ref=e1122]: Nature / Nurture is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1124] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/nature-nurture-single/1826774631
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1125]:
+              - paragraph [ref=e1126]: Official Platforms
+              - generic [ref=e1127]:
+                - link "Spotify" [ref=e1128] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1129]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1131] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/nature-nurture-single/1826774631
+                  - img [ref=e1132]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1134] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1135]
+                  - text: YouTube Music
+                - generic [ref=e1137]: +5 more
+        - article [ref=e1138]:
+          - link "The Gen cover art by Trey Trizzy single Stream Now Apple Music" [ref=e1139] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/the-gen-single/1833503866
+            - generic [ref=e1140]:
+              - img "The Gen cover art by Trey Trizzy" [ref=e1141]
+              - generic [ref=e1144]:
+                - generic [ref=e1146]: single
+                - generic [ref=e1147]:
+                  - img [ref=e1148]
+                  - text: Stream Now
+              - generic [ref=e1154]:
+                - generic [ref=e1155]:
+                  - img [ref=e1156]
+                  - text: Apple Music
+                - img [ref=e1158]
+          - generic [ref=e1161]:
+            - generic [ref=e1162]:
+              - generic [ref=e1164]: 2025 single
+              - generic [ref=e1165]:
+                - generic [ref=e1166]:
+                  - img [ref=e1167]
+                  - text: Stream Now
+                - generic [ref=e1173]: Available on official platforms
+              - link "The Gen" [ref=e1174] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/the-gen-single/1833503866
+              - paragraph [ref=e1175]: The Gen is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1177] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/the-gen-single/1833503866
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1178]:
+              - paragraph [ref=e1179]: Official Platforms
+              - generic [ref=e1180]:
+                - link "Spotify" [ref=e1181] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1182]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1184] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/the-gen-single/1833503866
+                  - img [ref=e1185]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1187] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1188]
+                  - text: YouTube Music
+                - generic [ref=e1190]: +5 more
+        - article [ref=e1191]:
+          - link "Ion Need cover art by Trey Trizzy single Stream Now Apple Music" [ref=e1192] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/ion-need-single/1824000172
+            - generic [ref=e1193]:
+              - img "Ion Need cover art by Trey Trizzy" [ref=e1194]
+              - generic [ref=e1197]:
+                - generic [ref=e1199]: single
+                - generic [ref=e1200]:
+                  - img [ref=e1201]
+                  - text: Stream Now
+              - generic [ref=e1207]:
+                - generic [ref=e1208]:
+                  - img [ref=e1209]
+                  - text: Apple Music
+                - img [ref=e1211]
+          - generic [ref=e1214]:
+            - generic [ref=e1215]:
+              - generic [ref=e1217]: 2025 single
+              - generic [ref=e1218]:
+                - generic [ref=e1219]:
+                  - img [ref=e1220]
+                  - text: Stream Now
+                - generic [ref=e1226]: Available on official platforms
+              - link "Ion Need" [ref=e1227] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/ion-need-single/1824000172
+              - paragraph [ref=e1228]: Ion Need is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1230] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/ion-need-single/1824000172
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1231]:
+              - paragraph [ref=e1232]: Official Platforms
+              - generic [ref=e1233]:
+                - link "Spotify" [ref=e1234] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1235]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1237] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/ion-need-single/1824000172
+                  - img [ref=e1238]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1240] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1241]
+                  - text: YouTube Music
+                - generic [ref=e1243]: +5 more
+        - article [ref=e1244]:
+          - link "Runnin' cover art by Trey Trizzy single Stream Now Apple Music" [ref=e1245] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/runnin-single/1818418407
+            - generic [ref=e1246]:
+              - img "Runnin' cover art by Trey Trizzy" [ref=e1247]
+              - generic [ref=e1250]:
+                - generic [ref=e1252]: single
+                - generic [ref=e1253]:
+                  - img [ref=e1254]
+                  - text: Stream Now
+              - generic [ref=e1260]:
+                - generic [ref=e1261]:
+                  - img [ref=e1262]
+                  - text: Apple Music
+                - img [ref=e1264]
+          - generic [ref=e1267]:
+            - generic [ref=e1268]:
+              - generic [ref=e1270]: 2025 single
+              - generic [ref=e1271]:
+                - generic [ref=e1272]:
+                  - img [ref=e1273]
+                  - text: Stream Now
+                - generic [ref=e1279]: Available on official platforms
+              - link "Runnin'" [ref=e1280] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/runnin-single/1818418407
+              - paragraph [ref=e1281]: Runnin' is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1283] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/runnin-single/1818418407
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1284]:
+              - paragraph [ref=e1285]: Official Platforms
+              - generic [ref=e1286]:
+                - link "Spotify" [ref=e1287] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1288]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1290] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/runnin-single/1818418407
+                  - img [ref=e1291]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1293] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1294]
+                  - text: YouTube Music
+                - generic [ref=e1296]: +5 more
+        - article [ref=e1297]:
+          - link "Sorry's cover art by Trey Trizzy single Stream Now Apple Music" [ref=e1298] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/sorrys-single/1827093613
+            - generic [ref=e1299]:
+              - img "Sorry's cover art by Trey Trizzy" [ref=e1300]
+              - generic [ref=e1303]:
+                - generic [ref=e1305]: single
+                - generic [ref=e1306]:
+                  - img [ref=e1307]
+                  - text: Stream Now
+              - generic [ref=e1313]:
+                - generic [ref=e1314]:
+                  - img [ref=e1315]
+                  - text: Apple Music
+                - img [ref=e1317]
+          - generic [ref=e1320]:
+            - generic [ref=e1321]:
+              - generic [ref=e1323]: 2025 single
+              - generic [ref=e1324]:
+                - generic [ref=e1325]:
+                  - img [ref=e1326]
+                  - text: Stream Now
+                - generic [ref=e1332]: Available on official platforms
+              - link "Sorry's" [ref=e1333] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/sorrys-single/1827093613
+              - paragraph [ref=e1334]: Sorry's is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1336] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/sorrys-single/1827093613
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1337]:
+              - paragraph [ref=e1338]: Official Platforms
+              - generic [ref=e1339]:
+                - link "Spotify" [ref=e1340] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1341]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1343] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/sorrys-single/1827093613
+                  - img [ref=e1344]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1346] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1347]
+                  - text: YouTube Music
+                - generic [ref=e1349]: +5 more
+        - article [ref=e1350]:
+          - link "Can't Wait cover art by Trey Trizzy single Stream Now Apple Music" [ref=e1351] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/cant-wait-single/1795621246
+            - generic [ref=e1352]:
+              - img "Can't Wait cover art by Trey Trizzy" [ref=e1353]
+              - generic [ref=e1356]:
+                - generic [ref=e1358]: single
+                - generic [ref=e1359]:
+                  - img [ref=e1360]
+                  - text: Stream Now
+              - generic [ref=e1366]:
+                - generic [ref=e1367]:
+                  - img [ref=e1368]
+                  - text: Apple Music
+                - img [ref=e1370]
+          - generic [ref=e1373]:
+            - generic [ref=e1374]:
+              - generic [ref=e1376]: 2025 single
+              - generic [ref=e1377]:
+                - generic [ref=e1378]:
+                  - img [ref=e1379]
+                  - text: Stream Now
+                - generic [ref=e1385]: Available on official platforms
+              - link "Can't Wait" [ref=e1386] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/cant-wait-single/1795621246
+              - paragraph [ref=e1387]: Can't Wait is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1389] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/cant-wait-single/1795621246
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1390]:
+              - paragraph [ref=e1391]: Official Platforms
+              - generic [ref=e1392]:
+                - link "Spotify" [ref=e1393] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1394]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1396] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/cant-wait-single/1795621246
+                  - img [ref=e1397]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1399] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1400]
+                  - text: YouTube Music
+                - generic [ref=e1402]: +5 more
+        - article [ref=e1403]:
+          - link "My Religion cover art by Trey Trizzy single Stream Now Apple Music" [ref=e1404] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/my-religion-single/1845969530
+            - generic [ref=e1405]:
+              - img "My Religion cover art by Trey Trizzy" [ref=e1406]
+              - generic [ref=e1409]:
+                - generic [ref=e1411]: single
+                - generic [ref=e1412]:
+                  - img [ref=e1413]
+                  - text: Stream Now
+              - generic [ref=e1419]:
+                - generic [ref=e1420]:
+                  - img [ref=e1421]
+                  - text: Apple Music
+                - img [ref=e1423]
+          - generic [ref=e1426]:
+            - generic [ref=e1427]:
+              - generic [ref=e1429]: 2025 single
+              - generic [ref=e1430]:
+                - generic [ref=e1431]:
+                  - img [ref=e1432]
+                  - text: Stream Now
+                - generic [ref=e1438]: Available on official platforms
+              - link "My Religion" [ref=e1439] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/my-religion-single/1845969530
+              - paragraph [ref=e1440]: My Religion is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1442] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/my-religion-single/1845969530
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1443]:
+              - paragraph [ref=e1444]: Official Platforms
+              - generic [ref=e1445]:
+                - link "Spotify" [ref=e1446] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1447]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1449] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/my-religion-single/1845969530
+                  - img [ref=e1450]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1452] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1453]
+                  - text: YouTube Music
+                - generic [ref=e1455]: +5 more
+        - article [ref=e1456]:
+          - link "Give Up cover art by Trey Trizzy single Stream Now Apple Music" [ref=e1457] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/give-up-single/1791117818
+            - generic [ref=e1458]:
+              - img "Give Up cover art by Trey Trizzy" [ref=e1459]
+              - generic [ref=e1462]:
+                - generic [ref=e1464]: single
+                - generic [ref=e1465]:
+                  - img [ref=e1466]
+                  - text: Stream Now
+              - generic [ref=e1472]:
+                - generic [ref=e1473]:
+                  - img [ref=e1474]
+                  - text: Apple Music
+                - img [ref=e1476]
+          - generic [ref=e1479]:
+            - generic [ref=e1480]:
+              - generic [ref=e1482]: 2025 single
+              - generic [ref=e1483]:
+                - generic [ref=e1484]:
+                  - img [ref=e1485]
+                  - text: Stream Now
+                - generic [ref=e1491]: Available on official platforms
+              - link "Give Up" [ref=e1492] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/give-up-single/1791117818
+              - paragraph [ref=e1493]: Give Up is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1495] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/give-up-single/1791117818
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1496]:
+              - paragraph [ref=e1497]: Official Platforms
+              - generic [ref=e1498]:
+                - link "Spotify" [ref=e1499] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1500]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1502] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/give-up-single/1791117818
+                  - img [ref=e1503]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1505] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1506]
+                  - text: YouTube Music
+                - generic [ref=e1508]: +5 more
+        - article [ref=e1509]:
+          - link "Digity cover art by Trey Trizzy single Stream Now Apple Music" [ref=e1510] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/digity-single/1793624860
+            - generic [ref=e1511]:
+              - img "Digity cover art by Trey Trizzy" [ref=e1512]
+              - generic [ref=e1515]:
+                - generic [ref=e1517]: single
+                - generic [ref=e1518]:
+                  - img [ref=e1519]
+                  - text: Stream Now
+              - generic [ref=e1525]:
+                - generic [ref=e1526]:
+                  - img [ref=e1527]
+                  - text: Apple Music
+                - img [ref=e1529]
+          - generic [ref=e1532]:
+            - generic [ref=e1533]:
+              - generic [ref=e1535]: 2025 single
+              - generic [ref=e1536]:
+                - generic [ref=e1537]:
+                  - img [ref=e1538]
+                  - text: Stream Now
+                - generic [ref=e1544]: Available on official platforms
+              - link "Digity" [ref=e1545] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/digity-single/1793624860
+              - paragraph [ref=e1546]: Digity is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1548] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/digity-single/1793624860
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1549]:
+              - paragraph [ref=e1550]: Official Platforms
+              - generic [ref=e1551]:
+                - link "Spotify" [ref=e1552] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1553]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1555] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/digity-single/1793624860
+                  - img [ref=e1556]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1558] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1559]
+                  - text: YouTube Music
+                - generic [ref=e1561]: +5 more
+        - article [ref=e1562]:
+          - link "UNDIAGNOSED cover art by Trey Trizzy album Stream Now Apple Music" [ref=e1563] [cursor=pointer]:
+            - /url: https://music.apple.com/us/album/undiagnosed/1811225246
+            - generic [ref=e1564]:
+              - img "UNDIAGNOSED cover art by Trey Trizzy" [ref=e1565]
+              - generic [ref=e1568]:
+                - generic [ref=e1570]: album
+                - generic [ref=e1571]:
+                  - img [ref=e1572]
+                  - text: Stream Now
+              - generic [ref=e1578]:
+                - generic [ref=e1579]:
+                  - img [ref=e1580]
+                  - text: Apple Music
+                - img [ref=e1582]
+          - generic [ref=e1585]:
+            - generic [ref=e1586]:
+              - generic [ref=e1588]: 2025 album
+              - generic [ref=e1589]:
+                - generic [ref=e1590]:
+                  - img [ref=e1591]
+                  - text: Stream Now
+                - generic [ref=e1597]: Available on official platforms
+              - link "UNDIAGNOSED" [ref=e1598] [cursor=pointer]:
+                - /url: https://music.apple.com/us/album/undiagnosed/1811225246
+              - paragraph [ref=e1599]: UNDIAGNOSED is live across Trey Trizzy's official streaming platforms.
+            - link "Choose a Platform" [ref=e1601] [cursor=pointer]:
+              - /url: https://music.apple.com/us/album/undiagnosed/1811225246
+              - img
+              - text: Choose a Platform
+            - generic [ref=e1602]:
+              - paragraph [ref=e1603]: Official Platforms
+              - generic [ref=e1604]:
+                - link "Spotify" [ref=e1605] [cursor=pointer]:
+                  - /url: https://open.spotify.com/artist/4tb0LivtE8bhyWV0eBkaiq
+                  - img [ref=e1606]
+                  - text: Spotify
+                - link "Apple Music" [ref=e1608] [cursor=pointer]:
+                  - /url: https://music.apple.com/us/album/undiagnosed/1811225246
+                  - img [ref=e1609]
+                  - text: Apple Music
+                - link "YouTube Music" [ref=e1611] [cursor=pointer]:
+                  - /url: https://music.youtube.com/channel/UCKa-HHB4bRe-_7m4OoVqwVA
+                  - img [ref=e1612]
+                  - text: YouTube Music
+                - generic [ref=e1614]: +5 more
+    - generic [ref=e1616]:
+      - generic [ref=e1617]:
+        - generic [ref=e1618]:
+          - link "Trey Trizzy" [ref=e1619] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=e1620]: Trey Trizzy | Memphis independent artist | Trap R&B | Utility Music™ | The Human Standard™
+          - link "New | Oh My" [ref=e1621] [cursor=pointer]:
+            - /url: /latest
+          - generic [ref=e1622]:
+            - paragraph [ref=e1623]: Official Channels
+            - generic [ref=e1624]:
+              - link "Instagram @officialtreytrizzy" [ref=e1625] [cursor=pointer]:
+                - /url: https://instagram.com/officialtreytrizzy
+                - img [ref=e1627]
+                - generic [ref=e1629]:
+                  - paragraph [ref=e1630]: Instagram
+                  - paragraph [ref=e1631]: "@officialtreytrizzy"
+                - img [ref=e1632]
+              - link "TikTok @officialtreytrizzy" [ref=e1635] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@officialtreytrizzy
+                - img [ref=e1637]
+                - generic [ref=e1639]:
+                  - paragraph [ref=e1640]: TikTok
+                  - paragraph [ref=e1641]: "@officialtreytrizzy"
+                - img [ref=e1642]
+              - link "YouTube @officialtreytrizzy" [ref=e1645] [cursor=pointer]:
+                - /url: https://www.youtube.com/@officialtreytrizzy
+                - img [ref=e1647]
+                - generic [ref=e1649]:
+                  - paragraph [ref=e1650]: YouTube
+                  - paragraph [ref=e1651]: "@officialtreytrizzy"
+                - img [ref=e1652]
+              - link "Snapchat trey-trizzy" [ref=e1655] [cursor=pointer]:
+                - /url: https://www.snapchat.com/add/trey-trizzy
+                - img [ref=e1657]
+                - generic [ref=e1659]:
+                  - paragraph [ref=e1660]: Snapchat
+                  - paragraph [ref=e1661]: trey-trizzy
+                - img [ref=e1662]
+              - link "BandLab treytrizzy" [ref=e1665] [cursor=pointer]:
+                - /url: https://www.bandlab.com/treytrizzy
+                - img [ref=e1667]
+                - generic [ref=e1669]:
+                  - paragraph [ref=e1670]: BandLab
+                  - paragraph [ref=e1671]: treytrizzy
+                - img [ref=e1672]
+              - link "Facebook @officialtreytrizzy" [ref=e1675] [cursor=pointer]:
+                - /url: https://www.facebook.com/officialtreytrizzy
+                - img [ref=e1677]
+                - generic [ref=e1679]:
+                  - paragraph [ref=e1680]: Facebook
+                  - paragraph [ref=e1681]: "@officialtreytrizzy"
+                - img [ref=e1682]
+        - generic [ref=e1685]:
+          - heading "Explore" [level=3] [ref=e1686]
+          - list [ref=e1687]:
+            - listitem [ref=e1688]:
+              - link "Home" [ref=e1689] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e1690]:
+              - link "Latest" [ref=e1691] [cursor=pointer]:
+                - /url: /latest
+            - listitem [ref=e1692]:
+              - link "Listen" [ref=e1693] [cursor=pointer]:
+                - /url: /listen
+            - listitem [ref=e1694]:
+              - link "Watch" [ref=e1695] [cursor=pointer]:
+                - /url: /watch
+            - listitem [ref=e1696]:
+              - link "About" [ref=e1697] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e1698]:
+              - link "Fan Access" [ref=e1699] [cursor=pointer]:
+                - /url: /fan-access
+            - listitem [ref=e1700]:
+              - link "Read" [ref=e1701] [cursor=pointer]:
+                - /url: /read
+            - listitem [ref=e1702]:
+              - link "Merch" [ref=e1703] [cursor=pointer]:
+                - /url: /merch
+        - generic [ref=e1704]:
+          - heading "Connect" [level=3] [ref=e1705]
+          - list [ref=e1706]:
+            - listitem [ref=e1707]:
+              - link "About" [ref=e1708] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e1709]:
+              - link "Contact" [ref=e1710] [cursor=pointer]:
+                - /url: /about#contact
+            - listitem [ref=e1711]:
+              - link "Press Kit" [ref=e1712] [cursor=pointer]:
+                - /url: /about#press
+            - listitem [ref=e1713]:
+              - link "Fan Access" [ref=e1714] [cursor=pointer]:
+                - /url: /fan-access
+        - generic [ref=e1715]:
+          - heading "Legal" [level=3] [ref=e1716]
+          - list [ref=e1717]:
+            - listitem [ref=e1718]:
+              - link "Privacy" [ref=e1719] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=e1720]:
+              - link "Terms" [ref=e1721] [cursor=pointer]:
+                - /url: /terms
+      - paragraph [ref=e1723]: © 2026 Trey Trizzy. Official.
+  - alert [ref=e1724]

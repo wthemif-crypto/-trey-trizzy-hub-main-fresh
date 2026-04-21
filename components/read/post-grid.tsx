@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Post } from '@/types'
 import { getReleaseById } from '@/lib/data'
-import { FileText, ArrowRight, Music2, Play } from 'lucide-react'
+import { ArrowRight, FileText, Music2 } from 'lucide-react'
 
 interface PostGridProps {
   posts: Post[]
@@ -19,13 +19,21 @@ const categoryLabels: Record<Post['category'], string> = {
   behind_the_music: 'Behind the Music',
 }
 
+const articleTypeLabels: Record<NonNullable<Post['articleType']>, string> = {
+  release_story: 'Release & Era Story',
+  artist_editorial: 'Artist Editorial',
+  discovery: 'Discovery Guide',
+}
+
 export function PostGrid({ posts, currentEraRelease }: PostGridProps) {
   const featuredPost = posts.find((p) => p.isFeatured)
   const otherPosts = posts.filter((p) => p.id !== featuredPost?.id)
 
   return (
     <div className="space-y-10">
-      {featuredPost && <FeaturedPostCard post={featuredPost} currentEraRelease={currentEraRelease} />}
+      {featuredPost ? (
+        <FeaturedPostCard post={featuredPost} currentEraRelease={currentEraRelease} />
+      ) : null}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {otherPosts.map((post) => (
           <PostCard key={post.id} post={post} currentEraRelease={currentEraRelease} />
@@ -35,9 +43,19 @@ export function PostGrid({ posts, currentEraRelease }: PostGridProps) {
   )
 }
 
-function FeaturedPostCard({ post, currentEraRelease }: { post: Post; currentEraRelease?: { id: string; title: string } | null }) {
+function FeaturedPostCard({
+  post,
+  currentEraRelease,
+}: {
+  post: Post
+  currentEraRelease?: { id: string; title: string } | null
+}) {
   const relatedRelease = post.relatedReleaseId ? getReleaseById(post.relatedReleaseId) : undefined
-  const eraLabel = relatedRelease?.title ? `From the “${relatedRelease.title}” era` : categoryLabels[post.category]
+  const eraLabel = relatedRelease?.title
+    ? `From the "${relatedRelease.title}" era`
+    : post.articleType
+      ? articleTypeLabels[post.articleType]
+      : categoryLabels[post.category]
   const isCurrentEra = relatedRelease?.id === currentEraRelease?.id
 
   return (
@@ -93,16 +111,23 @@ function FeaturedPostCard({ post, currentEraRelease }: { post: Post; currentEraR
   )
 }
 
-function PostCard({ post, currentEraRelease }: { post: Post; currentEraRelease?: { id: string; title: string } | null }) {
+function PostCard({
+  post,
+}: {
+  post: Post
+  currentEraRelease?: { id: string; title: string } | null
+}) {
   const relatedRelease = post.relatedReleaseId ? getReleaseById(post.relatedReleaseId) : undefined
-  const badgeLabel = relatedRelease
-    ? `From the “${relatedRelease.title}” era`
-    : categoryLabels[post.category]
+  const badgeLabel = relatedRelease?.title
+    ? `From the "${relatedRelease.title}" era`
+    : post.articleType
+      ? articleTypeLabels[post.articleType]
+      : categoryLabels[post.category]
 
   return (
     <Link href={`/read/${post.slug}`} className="group block">
       <article className="h-full overflow-hidden rounded-xl bg-secondary/30 transition-all hover:bg-secondary/50">
-        <div className="relative aspect-video w-full bg-secondary overflow-hidden">
+        <div className="relative aspect-video w-full overflow-hidden bg-secondary">
           {post.coverImageUrl ? (
             <Image
               src={post.coverImageUrl}
@@ -136,17 +161,23 @@ function PostCard({ post, currentEraRelease }: { post: Post; currentEraRelease?:
             </span>
           </div>
 
-          <h3 className="mt-3 font-semibold transition-colors group-hover:text-accent line-clamp-2">
+          <h3 className="mt-3 line-clamp-2 font-semibold transition-colors group-hover:text-accent">
             {post.title}
           </h3>
 
-          <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
+          <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
             {post.excerpt}
           </p>
 
           <div className="mt-4 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
             <Music2 className="h-3.5 w-3.5" />
-            <span>{relatedRelease ? 'Listen after you read' : 'Explore the story'}</span>
+            <span>
+              {post.articleType === 'discovery'
+                ? 'Discover, then follow the music'
+                : relatedRelease
+                  ? 'Listen after you read'
+                  : 'Explore the story'}
+            </span>
           </div>
         </div>
       </article>

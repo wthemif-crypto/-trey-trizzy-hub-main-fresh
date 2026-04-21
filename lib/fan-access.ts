@@ -15,38 +15,38 @@ export const FAN_ACCESS_COPY = {
     eyebrow: 'Free to Join',
     headline: `Hear ${releaseLabel} before anyone else.`,
     subheadline:
-      `Sign up free. Get the new ${releaseType} early, exclusive tracks, and direct updates.`,
+      `Join free and unlock early access to the new ${releaseType}, exclusive tracks, direct updates, and members-only drops starting with "Leave Me Be."`,
     primaryCta: 'Join free',
     authenticatedCta: 'Go to Fan Hub',
     signInCta: 'Already a member? Sign in',
   },
 
   featuredBenefit: {
-    label: 'Early access',
-    headline: `Be first to hear ${releaseLabel}.`,
+    label: 'Instant reward',
+    headline: `Join free and unlock "Leave Me Be" plus early access to ${releaseLabel}.`,
     description:
-      'Members get new music before anyone else, plus exclusive tracks you can not find anywhere else.',
+      'Fan Access opens the door to free members-only music right away, then keeps you first in line for new drops, private tracks, and direct updates from Trey.',
   },
 
   benefits: [
     {
-      title: 'Hear it first',
-      desc: 'New music hits your inbox before it goes public.',
+      title: 'Early access to new music',
+      desc: 'New music reaches you before it moves everywhere else.',
       icon: Headphones,
     },
     {
       title: 'Exclusive tracks',
-      desc: 'Download songs that are only available to members.',
+      desc: 'Hear songs and versions that are not available everywhere.',
       icon: Sparkles,
     },
     {
-      title: 'Behind the music',
-      desc: 'Notes, videos, and stories about how the songs were made.',
+      title: 'First look at the new era',
+      desc: 'Get previews, visuals, and rollout moments as the era unfolds.',
       icon: Globe,
     },
     {
-      title: 'Direct updates',
-      desc: 'Hear about releases and shows straight from Trey.',
+      title: 'Direct updates from Trey',
+      desc: 'Get release news, drops, and moves without the noise.',
       icon: Lock,
     },
   ],
@@ -99,13 +99,13 @@ export const FAN_ACCESS_COPY = {
   why: {
     headline: 'For fans who want more.',
     body:
-      `Fan Access is free and gives you early music, exclusive tracks, and updates before they go public.`,
+      `Fan Access is free and gives you early music, exclusive tracks, members-only downloads, and direct updates before they go public.`,
   },
 
   signup: {
     headline: `Get ${releaseLabel} first`,
     subheadline:
-      `Join free to hear new music early and get exclusive tracks only available to members.`,
+      `Join free to unlock "Leave Me Be" plus early access to new music, exclusive tracks, and direct updates from Trey.`,
     button: 'Join free',
     emailLabel: 'Email',
     emailPlaceholder: 'Your email',
@@ -125,8 +125,8 @@ export const FAN_ACCESS_COPY = {
   signUpSuccess: {
     headline: "You're in",
     body:
-      'Check your email to confirm. Once you do, you will get new music and updates before anyone else.',
-    button: 'Go to Fan Access',
+      'Check your email to confirm your access. Once you do, you are inside the list for "Leave Me Be," early music, exclusive drops, and direct updates before the public sees them.',
+    button: 'Back to Fan Access',
   },
 
   faq: [

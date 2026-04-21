@@ -33,8 +33,7 @@ export function AboutClosing() {
           transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted-foreground/80"
         >
-          If the story resonates, the next move should feel obvious: step into the current era,
-          hear the music, and get closer to the rollout while it is still building.
+          If the story resonates, the next move is simple: listen to the music, join the era, and stay close while it unfolds.
         </motion.p>
 
         {/* CTA Button */}
@@ -50,12 +49,12 @@ export function AboutClosing() {
             className="group rounded-full bg-foreground px-8 text-background transition-all duration-300 hover:scale-[1.02] hover:shadow-lg-dark"
           >
             <Link href="/fan-access">
-              Join Fan Access
+              Enter Fan Access
               <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="rounded-full px-8">
-            <Link href="/latest">See the current rollout</Link>
+            <Link href="/latest">Explore the era</Link>
           </Button>
         </motion.div>
       </div>

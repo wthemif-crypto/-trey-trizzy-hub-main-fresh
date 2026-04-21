@@ -7,6 +7,7 @@ import { formatRuntimeLabel, formatVideoPublishedLabel } from '@/lib/content-met
 import { getVideoThumbnail } from '@/lib/video-utils'
 import { Play, Video as VideoIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { trackReleaseInteraction } from '@/lib/analytics'
 
 interface VideoHeroProps {
   video: Video
@@ -82,10 +83,20 @@ export function VideoHero({ video, heroRelease, currentRelease }: VideoHeroProps
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Button asChild variant="secondary" size="sm" className="rounded-full px-4 py-2">
-                    <Link href={`/listen/${heroRelease.id}`}>Stream the song</Link>
+                    <Link
+                      href={`/listen/${heroRelease.id}`}
+                      onClick={() => trackReleaseInteraction(heroRelease.id, 'view', 'watch')}
+                    >
+                      Stream the song
+                    </Link>
                   </Button>
                   <Button asChild variant="outline" size="sm" className="rounded-full px-4 py-2">
-                    <Link href={`/listen/${heroRelease.id}`}>Release details</Link>
+                    <Link
+                      href={`/listen/${heroRelease.id}`}
+                      onClick={() => trackReleaseInteraction(heroRelease.id, 'view', 'watch')}
+                    >
+                      Release details
+                    </Link>
                   </Button>
                 </div>
               </div>
@@ -113,7 +124,12 @@ export function VideoHero({ video, heroRelease, currentRelease }: VideoHeroProps
                     size="lg"
                     className="rounded-full border-accent/40 bg-accent/5 px-8 py-3 font-semibold text-foreground transition-all duration-300 hover:scale-105 hover:bg-accent/15 hover:shadow-md-dark active:scale-95"
                   >
-                    <Link href={`/listen/${currentRelease.id}`}>Explore the current era</Link>
+                    <Link
+                      href={`/listen/${currentRelease.id}`}
+                      onClick={() => trackReleaseInteraction(currentRelease.id, 'view', 'watch')}
+                    >
+                      Explore the current era
+                    </Link>
                   </Button>
                 )}
               </div>

@@ -1,0 +1,303 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e5]:
+    - img "The Consultation cover art" [ref=e7]
+    - paragraph [ref=e9]: The Consultation-New EP|Midnight April 23
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - generic [ref=e12]: "04"
+        - generic [ref=e13]: D
+      - generic [ref=e14]:
+        - generic [ref=e15]: "09"
+        - generic [ref=e16]: H
+      - generic [ref=e17]:
+        - generic [ref=e18]: "20"
+        - generic [ref=e19]: M
+      - generic [ref=e20]:
+        - generic [ref=e21]: "39"
+        - generic [ref=e22]: S
+    - button "Dismiss banner" [ref=e24]:
+      - img [ref=e25]
+  - banner [ref=e28]:
+    - navigation [ref=e30]:
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - link "Trey Trizzy" [ref=e33] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e34]:
+            - generic [ref=e35]: 200+ Monthly Spotify Listeners
+            - generic [ref=e36]: 25k+ Apple Music Streams
+        - generic [ref=e38]:
+          - link "Hub" [ref=e39] [cursor=pointer]:
+            - /url: /
+          - link "Latest" [ref=e40] [cursor=pointer]:
+            - /url: /latest
+          - link "Listen" [ref=e41] [cursor=pointer]:
+            - /url: /listen
+          - link "Watch" [ref=e42] [cursor=pointer]:
+            - /url: /watch
+          - link "Gallery" [ref=e43] [cursor=pointer]:
+            - /url: /gallery
+          - link "Read" [ref=e44] [cursor=pointer]:
+            - /url: /read
+          - link "Merch" [ref=e45] [cursor=pointer]:
+            - /url: /merch
+          - link "About" [ref=e46] [cursor=pointer]:
+            - /url: /about
+        - generic [ref=e47]:
+          - button "Switch to dark mode" [ref=e48]:
+            - img [ref=e49]
+          - button "Search" [ref=e55]:
+            - img [ref=e56]
+          - button "Share" [ref=e59]:
+            - img
+            - generic [ref=e60]: Share
+          - link "Fan Access" [ref=e61] [cursor=pointer]:
+            - /url: /fan-access
+          - link "Login" [ref=e62] [cursor=pointer]:
+            - /url: /auth/login
+          - link "Sign up" [ref=e63] [cursor=pointer]:
+            - /url: /auth/sign-up
+  - main [ref=e64]:
+    - generic [ref=e65]:
+      - img "Trey Trizzy on rooftop with city skyline" [ref=e67]
+      - generic [ref=e70]:
+        - generic [ref=e71]:
+          - heading "Trey Trizzy. Built from pressure, vision, and timing." [level=1] [ref=e72]
+          - paragraph [ref=e73]: An independent artist turning real life, pressure, growth, and instinct into records that leave a mark.
+        - generic [ref=e76]: Scroll
+    - generic [ref=e80]:
+      - generic [ref=e81]:
+        - text: The Story
+        - heading "The artist behind the moment" [level=2] [ref=e82]
+      - img "Trey Trizzy in the studio" [ref=e84]
+      - generic [ref=e86]:
+        - paragraph [ref=e87]: I'm Trey Trizzy. I make records for people who feel everything and still keep moving.
+        - paragraph [ref=e88]: Before the visuals, before Oh My, before The Consultation started taking shape, there was just instinct. A voice. A vision. The need to turn real life into something undeniable.
+        - paragraph [ref=e89]: Nothing about the journey has been easy. The sound, the confidence, the identity, the timing. All of it had to be earned through pressure, rejection, growth, and faith.
+        - paragraph [ref=e90]: That is part of the story.
+        - paragraph [ref=e91]: I create from a real place. Sometimes that sounds like raw R&B. Sometimes it feels intimate, heavy, spiritual, sharp, or victorious. Whatever shape it takes, it has to feel true.
+        - paragraph [ref=e92]: What drives me is transformation. I know what it feels like to be underestimated while carrying a bigger vision than people can see. Every release is proof that the beginning does not decide the ending.
+        - paragraph [ref=e93]: I'm still becoming. That matters to me.
+        - paragraph [ref=e94]: I'm an artist, but I'm also building a world. The music, the visuals, the storytelling, the energy around every era. I want people to feel that they are stepping into something alive.
+        - paragraph [ref=e95]: If you've ever felt ahead of your moment, you'll understand the language.
+        - paragraph [ref=e96]: If you've ever known you were meant for more before the proof arrived, you're already part of it.
+        - paragraph [ref=e97]: This is where fans stay close to the records, the visuals, the movement, and what comes next.
+        - paragraph [ref=e98]: I'm not here by chance.
+        - paragraph [ref=e99]: I'm building something real. This is only the beginning.
+      - blockquote [ref=e100]:
+        - paragraph [ref=e101]: "\"I am not here by chance. I am building something real.\""
+    - generic [ref=e103]:
+      - generic [ref=e104]:
+        - text: Overview
+        - heading "At a Glance" [level=2] [ref=e105]
+      - generic [ref=e106]:
+        - generic [ref=e107]:
+          - img [ref=e110]
+          - heading "Who I Am" [level=3] [ref=e113]
+          - paragraph [ref=e114]: Independent artist. Vision-driven creative. Storyteller. Risk-taker. Someone turning real life into timeless records.
+        - generic [ref=e115]:
+          - img [ref=e118]
+          - heading "What I Make" [level=3] [ref=e122]
+          - paragraph [ref=e123]: Music with feeling, edge, soul, confidence, honesty, and replay value. Songs that sound good, but also mean something.
+        - generic [ref=e124]:
+          - img [ref=e127]
+          - heading "Why It Matters" [level=3] [ref=e129]
+          - paragraph [ref=e130]: Because people don't just connect to perfection. They connect to truth. And I want everything I create to feel true.
+    - generic [ref=e131]:
+      - img "Trey Trizzy cityscape" [ref=e133]
+      - generic [ref=e135]:
+        - generic [ref=e136]:
+          - text: Your Space
+          - heading "What You'll Discover" [level=2] [ref=e137]
+        - paragraph [ref=e138]: Everything happens here. The music. The visuals. The moments behind the moments.
+        - generic [ref=e139]:
+          - generic [ref=e140]:
+            - img [ref=e142]
+            - generic [ref=e144]: Music
+          - generic [ref=e145]:
+            - img [ref=e147]
+            - generic [ref=e149]: Videos
+          - generic [ref=e150]:
+            - img [ref=e152]
+            - generic [ref=e155]: Updates
+          - generic [ref=e156]:
+            - img [ref=e158]
+            - generic [ref=e161]: Exclusive Content
+          - generic [ref=e162]:
+            - img [ref=e164]
+            - generic [ref=e167]: Behind the Scenes
+    - generic [ref=e170]:
+      - paragraph [ref=e171]: For the ones still becoming, still building, still believing, welcome.
+      - paragraph [ref=e172]: "If the story resonates, the next move is simple: listen to the music, join the era, and stay close while it unfolds."
+      - generic [ref=e173]:
+        - link "Enter Fan Access" [ref=e174] [cursor=pointer]:
+          - /url: /fan-access
+          - text: Enter Fan Access
+          - img
+        - link "Explore the era" [ref=e175] [cursor=pointer]:
+          - /url: /latest
+    - generic [ref=e179]:
+      - generic [ref=e180]:
+        - generic [ref=e181]:
+          - paragraph [ref=e182]: Collaborate with Trey
+          - heading "Ready to book or collaborate?" [level=2] [ref=e183]
+          - paragraph [ref=e184]: Choose the path that matches your inquiry and share the details so Trey can respond with availability, pricing, and next steps.
+        - generic [ref=e185]:
+          - button "Book Trey Perfect for events, appearances, and live performances." [ref=e186]:
+            - generic [ref=e187]: Book Trey
+            - generic [ref=e188]: Perfect for events, appearances, and live performances.
+          - button "Feature With Trey Share your track idea and invite Trey to join the session." [ref=e189]:
+            - generic [ref=e190]: Feature With Trey
+            - generic [ref=e191]: Share your track idea and invite Trey to join the session.
+      - generic [ref=e193]:
+        - paragraph [ref=e194]: Start your inquiry
+        - heading "Select the right path and tell us what you need." [level=3] [ref=e195]
+        - paragraph [ref=e196]: Booking and feature requests are handled by Trey's team. Select an option to open the right form.
+    - generic [ref=e198]:
+      - generic [ref=e199]:
+        - generic [ref=e200]: Get in Touch
+        - heading "Contact" [level=2] [ref=e201]
+        - paragraph [ref=e202]: General questions, press requests, and other messages can be shared here. For booking and feature inquiries, use the dedicated forms above.
+      - generic [ref=e203]:
+        - generic [ref=e204]:
+          - generic [ref=e205]:
+            - generic [ref=e206]:
+              - img [ref=e208]
+              - generic [ref=e211]:
+                - heading "Email" [level=3] [ref=e212]
+                - paragraph [ref=e213]: Business inquiries
+            - paragraph [ref=e214]: contact@treytrizzy.com
+          - generic [ref=e215]:
+            - generic [ref=e216]:
+              - img [ref=e218]
+              - generic [ref=e220]:
+                - heading "Response Time" [level=3] [ref=e221]
+                - paragraph [ref=e222]: Usually within
+            - paragraph [ref=e223]: 24-48 hours
+          - generic [ref=e224]:
+            - generic [ref=e225]:
+              - img [ref=e227]
+              - generic [ref=e230]:
+                - heading "Based In" [level=3] [ref=e231]
+                - paragraph [ref=e232]: Creating from
+            - paragraph [ref=e233]: Memphis, TN
+        - generic [ref=e234]:
+          - heading "Send a Message" [level=3] [ref=e235]
+          - generic [ref=e236]:
+            - generic [ref=e237]:
+              - generic [ref=e238]:
+                - generic [ref=e239]: Name
+                - textbox "Name" [ref=e240]:
+                  - /placeholder: Your name
+              - generic [ref=e241]:
+                - generic [ref=e242]: Email
+                - textbox "Email" [ref=e243]:
+                  - /placeholder: your@email.com
+            - generic [ref=e244]:
+              - generic [ref=e245]: Subject
+              - textbox "Subject" [ref=e246]:
+                - /placeholder: What is this about?
+            - generic [ref=e247]:
+              - generic [ref=e248]: Message
+              - textbox "Message" [ref=e249]:
+                - /placeholder: Your message...
+            - button "Send Message" [ref=e250]:
+              - img
+              - text: Send Message
+    - generic [ref=e252]:
+      - generic [ref=e253]:
+        - generic [ref=e254]:
+          - link "Trey Trizzy" [ref=e255] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=e256]: Memphis artist crafting raw, emotional soundscapes.
+          - link "New | Oh My" [ref=e257] [cursor=pointer]:
+            - /url: /latest
+          - generic [ref=e258]:
+            - paragraph [ref=e259]: Official Channels
+            - generic [ref=e260]:
+              - link "Instagram @officialtreytrizzy" [ref=e261] [cursor=pointer]:
+                - /url: https://instagram.com/officialtreytrizzy
+                - img [ref=e263]
+                - generic [ref=e265]:
+                  - paragraph [ref=e266]: Instagram
+                  - paragraph [ref=e267]: "@officialtreytrizzy"
+                - img [ref=e268]
+              - link "TikTok @officialtreytrizzy" [ref=e271] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@officialtreytrizzy
+                - img [ref=e273]
+                - generic [ref=e275]:
+                  - paragraph [ref=e276]: TikTok
+                  - paragraph [ref=e277]: "@officialtreytrizzy"
+                - img [ref=e278]
+              - link "YouTube @officialtreytrizzy" [ref=e281] [cursor=pointer]:
+                - /url: https://www.youtube.com/@officialtreytrizzy
+                - img [ref=e283]
+                - generic [ref=e285]:
+                  - paragraph [ref=e286]: YouTube
+                  - paragraph [ref=e287]: "@officialtreytrizzy"
+                - img [ref=e288]
+              - link "Snapchat trey-trizzy" [ref=e291] [cursor=pointer]:
+                - /url: https://www.snapchat.com/add/trey-trizzy
+                - img [ref=e293]
+                - generic [ref=e295]:
+                  - paragraph [ref=e296]: Snapchat
+                  - paragraph [ref=e297]: trey-trizzy
+                - img [ref=e298]
+              - link "BandLab treytrizzy" [ref=e301] [cursor=pointer]:
+                - /url: https://www.bandlab.com/treytrizzy
+                - img [ref=e303]
+                - generic [ref=e305]:
+                  - paragraph [ref=e306]: BandLab
+                  - paragraph [ref=e307]: treytrizzy
+                - img [ref=e308]
+              - link "Facebook @officialtreytrizzy" [ref=e311] [cursor=pointer]:
+                - /url: https://www.facebook.com/officialtreytrizzy
+                - img [ref=e313]
+                - generic [ref=e315]:
+                  - paragraph [ref=e316]: Facebook
+                  - paragraph [ref=e317]: "@officialtreytrizzy"
+                - img [ref=e318]
+        - generic [ref=e321]:
+          - heading "Explore" [level=3] [ref=e322]
+          - list [ref=e323]:
+            - listitem [ref=e324]:
+              - link "Latest" [ref=e325] [cursor=pointer]:
+                - /url: /latest
+            - listitem [ref=e326]:
+              - link "Listen" [ref=e327] [cursor=pointer]:
+                - /url: /listen
+            - listitem [ref=e328]:
+              - link "Watch" [ref=e329] [cursor=pointer]:
+                - /url: /watch
+            - listitem [ref=e330]:
+              - link "Read" [ref=e331] [cursor=pointer]:
+                - /url: /read
+            - listitem [ref=e332]:
+              - link "Merch" [ref=e333] [cursor=pointer]:
+                - /url: /merch
+        - generic [ref=e334]:
+          - heading "Connect" [level=3] [ref=e335]
+          - list [ref=e336]:
+            - listitem [ref=e337]:
+              - link "About" [ref=e338] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e339]:
+              - link "Contact" [ref=e340] [cursor=pointer]:
+                - /url: /about#contact
+            - listitem [ref=e341]:
+              - link "Press Kit" [ref=e342] [cursor=pointer]:
+                - /url: /about#press
+            - listitem [ref=e343]:
+              - link "Fan Access" [ref=e344] [cursor=pointer]:
+                - /url: /fan-access
+        - generic [ref=e345]:
+          - heading "Legal" [level=3] [ref=e346]
+          - list [ref=e347]:
+            - listitem [ref=e348]:
+              - link "Privacy" [ref=e349] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=e350]:
+              - link "Terms" [ref=e351] [cursor=pointer]:
+                - /url: /terms
+      - paragraph [ref=e353]: © 2026 Trey Trizzy. Official.
+  - alert [ref=e354]

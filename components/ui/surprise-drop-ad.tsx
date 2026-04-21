@@ -14,6 +14,7 @@ function getMessage(isSignedIn: boolean) {
       eyebrow: 'Exclusive Track',
       title: 'Download Leave Me Be now.',
       copy: 'This track is only available to Fan Access members. Grab your free download.',
+      immediateCopy: 'You can pull the track immediately from your Fan Hub vault.',
       primaryLabel: 'Go to Downloads',
       primaryHref: '/fan-hub/vault',
       secondaryLabel: 'Download Now',
@@ -25,6 +26,7 @@ function getMessage(isSignedIn: boolean) {
     eyebrow: 'Exclusive Track',
     title: 'Get a free download of Leave Me Be.',
     copy: 'Join Fan Access (free) to download this exclusive track.',
+    immediateCopy: 'Right after signup, you land inside Fan Access with the free Leave Me Be download ready to unlock.',
     primaryLabel: 'Join Free',
     primaryHref: '/fan-access',
     secondaryLabel: 'Sign in',
@@ -68,6 +70,8 @@ export function SurpriseDropAd({
 
   const message = getMessage(isSignedIn)
   const isSupporting = tone === 'supporting'
+  const coverArtUrl =
+    leaveMeBeExclusiveRelease.coverArtUrl ?? '/private-media/fan-hub/leave-me-be/cover.png'
 
   return (
     <div
@@ -81,7 +85,7 @@ export function SurpriseDropAd({
       <div className="grid gap-8 lg:grid-cols-[280px_1fr] items-center">
         <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-background/10 p-3 shadow-xl-dark">
           <Image
-            src={leaveMeBeExclusiveRelease.coverArtUrl}
+            src={coverArtUrl}
             alt={`${leaveMeBeExclusiveRelease.title} cover art`}
             width={280}
             height={280}
@@ -105,6 +109,9 @@ export function SurpriseDropAd({
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground/80">
             {message.copy}
           </p>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-foreground/75">
+            {message.immediateCopy}
+          </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button
@@ -113,7 +120,7 @@ export function SurpriseDropAd({
               className={cn(
                 'h-14 rounded-full px-8 text-base font-semibold transition-all duration-300 active:scale-[0.98]',
                 isSupporting
-                  ? 'bg-foreground/95 text-background hover:bg-foreground'
+                  ? 'bg-foreground text-background shadow-[0_12px_30px_rgba(0,0,0,0.24)] hover:scale-[1.02] hover:bg-foreground/95 hover:shadow-lg-dark'
                   : 'bg-foreground text-background hover:scale-[1.02] hover:shadow-lg-dark',
               )}
             >

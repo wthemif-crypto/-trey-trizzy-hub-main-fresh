@@ -1,0 +1,2 @@
+[    1455ms] [WARNING] Error while trying to use the following icon from the Manifest: https://www.treytrizzy.com/icon-192.png (Download error or resource isn't a valid image) @ https://www.treytrizzy.com/admin/login:0
+[    1818ms] [INFO] Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner. @ https://www.treytrizzy.com/admin/login:0

@@ -1,4 +1,5 @@
 import { PROMO_CONFIG } from '@/lib/promo-config'
+import { THE_CONSULTATION } from '@/lib/official-links'
 import {
   RELEASE_COVER_ART,
   getYouTubeThumbnail,
@@ -159,9 +160,9 @@ export const latestCampaign = {
     title: PROMO_CONFIG.title,
     type: PROMO_CONFIG.type,
     releaseDate: 'April 23, 2026',
-    image: PROMO_CONFIG.coverImage,
+    image: THE_CONSULTATION.coverImage,
     description:
-      '"Oh My" is just the beginning. The Consultation EP drops April 23.',
+      `"Oh My" is just the beginning. ${THE_CONSULTATION.title} EP drops April 23.`,
   },
   contact: {
     email: 'contact@treytrizzy.com',

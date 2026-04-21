@@ -174,7 +174,6 @@ export function ReleaseForm({ release }: ReleaseFormProps) {
       }
 
       router.push('/admin/releases')
-      router.refresh()
     } catch (err: any) {
       setError(err.message || 'Failed to save release')
     } finally {

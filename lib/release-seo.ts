@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { Release, Track } from '@/types'
+import { withHomeBreadcrumb } from '@/lib/breadcrumbs'
 import { RELEASE_COVER_ART } from '@/lib/data'
 import { SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/site-config'
 
@@ -149,6 +150,16 @@ export function buildReleaseMetadata(release: Release): Metadata {
 export function buildReleaseStructuredData(release: Release, tracks: Track[]) {
   const seo = buildReleaseSeoPayload(release)
   const primaryTrack = tracks[0]
+  const breadcrumbStructuredData = withHomeBreadcrumb([
+    {
+      name: 'Listen',
+      path: '/listen',
+    },
+    {
+      name: release.title,
+      path: getReleaseCanonicalPath(release.id),
+    },
+  ])
 
   return [
     {
@@ -177,23 +188,6 @@ export function buildReleaseStructuredData(release: Release, tracks: Track[]) {
         '@id': seo.canonicalUrl,
       },
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Listen',
-          item: absoluteUrl('/listen'),
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: release.title,
-          item: seo.canonicalUrl,
-        },
-      ],
-    },
+    breadcrumbStructuredData,
   ]
 }

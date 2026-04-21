@@ -38,8 +38,8 @@ export function AboutHero() {
         >
           {/* Main headline */}
           <h1 className="font-serif text-4xl font-bold italic leading-tight tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl">
-            More than an artist.{' '}
-            <span className="text-[var(--gold)]">A story still unfolding.</span>
+            Trey Trizzy.{' '}
+            <span className="text-[var(--gold)]">Built from pressure, vision, and timing.</span>
           </h1>
 
           {/* Subheadline */}
@@ -49,7 +49,7 @@ export function AboutHero() {
             transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80 md:text-xl"
           >
-            {"I'm Trey Trizzy, an independent artist turning real life, real pain, real growth, and real confidence into music people can feel."}
+            {'An independent artist turning real life, pressure, growth, and instinct into records that leave a mark.'}
           </motion.p>
         </motion.div>
 

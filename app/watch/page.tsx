@@ -1,6 +1,8 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { getReleaseById, getVideoById, siteSettings } from '@/lib/data'
+import { getReleaseById, getVideoById } from '@/lib/data'
+import { getReleases } from '@/lib/data-service'
+import { getListenCatalog } from '@/lib/listen-catalog'
 import { normalizeOhMyVideo } from '@/lib/oh-my'
 import {
   getFeaturedOfficialTreyTrizzyVideo,
@@ -11,13 +13,15 @@ import { VideoGrid } from '@/components/watch/video-grid'
 import { VideoFilters } from '@/components/watch/video-filters'
 import { DynamicVideoGrid } from '@/components/watch/dynamic-video-grid'
 import { Footer } from '@/components/layout/footer'
+import { InternalLinkCluster } from '@/components/site/internal-link-cluster'
 import { Video as VideoIcon } from 'lucide-react'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PromoCallout } from '@/components/promo/promo-callout'
+import { BreadcrumbJsonLd } from '@/components/seo/breadcrumb-json-ld'
 
 export const metadata: Metadata = {
   title: 'Watch',
-  description: 'Watch music videos, behind the scenes content, visualizers, and more from Trey Trizzy.',
+  description: 'Watch Trey Trizzy visuals, from Oh My to the records shaping The Consultation era and everything around it.',
 }
 
 export const dynamic = 'force-dynamic'
@@ -32,22 +36,27 @@ if (!defaultFeaturedVideo) {
 }
 
 export default async function WatchPage() {
-  const [videos, featuredVideo] = await Promise.all([
+  const [videos, featuredVideo, releases] = await Promise.all([
     getOfficialTreyTrizzyChannelVideos(),
     getFeaturedOfficialTreyTrizzyVideo(),
+    getReleases(),
   ])
 
+  const catalog = await getListenCatalog(releases)
+  const topCatalogRelease = catalog[0]
+  const currentRelease = topCatalogRelease?.localReleaseId ? getReleaseById(topCatalogRelease.localReleaseId) : null
   const heroVideo = featuredVideo ?? defaultFeaturedVideo
-  const currentRelease = getReleaseById(siteSettings.featuredReleaseId)
   const heroRelease =
     heroVideo.relatedReleaseId
       ? getReleaseById(heroVideo.relatedReleaseId) ?? currentRelease
       : currentRelease
-  const otherVideos = videos.filter((v) => v.id !== heroVideo.id)
+  const otherVideos = videos.filter((video) => video.id !== heroVideo.id)
   const hasVideos = videos.length > 0
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: 'Watch', path: '/watch' }]} />
+
       {/* Featured Video Hero */}
       {heroVideo && (
         <VideoHero
@@ -66,11 +75,10 @@ export default async function WatchPage() {
                 Official videos
               </p>
               <h2 className="mt-4 font-serif text-3xl font-bold italic tracking-tight text-foreground sm:text-4xl">
-                Watch the video, then stream the song.
+                The visuals speak first.
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground/80">
-                All the official music videos in one place. Watch first, then listen to the 
-                full tracks.
+                Every visual in one place. No filler.
               </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
@@ -78,18 +86,18 @@ export default async function WatchPage() {
                 href={heroRelease ? `/listen/${heroRelease.id}` : '/listen'}
                 className="rounded-3xl border border-border/30 bg-accent/10 px-5 py-4 text-left text-sm font-semibold text-foreground transition hover:border-accent/40 hover:bg-accent/15"
               >
-                <span className="block text-xs uppercase tracking-[0.24em] text-muted-foreground">Listen</span>
+                <span className="block text-xs uppercase tracking-[0.24em] text-muted-foreground">Record</span>
                 <span className="mt-2 block text-base text-foreground">
-                  {heroRelease ? `Stream ${heroRelease.title}` : 'Stream the latest'}
+                  {heroRelease ? `Stream ${heroRelease.title}` : 'Stream the record'}
                 </span>
               </Link>
               <Link
                 href={currentRelease ? `/listen/${currentRelease.id}` : '/latest'}
                 className="rounded-3xl border border-border/30 bg-background/95 px-5 py-4 text-left text-sm font-semibold text-foreground transition hover:border-accent/40 hover:bg-accent/5"
               >
-                <span className="block text-xs uppercase tracking-[0.24em] text-muted-foreground">Latest release</span>
+                <span className="block text-xs uppercase tracking-[0.24em] text-muted-foreground">Current era</span>
                 <span className="mt-2 block text-base text-foreground">
-                  {currentRelease ? currentRelease.title : 'See the latest'}
+                  {currentRelease ? currentRelease.title : 'Step into the world'}
                 </span>
               </Link>
               <Link
@@ -97,7 +105,7 @@ export default async function WatchPage() {
                 className="rounded-3xl border border-border/30 bg-background/95 px-5 py-4 text-left text-sm font-semibold text-foreground transition hover:border-accent/40 hover:bg-accent/5"
               >
                 <span className="block text-xs uppercase tracking-[0.24em] text-muted-foreground">Fan Access</span>
-                <span className="mt-2 block text-base text-foreground">Join free for exclusive content</span>
+                <span className="mt-2 block text-base text-foreground">Enter for exclusive access</span>
               </Link>
             </div>
           </div>
@@ -129,7 +137,7 @@ export default async function WatchPage() {
                     All Videos
                   </p>
                   <h2 className="mt-3 font-serif text-3xl font-bold italic">
-                    Official music videos and more.
+                    Trey Trizzy on screen.
                   </h2>
                 </div>
                 <p className="hidden text-sm text-muted-foreground md:block">
@@ -154,6 +162,32 @@ export default async function WatchPage() {
           <DynamicVideoGrid showLoader={false} />
         </div>
       </div>
+
+      <InternalLinkCluster
+        eyebrow="Keep Exploring"
+        title="Let the visuals lead you back to the records."
+        description="Watch first if you want to, but the strongest next move is still the same: stream the song, read the story, or step into Fan Access."
+        items={[
+          {
+            eyebrow: 'Listen now',
+            title: currentRelease ? `Stream ${currentRelease.title}` : 'Stream the current record',
+            description: 'Move from the featured visual back into the official music shaping the current era.',
+            href: currentRelease ? `/listen/${currentRelease.id}` : '/listen',
+          },
+          {
+            eyebrow: 'Read the story',
+            title: 'See the rollout context',
+            description: 'Follow the release stories, editorials, and deeper perspective behind the visuals.',
+            href: '/read',
+          },
+          {
+            eyebrow: 'Join Fan Access',
+            title: 'Get closer to the next drop',
+            description: 'Enter for exclusive tracks, direct updates, and early access before the public gets there.',
+            href: '/fan-access',
+          },
+        ]}
+      />
 
       <Footer />
     </>

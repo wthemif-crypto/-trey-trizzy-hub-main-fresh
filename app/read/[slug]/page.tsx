@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: post.seoTitle ?? post.title,
+    description: post.seoDescription ?? post.excerpt,
   }
 }
 
@@ -41,7 +41,9 @@ export default async function PostPage({ params }: Props) {
   const relatedPosts = posts
     .filter((candidate) => candidate.slug !== post.slug)
     .filter((candidate) =>
-      candidate.relatedReleaseId === post.relatedReleaseId || candidate.category === post.category
+      candidate.relatedReleaseId === post.relatedReleaseId ||
+      candidate.category === post.category ||
+      candidate.articleType === post.articleType
     )
     .slice(0, 3)
 

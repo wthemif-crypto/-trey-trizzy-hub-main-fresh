@@ -1,9 +1,15 @@
+import { getAdminSession } from '@/lib/admin-auth'
+import { redirect } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { ShoppingBag, Plus, Package, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
-export default function MerchAdmin() {
+export default async function MerchAdmin() {
+  const session = await getAdminSession()
+  if (!session) {
+    redirect('/admin/login')
+  }
   return (
     <div className="space-y-6 pb-20 md:pb-8">
       {/* Header */}
@@ -26,7 +32,7 @@ export default function MerchAdmin() {
           </div>
           <h3 className="mt-6 text-xl font-semibold">Merch Store Coming Soon</h3>
           <p className="mt-2 max-w-md text-muted-foreground">
-            Your merchandise store is being set up. Once connected to Stripe, you&apos;ll be able to manage products, inventory, and orders from here.
+            Your merchandise store is being set up. Once connected to Stripe, you'll be able to manage products, inventory, and orders from here.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button variant="outline" className="gap-2">

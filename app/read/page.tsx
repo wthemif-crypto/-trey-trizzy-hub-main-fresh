@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { getFeaturedRelease, posts } from '@/lib/data'
 import { ReadHub } from '@/components/read/read-hub'
 import { Footer } from '@/components/layout/footer'
+import { BreadcrumbJsonLd } from '@/components/seo/breadcrumb-json-ld'
 
 export const metadata: Metadata = {
   title: 'Read the story',
@@ -18,6 +19,8 @@ export default function ReadPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: 'Read', path: '/read' }]} />
+
       <div className="pt-28 md:pt-36 pb-4">
         <div className="mx-auto max-w-7xl px-6">
           <div className="max-w-3xl">

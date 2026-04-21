@@ -3,6 +3,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Mail, Play, Sparkles } from 'lucide-react'
 import { Footer } from '@/components/layout/footer'
+import { InternalLinkCluster } from '@/components/site/internal-link-cluster'
+import { LatestHeroVideo } from '@/components/latest/latest-hero-video'
+import { BreadcrumbJsonLd } from '@/components/seo/breadcrumb-json-ld'
 import { Button } from '@/components/ui/button'
 import { PlatformLogo } from '@/components/ui/platform-logo'
 import { SurpriseDropAd } from '@/components/ui/surprise-drop-ad'
@@ -40,7 +43,11 @@ export const metadata: Metadata = {
 export default function LatestPage() {
   return (
     <>
-      <div className="relative overflow-hidden pt-28 md:pt-36">
+      <BreadcrumbJsonLd items={[{ name: 'Latest', path: '/latest' }]} />
+
+      <LatestHeroVideo />
+
+      <div className="relative overflow-hidden pb-16 md:pb-20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.08),_transparent_35%),radial-gradient(circle_at_80%_20%,_rgba(255,0,51,0.14),_transparent_30%),linear-gradient(180deg,_rgba(255,255,255,0.02),_transparent)]" />
         <div className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-accent/10 to-transparent" />
 
@@ -478,6 +485,32 @@ export default function LatestPage() {
           </div>
         </div>
       </section>
+
+      <InternalLinkCluster
+        eyebrow="Where Next"
+        title="Follow the latest moment into the full Trey Trizzy world."
+        description="If \"Oh My\" is your entry point, the next move is simple: stream the record, watch the visual, or step into Fan Access before the next era opens wider."
+        items={[
+          {
+            eyebrow: 'Listen now',
+            title: 'Stream "Oh My"',
+            description: 'Move from the campaign page into the official music and keep the current release in rotation.',
+            href: '/listen',
+          },
+          {
+            eyebrow: 'Watch the visual',
+            title: 'See the official video',
+            description: 'Watch the visual that carries this release deeper into the current rollout.',
+            href: latestCampaign.featuredVideo.href,
+          },
+          {
+            eyebrow: 'Join Fan Access',
+            title: 'Get the next release first',
+            description: 'Enter the direct line for early music, exclusive drops, and future rollout access.',
+            href: '/fan-access',
+          },
+        ]}
+      />
 
       <Footer />
     </>

@@ -1,40 +1,38 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
 import { getReleases } from '@/lib/data-service'
 import { ReleaseGrid } from '@/components/listen/release-grid'
 import { ReleaseFilters } from '@/components/listen/release-filters'
 import { Footer } from '@/components/layout/footer'
-import { Music } from 'lucide-react'
+import { Headphones, Music, Radio } from 'lucide-react'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PromoCallout } from '@/components/promo/promo-callout'
-import { Button } from '@/components/ui/button'
-import {
-  formatReleaseDateLabel,
-  formatRuntimeLabel,
-  formatTrackCount,
-} from '@/lib/content-metadata'
+import { BreadcrumbJsonLd } from '@/components/seo/breadcrumb-json-ld'
+import { FeaturedReleaseSection } from '@/components/listen/featured-release-section'
+import { InternalLinkCluster } from '@/components/site/internal-link-cluster'
+import { SpotifyArtistEmbed } from '@/components/listen/spotify-artist-embed'
+import { getListenCatalog } from '@/lib/listen-catalog'
 
 export const metadata: Metadata = {
   title: 'Listen',
   description:
-    'Stream the latest Trey Trizzy music, start with the current release era, and move deeper into the catalog.',
+    'Stream Trey Trizzy, start with Oh My, and move through the full catalog tied to The Consultation era and beyond.',
 }
 
 export const dynamic = 'force-dynamic'
 
 export default async function ListenPage() {
   const releases = await getReleases()
-  const hasReleases = releases.length > 0
-  const featuredRelease = releases.find((release) => release.isFeatured) ?? releases[0]
-  const featuredTrackCount = featuredRelease?.tracks.length ?? 0
-  const featuredRuntime =
-    featuredRelease?.tracks.reduce((sum, track) => {
-      const duration = Number(track.duration)
-      return sum + (Number.isFinite(duration) ? duration : 0)
-    }, 0) ?? 0
+  const catalog = await getListenCatalog(releases)
+  const hasReleases = catalog.length > 0
+  const topCatalogRelease = catalog[0]
+  const featuredRelease = topCatalogRelease?.localReleaseId
+    ? releases.find((release) => release.id === topCatalogRelease.localReleaseId) ?? null
+    : null
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: 'Listen', path: '/listen' }]} />
+
       {/* Page Header */}
       <div className="pt-28 md:pt-36 pb-4">
         <div className="mx-auto max-w-7xl px-6">
@@ -46,61 +44,33 @@ export default async function ListenPage() {
               Listen
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-muted-foreground/80">
-              All the music in one place. Start with the latest, then explore the full catalog.
+              The catalog, in full. Start with Oh My. Stay for what comes after.
             </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border/40 bg-secondary/35 px-4 py-2 text-sm text-foreground/90">
+                <Headphones className="h-4 w-4 text-accent" />
+                Play on TreyTrizzy.com
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-border/40 bg-secondary/35 px-4 py-2 text-sm text-foreground/90">
+                <Radio className="h-4 w-4 text-accent" />
+                Stream on official platforms
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {featuredRelease && (
-        <section className="mt-8 md:mt-10">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="rounded-[2rem] border border-border/30 bg-secondary/30 p-8 shadow-xl shadow-black/10">
-              <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-accent/85">
-                    Latest release
-                  </p>
-                  <h2 className="mt-4 font-serif text-3xl font-bold italic text-balance sm:text-4xl">
-                    {featuredRelease.title}
-                  </h2>
-                  <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground/80">
-                    The newest track. Listen now, then check out the video or join Fan Access for
-                    exclusive music.
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-3 text-sm text-muted-foreground/80">
-                    <span>{formatReleaseDateLabel(featuredRelease.releaseDate, 'long')}</span>
-                    {featuredTrackCount > 0 && (
-                      <>
-                        <span className="h-1 w-1 self-center rounded-full bg-muted-foreground/40" />
-                        <span>{formatTrackCount(featuredTrackCount)}</span>
-                      </>
-                    )}
-                    {featuredRuntime > 0 && (
-                      <>
-                        <span className="h-1 w-1 self-center rounded-full bg-muted-foreground/40" />
-                        <span>{formatRuntimeLabel(featuredRuntime)}</span>
-                      </>
-                    )}
-                  </div>
-                </div>
+      <FeaturedReleaseSection
+        featuredRelease={featuredRelease}
+        topCatalogRelease={topCatalogRelease}
+      />
 
-                <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-                  <Button asChild size="lg" className="rounded-full bg-foreground text-background">
-                    <Link href={`/listen/${featuredRelease.id}`}>Play {featuredRelease.title}</Link>
-                  </Button>
-                  <Button asChild size="lg" variant="outline" className="rounded-full">
-                    <Link href="/watch">Watch the visual</Link>
-                  </Button>
-                  <Button asChild size="lg" variant="ghost" className="rounded-full">
-                    <Link href="/fan-access">Join Fan Access</Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Spotify Artist Profile Embed */}
+      <div className="mt-10 md:mt-14">
+        <div className="mx-auto max-w-7xl px-6">
+          <SpotifyArtistEmbed />
+        </div>
+      </div>
 
       {/* Promo Callout - TEMPORARY */}
       <div className="mt-8 md:mt-12">
@@ -119,8 +89,36 @@ export default async function ListenPage() {
       {/* Content */}
       <div className="mt-10 md:mt-14 py-12">
         <div className="mx-auto max-w-7xl px-6">
+          {hasReleases && catalog[0] ? (
+            <div className="mb-8 rounded-[1.75rem] border border-border/20 bg-secondary/[0.18] px-5 py-5 backdrop-blur-sm sm:px-6">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div className="max-w-2xl">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent/85">
+                    {catalog[0].isFeatured
+                      ? 'Current Focus'
+                      : catalog[0].supportsLocalPlayback
+                        ? 'Start Here'
+                        : 'Featured Listening'}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground/80 sm:text-base">
+                    Start with{' '}
+                    <span className="font-semibold text-foreground">{catalog[0].title}</span>
+                    {catalog[0].isFeatured
+                      ? ', then move deeper into the Trey Trizzy catalog from the center of the moment.'
+                      : catalog[0].supportsLocalPlayback
+                        ? ', then let the rest of the records follow in sequence.'
+                        : ', then move through the rest of the releases in order.'}
+                  </p>
+                </div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted-foreground/65">
+                  Records that move first
+                </div>
+              </div>
+            </div>
+          ) : null}
+
           {hasReleases ? (
-            <ReleaseGrid releases={releases} />
+            <ReleaseGrid releases={catalog} />
           ) : (
             <EmptyState
               icon={Music}
@@ -130,6 +128,32 @@ export default async function ListenPage() {
           )}
         </div>
       </div>
+
+      <InternalLinkCluster
+        eyebrow="Stay With It"
+        title="Take the music somewhere deeper."
+        description="The catalog is the center, but the full Trey Trizzy experience keeps moving through visuals, rollout stories, and Fan Access."
+        items={[
+          {
+            eyebrow: 'Watch the visual',
+            title: 'Move into official videos',
+            description: 'See how the records unfold visually across the Trey Trizzy video world.',
+            href: '/watch',
+          },
+          {
+            eyebrow: 'Read the story',
+            title: 'Explore the era in Read',
+            description: 'Go beyond streaming into release stories, artist thoughts, and current rollout context.',
+            href: '/read',
+          },
+          {
+            eyebrow: 'Join Fan Access',
+            title: 'Get early music first',
+            description: 'Enter the direct line for exclusive tracks and updates before the public rollout catches up.',
+            href: '/fan-access',
+          },
+        ]}
+      />
 
       <Footer />
     </>

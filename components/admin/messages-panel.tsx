@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { Mail, Trash2, Check, Clock, Loader2, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { createClient } from "@/lib/supabase/client"
+import { createClient, hasPublicSupabaseEnv } from "@/lib/supabase/client"
 import { formatDistanceToNow } from "date-fns"
 
 interface Message {
@@ -16,6 +16,14 @@ interface Message {
   user_id: string | null
 }
 
+function hasUsableSupabaseError(
+  error: { message?: string; details?: string; hint?: string; code?: string } | null,
+) {
+  if (!error) return false
+
+  return Boolean(error.message || error.details || error.hint || error.code)
+}
+
 export function MessagesPanel() {
   const [messages, setMessages] = useState<Message[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -23,6 +31,13 @@ export function MessagesPanel() {
 
   const fetchMessages = async () => {
     setIsLoading(true)
+
+    if (!hasPublicSupabaseEnv()) {
+      setMessages([])
+      setIsLoading(false)
+      return
+    }
+
     const supabase = createClient()
     
     const { data, error } = await supabase
@@ -30,7 +45,7 @@ export function MessagesPanel() {
       .select("*")
       .order("created_at", { ascending: false })
 
-    if (error) {
+    if (hasUsableSupabaseError(error)) {
       console.error("Error fetching messages:", error)
     } else {
       setMessages(data || [])
@@ -39,6 +54,12 @@ export function MessagesPanel() {
   }
 
   useEffect(() => {
+    if (!hasPublicSupabaseEnv()) {
+      setMessages([])
+      setIsLoading(false)
+      return
+    }
+
     fetchMessages()
 
     // Set up real-time subscription
@@ -56,6 +77,10 @@ export function MessagesPanel() {
   }, [])
 
   const markAsRead = async (id: string) => {
+    if (!hasPublicSupabaseEnv()) {
+      return
+    }
+
     const supabase = createClient()
     await supabase
       .from("fan_mail")
@@ -66,6 +91,10 @@ export function MessagesPanel() {
   }
 
   const deleteMessage = async (id: string) => {
+    if (!hasPublicSupabaseEnv()) {
+      return
+    }
+
     const supabase = createClient()
     await supabase
       .from("fan_mail")

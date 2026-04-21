@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import type { Post, Release } from '@/types'
-import { ArrowRight, Music2, Zap } from 'lucide-react'
+import { ArrowRight, Compass, Music2, Zap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { PostFilters } from '@/components/read/post-filters'
 import { PostGrid } from '@/components/read/post-grid'
@@ -16,6 +16,7 @@ const storyFilters = [
   { id: 'updates', label: 'Rollout Updates' },
   { id: 'news', label: 'Press & Interviews' },
   { id: 'thoughts', label: 'Artist Thoughts' },
+  { id: 'discovery', label: 'Discovery Guides' },
 ]
 
 interface ReadHubProps {
@@ -32,6 +33,8 @@ export function ReadHub({ posts, currentEraRelease }: ReadHubProps) {
 
     if (activeFilter === 'current_era' && currentEraRelease) {
       visible = visible.filter((post) => post.relatedReleaseId === currentEraRelease.id)
+    } else if (activeFilter === 'discovery') {
+      visible = visible.filter((post) => post.articleType === 'discovery')
     } else if (activeFilter === 'featured') {
       visible = visible.filter((post) => post.isFeatured)
     } else if (activeFilter !== 'all') {
@@ -44,7 +47,8 @@ export function ReadHub({ posts, currentEraRelease }: ReadHubProps) {
         return (
           post.title.toLowerCase().includes(query) ||
           post.excerpt.toLowerCase().includes(query) ||
-          post.tags.some((tag) => tag.toLowerCase().includes(query))
+          post.tags.some((tag) => tag.toLowerCase().includes(query)) ||
+          post.discoveryTopic?.toLowerCase().includes(query)
         )
       })
     }
@@ -66,6 +70,11 @@ export function ReadHub({ posts, currentEraRelease }: ReadHubProps) {
       return true
     }).slice(0, 3)
   }, [posts, currentEraRelease])
+
+  const discoveryStories = useMemo(
+    () => posts.filter((post) => post.articleType === 'discovery').slice(0, 4),
+    [posts]
+  )
 
   const heroReleaseLink = currentEraRelease ? `/listen/${currentEraRelease.id}` : '/listen'
 
@@ -163,6 +172,62 @@ export function ReadHub({ posts, currentEraRelease }: ReadHubProps) {
           onSearchChange={setSearchQuery}
         />
       </section>
+
+      {discoveryStories.length > 0 ? (
+        <section className="space-y-8 rounded-[2rem] border border-border/20 bg-secondary/30 p-8 shadow-xl-dark sm:p-10">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-muted-foreground/70">
+                Discover the world behind the music
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Evergreen stories built for discovery, then connected back to the records.
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground/80 sm:text-base">
+                These editorial pieces open the door to broader search topics around songwriting,
+                independent artist growth, Memphis perspective, and music rollout strategy,
+                while still guiding readers back to Trey Trizzy music, visuals, and Fan Access.
+              </p>
+            </div>
+            <Button asChild variant="secondary" className="w-full sm:w-auto">
+              <Link href="/fan-access">Join Fan Access</Link>
+            </Button>
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            {discoveryStories.map((post) => (
+              <Link
+                key={post.id}
+                href={`/read/${post.slug}`}
+                className="group rounded-[1.6rem] border border-white/8 bg-background/75 p-6 transition-all duration-300 hover:border-accent/35 hover:bg-accent/5"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent/85">
+                    <Compass className="h-3.5 w-3.5" />
+                    {post.discoveryTopic ?? 'Discovery'}
+                  </span>
+                  <span className="text-xs text-muted-foreground/70">
+                    {new Date(post.publishedAt).toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                    })}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent">
+                  {post.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground/80">
+                  {post.excerpt}
+                </p>
+                <div className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground/80">
+                  <Music2 className="h-3.5 w-3.5" />
+                  Read, then follow the music
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <PostGrid posts={filteredPosts} currentEraRelease={currentEraRelease} />
     </div>

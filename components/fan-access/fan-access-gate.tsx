@@ -16,8 +16,10 @@ import {
   Loader2
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { MARKETING_CONSENT_TEXT } from '@/lib/email-marketing'
 import { cn } from '@/lib/utils'
 import { createClient } from '@/lib/supabase/client'
 import { FanArea } from '@/components/fan-area/fan-area'
@@ -61,6 +63,7 @@ export function FanAccessGate() {
     password: '',
     name: '',
   })
+  const [marketingOptIn, setMarketingOptIn] = useState(false)
 
   const supabase = createClient()
 
@@ -101,6 +104,26 @@ export function FanAccessGate() {
         })
         
         if (error) throw error
+
+        if (marketingOptIn) {
+          void fetch('/api/fans/subscribe', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              email: formData.email,
+              name: formData.name,
+              source: 'fan_access',
+              tags: ['fan_access', 'early_access'],
+              marketingConsent: true,
+              consentText: MARKETING_CONSENT_TEXT,
+              resubscribe: true,
+            }),
+          }).catch((subscribeError) => {
+            console.warn('[fan-access] Failed to save mailing list opt-in', subscribeError)
+          })
+        }
         
         // Redirect to success page
         router.push('/auth/sign-up-success')
@@ -310,6 +333,18 @@ export function FanAccessGate() {
                     </>
                   )}
                 </Button>
+
+                {mode === 'signup' && (
+                  <label className="flex items-start gap-3 rounded-2xl border border-border/40 bg-secondary/40 p-4 text-left">
+                    <Checkbox
+                      checked={marketingOptIn}
+                      onCheckedChange={(checked) => setMarketingOptIn(checked === true)}
+                    />
+                    <span className="text-xs leading-5 text-muted-foreground">
+                      {MARKETING_CONSENT_TEXT}
+                    </span>
+                  </label>
+                )}
               </form>
 
               {mode === 'signin' && (

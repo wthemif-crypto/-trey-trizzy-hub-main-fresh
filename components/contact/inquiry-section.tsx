@@ -296,7 +296,6 @@ export function InquirySection() {
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <button
                         type="submit"
-                        onClick={handleSubmit}
                         disabled={!isValid || status === 'sending'}
                         className="inline-flex h-14 w-full items-center justify-center rounded-full bg-foreground px-6 text-base font-semibold text-background transition-all duration-300 hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                       >

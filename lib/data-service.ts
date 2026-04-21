@@ -133,6 +133,16 @@ function mapDbVideo(video: DbVideo): Video {
 export async function getReleases(): Promise<Release[]> {
   try {
     const supabase = createPublicClient()
+    if (!supabase) {
+      return staticReleases.map((release) =>
+        normalizeOhMyRelease({
+          ...release,
+          tracks: staticTracks
+            .filter((track) => track.releaseId === release.id)
+            .map(normalizeOhMyTrack),
+        }),
+      )
+    }
     
     const { data: releases, error } = await supabase
       .from('releases')
@@ -191,6 +201,18 @@ export async function getPublicReleaseById(id: string): Promise<Release | null> 
 export async function getFeaturedRelease(): Promise<Release | null> {
   try {
     const supabase = createPublicClient()
+    if (!supabase) {
+      const staticFeatured = staticReleases.find(r => r.isFeatured)
+      if (staticFeatured) {
+        return normalizeOhMyRelease({
+          ...staticFeatured,
+          tracks: staticTracks
+            .filter((track) => track.releaseId === staticFeatured.id)
+            .map(normalizeOhMyTrack),
+        })
+      }
+      return null
+    }
     
     const { data: release, error } = await supabase
       .from('releases')
@@ -229,6 +251,9 @@ export async function getFeaturedRelease(): Promise<Release | null> {
 export async function getVideos(): Promise<Video[]> {
   try {
     const supabase = createPublicClient()
+    if (!supabase) {
+      return staticVideos.map(normalizeOhMyVideo)
+    }
     
     const { data: videos, error } = await supabase
       .from('videos')
@@ -253,6 +278,10 @@ export async function getVideos(): Promise<Video[]> {
 export async function getFeaturedVideo(): Promise<Video | null> {
   try {
     const supabase = createPublicClient()
+    if (!supabase) {
+      const staticFeatured = staticVideos.find(v => v.isFeatured)
+      return staticFeatured ? normalizeOhMyVideo(staticFeatured) : null
+    }
     
     const { data: video, error } = await supabase
       .from('videos')
@@ -286,6 +315,9 @@ export async function getFeaturedVideo(): Promise<Video | null> {
 export async function getUpcomingShows() {
   try {
     const supabase = createPublicClient()
+    if (!supabase) {
+      return []
+    }
     const today = new Date().toISOString().split('T')[0]
     
     const { data: shows, error } = await supabase
@@ -308,6 +340,16 @@ export async function getUpcomingShows() {
 export async function getSiteSettings() {
   try {
     const supabase = createPublicClient()
+    if (!supabase) {
+      return {
+        artistName: staticSettings.artistName,
+        tagline: staticSettings.tagline,
+        heroHeadline: staticSettings.heroHeadline,
+        heroSubheadline: staticSettings.heroSubheadline || '',
+        seoTitle: staticSettings.seoTitle,
+        seoDescription: staticSettings.seoDescription,
+      }
+    }
     
     const { data: settingsData, error } = await supabase
       .from('site_settings')

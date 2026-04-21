@@ -90,6 +90,13 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
     }
   }
 
+  const handleTrackKeyDown = (event: React.KeyboardEvent<HTMLDivElement>, track: Track) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      handleTrackClick(track)
+    }
+  }
+
   return (
     <div className="pt-20 md:pt-24">
       {/* Back button */}
@@ -273,12 +280,16 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                 const isTrackPlaying = isCurrentTrack && isPlaying
 
                 return (
-                  <button
+                  <div
                     key={track.id}
                     id={`track-${track.id}`}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => handleTrackClick(track)}
+                    onKeyDown={(event) => handleTrackKeyDown(event, track)}
                     className={cn(
                       'group flex w-full items-center gap-4 px-4 py-3.5 text-left transition-all duration-200',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-inset',
                       'hover:bg-secondary/40',
                       isCurrentTrack && 'bg-accent/10'
                     )}
@@ -358,7 +369,7 @@ export function ReleaseDetail({ release, tracks }: ReleaseDetailProps) {
                         <MoreHorizontal className="h-5 w-5 text-muted-foreground/60" />
                       </div>
                     </div>
-                  </button>
+                  </div>
                 )
               })}
             </div>

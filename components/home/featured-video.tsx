@@ -18,9 +18,9 @@ export function FeaturedVideo() {
     <section className="px-6 py-20 md:py-28">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          title="Watch the visual next"
+          title="The visual story."
           subtitle="Official Video"
-          action={{ label: 'View All', href: '/watch' }}
+          action={{ label: 'More Videos', href: '/watch' }}
         />
 
         <div className="mt-10 md:mt-14">

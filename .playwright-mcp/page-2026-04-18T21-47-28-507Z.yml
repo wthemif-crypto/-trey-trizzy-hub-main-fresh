@@ -1,0 +1,78 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e5]:
+    - img "The Consultation cover art" [ref=e7]
+    - paragraph [ref=e9]: The Consultation-New EP|Midnight April 23
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - generic [ref=e12]: "04"
+        - generic [ref=e13]: D
+      - generic [ref=e14]:
+        - generic [ref=e15]: "07"
+        - generic [ref=e16]: H
+      - generic [ref=e17]:
+        - generic [ref=e18]: "12"
+        - generic [ref=e19]: M
+      - generic [ref=e20]:
+        - generic [ref=e21]: "31"
+        - generic [ref=e22]: S
+    - button "Dismiss banner" [ref=e24]:
+      - img [ref=e25]
+  - main [ref=e28]:
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - heading "Fans" [level=2] [ref=e32]
+          - paragraph [ref=e33]: Manage your fan community
+        - link "Send Update" [ref=e34] [cursor=pointer]:
+          - /url: /admin/email-blasts
+          - img
+          - text: Send Update
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e37]:
+            - img [ref=e39]
+            - generic [ref=e44]:
+              - generic [ref=e45]: Free
+              - generic [ref=e46]: Basic access to public content
+          - generic [ref=e47]:
+            - generic [ref=e48]: "0"
+            - paragraph [ref=e49]: members
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - img [ref=e53]
+            - generic [ref=e55]:
+              - generic [ref=e56]: Supporter
+              - generic [ref=e57]: Early access and exclusive content
+          - generic [ref=e58]:
+            - generic [ref=e59]: "0"
+            - paragraph [ref=e60]: members
+        - generic [ref=e61]:
+          - generic [ref=e62]:
+            - img [ref=e64]
+            - generic [ref=e66]:
+              - generic [ref=e67]: Day One
+              - generic [ref=e68]: Full access to everything
+          - generic [ref=e69]:
+            - generic [ref=e70]: "0"
+            - paragraph [ref=e71]: members
+      - generic [ref=e73]:
+        - img [ref=e75]
+        - heading "Fan Memberships Coming Soon" [level=3] [ref=e80]
+        - paragraph [ref=e81]: Set up membership tiers to give your fans exclusive access to content, early releases, and special perks.
+        - generic [ref=e82]:
+          - button "Configure Tiers" [ref=e83]
+          - link "Preview Fan Page" [ref=e84] [cursor=pointer]:
+            - /url: /fan-access
+            - text: Preview Fan Page
+            - img
+      - generic [ref=e85]:
+        - generic [ref=e87]:
+          - generic [ref=e88]: Newsletter
+          - generic [ref=e89]: Send updates to your fans
+        - generic [ref=e91]:
+          - generic [ref=e92]: Exclusive Content
+          - generic [ref=e93]: Manage members-only releases
+        - generic [ref=e95]:
+          - generic [ref=e96]: Analytics
+          - generic [ref=e97]: Track fan engagement
+  - alert [ref=e98]

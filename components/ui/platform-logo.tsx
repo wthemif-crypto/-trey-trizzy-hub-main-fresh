@@ -4,7 +4,9 @@ import { FaAmazon, FaXTwitter } from 'react-icons/fa6'
 import {
   SiApplemusic,
   SiBandlab,
+  SiFacebook,
   SiInstagram,
+  SiSnapchat,
   SiSoundcloud,
   SiSpotify,
   SiTidal,
@@ -26,6 +28,8 @@ export type PlatformName =
   | 'instagram'
   | 'twitter'
   | 'tiktok'
+  | 'facebook'
+  | 'snapchat'
   | 'website'
 
 type PlatformConfig = {
@@ -89,6 +93,16 @@ const platformConfig: Record<PlatformName, PlatformConfig> = {
     label: 'TikTok',
     icon: SiTiktok,
     brandClassName: 'text-foreground',
+  },
+  facebook: {
+    label: 'Facebook',
+    icon: SiFacebook,
+    brandClassName: 'text-[#1877F2]',
+  },
+  snapchat: {
+    label: 'Snapchat',
+    icon: SiSnapchat,
+    brandClassName: 'text-[#FFFC00]',
   },
   website: {
     label: 'Website',

@@ -144,7 +144,6 @@ export function VideoForm({ video }: VideoFormProps) {
       }
 
       router.push('/admin/videos')
-      router.refresh()
     } catch (err: any) {
       setError(err.message || 'Failed to save video')
     } finally {

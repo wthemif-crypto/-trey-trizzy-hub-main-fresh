@@ -11,11 +11,13 @@
  * - References in layout.tsx and page.tsx
  */
 
+import { THE_CONSULTATION } from '@/lib/official-links'
+
 export const PROMO_ENABLED = true
 
 export const PROMO_CONFIG = {
   // EP Details
-  title: 'The Consultation',
+  title: THE_CONSULTATION.title,
   artist: 'Trey Trizzy',
   type: 'EP',
   releaseDate: 'April 23',
@@ -23,7 +25,7 @@ export const PROMO_CONFIG = {
   countdownTarget: '2026-04-23T00:00:00-05:00',
   
   // Cover Art
-  coverImage: '/images/releases/the-consultation.jpeg',
+  coverImage: THE_CONSULTATION.coverImage,
   
   // Copy
   tagline: 'New EP',

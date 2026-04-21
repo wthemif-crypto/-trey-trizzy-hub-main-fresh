@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import { AdminSidebar } from '@/components/admin/admin-sidebar'
-import { AdminHeader } from '@/components/admin/admin-header'
+import { AdminShell } from '@/components/admin/admin-shell'
 import { getAdminSession } from '@/lib/admin-auth'
 
 export const metadata: Metadata = {
@@ -44,14 +43,6 @@ function AdminLayoutContent({
   }
 
   return (
-    <div className="flex min-h-screen bg-background">
-      <AdminSidebar userRole="admin" />
-      <div className="flex flex-1 flex-col md:ml-64">
-        <AdminHeader />
-        <main className="flex-1 p-4 md:p-6 lg:p-8 pb-20 md:pb-8">
-          {children}
-        </main>
-      </div>
-    </div>
+    <AdminShell userRole="admin">{children}</AdminShell>
   )
 }

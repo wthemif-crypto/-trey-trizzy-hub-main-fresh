@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { Footer } from '@/components/layout/footer'
 import { Button } from '@/components/ui/button'
+import { ProfileManager } from '@/components/fan-hub/profile-manager'
 import {
   posts,
   releases,
@@ -218,12 +219,26 @@ export default async function FanHubPage() {
     redirect('/auth/login')
   }
 
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('username, display_name, avatar_url')
+    .eq('id', user.id)
+    .maybeSingle()
+
   const fullName =
     typeof user.user_metadata?.full_name === 'string'
       ? user.user_metadata.full_name.trim()
       : ''
 
-  const displayName = fullName || user.email?.split('@')[0] || 'Fan'
+  const displayName =
+    profile?.display_name?.trim() ||
+    fullName ||
+    user.email?.split('@')[0] ||
+    'Fan'
+  const username =
+    profile?.username?.trim() ||
+    user.email?.split('@')[0]?.toLowerCase().replace(/[^a-z0-9._-]+/g, '-') ||
+    'fan'
 
   const memberSince = user.created_at
     ? new Date(user.created_at).toLocaleDateString('en-US', {
@@ -514,6 +529,33 @@ export default async function FanHubPage() {
                   Where the music gets made.
                 </h3>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-8 sm:px-6 sm:py-10 md:py-12">
+        <div className="mx-auto max-w-7xl">
+          <div className="rounded-[2rem] border border-border/20 bg-gradient-to-br from-secondary/35 via-background/95 to-background p-6 shadow-xl-dark sm:p-8">
+            <div className="max-w-3xl space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent/80">
+                Your Profile
+              </p>
+              <h2 className="font-serif text-3xl font-bold italic leading-tight text-balance sm:text-4xl">
+                Create the profile fans will recognize.
+              </h2>
+              <p className="text-base leading-relaxed text-muted-foreground/80">
+                Set the name, handle, and avatar that appear with your community activity across Fan Access and Fan Hub.
+              </p>
+            </div>
+
+            <div className="mt-8">
+              <ProfileManager
+                initialEmail={user.email || ''}
+                initialDisplayName={displayName}
+                initialUsername={username}
+                initialAvatarUrl={profile?.avatar_url ?? null}
+              />
             </div>
           </div>
         </div>

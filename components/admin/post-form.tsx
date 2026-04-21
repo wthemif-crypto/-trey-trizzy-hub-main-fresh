@@ -149,7 +149,6 @@ export function PostForm({ post }: PostFormProps) {
       }
 
       router.push('/admin/posts')
-      router.refresh()
     } catch (err: any) {
       setError(err.message || 'Failed to save post')
     } finally {

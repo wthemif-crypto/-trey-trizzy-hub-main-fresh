@@ -1,8 +1,8 @@
 import type { Video } from '@/types'
 import { VIDEO_DATA, videos as fallbackVideos } from '@/lib/data'
+import { OFFICIAL_TREY_TRIZZY_YOUTUBE_CHANNEL_URL } from '@/lib/official-links'
 import { normalizeOhMyVideo } from '@/lib/oh-my'
 
-const OFFICIAL_TREY_TRIZZY_CHANNEL_URL = 'https://www.youtube.com/@OfficialTreyTrizzy/videos'
 const OFFICIAL_TREY_TRIZZY_FEATURED_VIDEO_ID = 'L9HkoO1aGLs'
 
 type YouTubeTextRun = {
@@ -248,7 +248,7 @@ function getFallbackOfficialVideos(): Video[] {
 }
 
 async function parseOfficialTreyTrizzyChannelVideos() {
-  const response = await fetch(OFFICIAL_TREY_TRIZZY_CHANNEL_URL, {
+  const response = await fetch(OFFICIAL_TREY_TRIZZY_YOUTUBE_CHANNEL_URL, {
     headers: {
       'User-Agent':
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36',
@@ -261,7 +261,7 @@ async function parseOfficialTreyTrizzyChannelVideos() {
   }
 
   const html = await response.text()
-  const initialDataMatch = html.match(/var ytInitialData = (.*?);<\/script>/s)
+  const initialDataMatch = html.match(/var ytInitialData = ([\s\S]*?);<\/script>/)
 
   if (!initialDataMatch) {
     throw new Error('Unable to locate ytInitialData in the channel page response')

@@ -17,7 +17,7 @@ interface VideoPlayerProps {
   relatedRelease?: Release | null
 }
 
-export function VideoPlayer({ video }: VideoPlayerProps) {
+export function VideoPlayer({ video, relatedRelease }: VideoPlayerProps) {
   const youtubeId = getVideoYouTubeId(video)
 
   return (

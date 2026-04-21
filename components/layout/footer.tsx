@@ -1,18 +1,21 @@
 'use client'
 
 import Link from 'next/link'
-import { artist, siteSettings } from '@/lib/data'
-import { PlatformLogo, getPlatformLabel } from '@/components/ui/platform-logo'
-import { getValidSocialLinks } from '@/lib/social-links'
+import { siteSettings } from '@/lib/data'
 import { latestCampaign } from '@/lib/latest-campaign'
+import { TREY_TRIZZY_SOCIAL_PROFILES } from '@/lib/official-links'
+import { SocialProfileCard } from '@/components/social/social-profile-card'
 
 const footerLinks = [
   {
     title: 'Explore',
     links: [
+      { label: 'Home', href: '/' },
       { label: 'Latest', href: '/latest' },
       { label: 'Listen', href: '/listen' },
       { label: 'Watch', href: '/watch' },
+      { label: 'About', href: '/about' },
+      { label: 'Fan Access', href: '/fan-access' },
       { label: 'Read', href: '/read' },
       { label: 'Merch', href: '/merch' },
     ],
@@ -23,6 +26,7 @@ const footerLinks = [
       { label: 'About', href: '/about' },
       { label: 'Contact', href: '/about#contact' },
       { label: 'Press Kit', href: '/about#press' },
+      { label: 'Partnerships', href: '/partnerships' },
       { label: 'Fan Access', href: '/fan-access' },
     ],
   },
@@ -36,7 +40,6 @@ const footerLinks = [
 ]
 
 export function Footer() {
-  const socialLinks = getValidSocialLinks(artist.socialLinks)
   const currentYear = new Date().getFullYear()
 
   return (
@@ -51,8 +54,9 @@ export function Footer() {
                 {siteSettings.artistName}
               </span>
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground/80">
-              {artist.shortBio}
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground/80">
+              Trey Trizzy | Memphis independent artist | Trap R&B | Utility Music™ | The
+              Human Standard™
             </p>
             <Link
               href="/latest"
@@ -61,24 +65,21 @@ export function Footer() {
               New | {latestCampaign.title}
             </Link>
 
-            {/* Social links */}
-            <div className="mt-8 flex gap-3">
-              {socialLinks.map(([platform, url]) => (
-                <a
-                  key={platform}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex h-10 w-10 items-center justify-center rounded-full bg-secondary/50 text-muted-foreground/60 transition-all duration-200 hover:bg-accent hover:text-accent-foreground hover:scale-110 active:scale-95"
-                  aria-label={getPlatformLabel(platform)}
-                >
-                  <PlatformLogo
-                    platform={platform}
-                    brand
-                    className="h-5 w-5 transition-transform transition-colors group-hover:scale-110 group-hover:text-accent-foreground"
+            <div className="mt-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-muted-foreground/60">
+                Official Channels
+              </p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {TREY_TRIZZY_SOCIAL_PROFILES.map((profile) => (
+                  <SocialProfileCard
+                    key={profile.platform}
+                    platform={profile.platform}
+                    label={profile.label}
+                    href={profile.href}
+                    className="bg-secondary/35 hover:bg-secondary/55"
                   />
-                </a>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 
@@ -107,14 +108,10 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-border/20 pt-8 md:flex-row">
           <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground/60">
-            Copyright {currentYear} {siteSettings.footerText}
-          </p>
-          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground/60">
-            Official Trey Trizzy site
+            © {currentYear} Trey Trizzy. Official.
           </p>
         </div>
       </div>
     </footer>
   )
 }
-

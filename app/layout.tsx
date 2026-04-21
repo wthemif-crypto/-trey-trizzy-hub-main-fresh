@@ -8,54 +8,65 @@ import { MobileHeader } from '../components/navigation/mobile-header'
 import { StickyPlayer } from '@/components/player/sticky-player'
 import { PromoBanner } from '@/components/promo/promo-banner'
 import { PromoModal } from '@/components/promo/promo-modal'
-import { SITE_URL } from '@/lib/site-config'
+import { SITE_URL, absoluteUrl } from '@/lib/site-config'
 import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Trey Trizzy | Official Artist Hub',
+    default: 'Trey Trizzy | Official Website',
     template: '%s | Trey Trizzy',
   },
-  description: 'The official home of Trey Trizzy. Listen to the latest music, watch exclusive videos, and join the community.',
-  keywords: ['Trey Trizzy', 'music', 'artist', 'hip-hop', 'R&B', 'Memphis'],
+  description:
+    'Official website of Trey Trizzy, a Memphis independent artist creating Trap R&B, Utility Music™, and The Human Standard™.',
+  keywords: [
+    'Trey Trizzy',
+    'Trey Trizzy official website',
+    'Memphis independent artist',
+    'Memphis Trap R&B artist',
+    'Trap R&B',
+    'Utility Music',
+    'The Human Standard',
+    'official music videos',
+    'official releases',
+  ],
   authors: [{ name: 'Trey Trizzy' }],
   creator: 'Trey Trizzy',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     siteName: 'Trey Trizzy',
-    title: 'Trey Trizzy | Official Artist Hub',
-    description: 'The official home of Trey Trizzy. Listen to the latest music, watch exclusive videos, and join the community.',
+    title: 'Trey Trizzy | Official Website',
+    description:
+      'Official website of Trey Trizzy, a Memphis independent artist creating Trap R&B, Utility Music™, and The Human Standard™.',
+    images: [
+      {
+        url: absoluteUrl('/brand/trey-trizzy-logo-source.png'),
+        alt: 'Trey Trizzy official logo',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Trey Trizzy | Official Artist Hub',
-    description: 'The official home of Trey Trizzy.',
+    title: 'Trey Trizzy | Official Website',
+    description:
+      'Official website of Trey Trizzy, a Memphis independent artist creating Trap R&B, Utility Music™, and The Human Standard™.',
+    images: [absoluteUrl('/brand/trey-trizzy-logo-source.png')],
   },
   robots: {
     index: true,
     follow: true,
   },
+  manifest: '/manifest.webmanifest',
   verification: {
     google: 'Qnv5OnO461adf0kytNj9s6i_LOdPE5kZzWhcLvOKKUo',
   },
   icons: {
     icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
+      { url: '/favicon.ico' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
     ],
-    apple: '/apple-icon.png',
+    apple: '/apple-touch-icon.png',
   },
 }
 

@@ -1,0 +1,2 @@
+[     650ms] [WARNING] Allow attribute will take precedence over 'allowfullscreen'. @ https://www.treytrizzy.com/listen:1
+[    2731ms] [INFO] Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner. @ https://www.treytrizzy.com/listen:0

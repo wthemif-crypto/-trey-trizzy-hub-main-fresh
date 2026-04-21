@@ -1,8 +1,7 @@
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { ReleaseForm } from '@/components/admin/release-form'
-import { ArrowLeft } from 'lucide-react'
-import Link from 'next/link'
+import { AdminEditorFrame } from '@/components/admin/admin-editor-frame'
 
 export default async function EditReleasePage({
   params,
@@ -23,22 +22,14 @@ export default async function EditReleasePage({
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center gap-4">
-        <Link
-          href="/admin/releases"
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-border transition-colors hover:bg-secondary"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight">Edit Release</h2>
-          <p className="text-muted-foreground">{release.title}</p>
-        </div>
-      </div>
-
+    <AdminEditorFrame
+      backHref="/admin/releases"
+      eyebrow="Releases"
+      title="Edit Release"
+      description={`Update "${release.title}" inside the rebuilt admin shell while preserving the current release edit and save workflow.`}
+      status={release.is_public ? 'Published' : 'Draft'}
+    >
       <ReleaseForm release={release} />
-    </div>
+    </AdminEditorFrame>
   )
 }

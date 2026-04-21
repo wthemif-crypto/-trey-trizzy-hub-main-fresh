@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { createClient } from "@/lib/supabase/client"
+import { createClient, hasPublicSupabaseEnv } from "@/lib/supabase/client"
 import { formatDistanceToNow } from "date-fns"
 
 interface FanPost {
@@ -30,6 +30,13 @@ export function FanPostsManager() {
 
   const fetchPosts = async () => {
     setIsLoading(true)
+
+    if (!hasPublicSupabaseEnv()) {
+      setPosts([])
+      setIsLoading(false)
+      return
+    }
+
     const supabase = createClient()
     
     const { data, error } = await supabase
@@ -52,6 +59,11 @@ export function FanPostsManager() {
   const createPost = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsCreating(true)
+
+    if (!hasPublicSupabaseEnv()) {
+      setIsCreating(false)
+      return
+    }
     
     const supabase = createClient()
     
@@ -74,6 +86,10 @@ export function FanPostsManager() {
   }
 
   const deletePost = async (id: string) => {
+    if (!hasPublicSupabaseEnv()) {
+      return
+    }
+
     const supabase = createClient()
     await supabase
       .from("fan_posts")

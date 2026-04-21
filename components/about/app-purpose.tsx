@@ -39,8 +39,8 @@ export function AppPurpose() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 text-center"
         >
-          <span className="text-sm uppercase tracking-[0.2em] text-[var(--gold)]">The Platform</span>
-          <h2 className="mt-4 font-serif text-3xl font-bold italic md:text-4xl">Why This App Exists</h2>
+          <span className="text-sm uppercase tracking-[0.2em] text-[var(--gold)]">Your Space</span>
+          <h2 className="mt-4 font-serif text-3xl font-bold italic md:text-4xl">What You'll Discover</h2>
         </motion.div>
 
         {/* Description */}
@@ -50,7 +50,7 @@ export function AppPurpose() {
           transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mb-16 max-w-2xl text-center text-lg leading-relaxed text-foreground/80"
         >
-          This is the home for all things Trey Trizzy. New music, visuals, releases, updates, behind-the-scenes moments, and the story still being written.
+          Everything happens here. The music. The visuals. The moments behind the moments.
         </motion.p>
 
         {/* Feature icons */}

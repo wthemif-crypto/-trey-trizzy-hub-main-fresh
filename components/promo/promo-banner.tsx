@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { X } from 'lucide-react'
 import { PromoCountdown } from '@/components/promo/promo-countdown'
 import { PROMO_CONFIG, PROMO_ENABLED } from '@/lib/promo-config'
@@ -42,6 +43,16 @@ export function PromoBanner() {
       <div className="mobile-safe-banner relative bg-gradient-to-r from-amber/90 via-gold/90 to-amber/90 backdrop-blur-md">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center justify-center gap-2 py-2.5 pr-10 text-center md:flex-row md:gap-3 md:py-2">
+            <div className="relative hidden h-10 w-10 overflow-hidden rounded-xl border border-background/20 shadow-lg sm:block">
+              <Image
+                src={PROMO_CONFIG.coverImage}
+                alt={`${PROMO_CONFIG.title} cover art`}
+                fill
+                className="object-cover"
+                sizes="40px"
+              />
+            </div>
+
             <span className="hidden h-1.5 w-1.5 rounded-full bg-background animate-pulse sm:inline-block" />
 
             <p className="text-sm font-medium tracking-wide text-background md:text-base">

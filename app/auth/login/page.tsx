@@ -70,7 +70,6 @@ function LoginContent() {
       if (error) throw error
 
       router.push('/fan-access')
-      router.refresh()
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : 'An error occurred')
       setIsLoading(false)

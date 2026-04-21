@@ -1,0 +1,498 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e5]:
+    - img "The Consultation cover art" [ref=e7]
+    - paragraph [ref=e9]: The Consultation-New EP|Midnight April 23
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - generic [ref=e12]: "04"
+        - generic [ref=e13]: D
+      - generic [ref=e14]:
+        - generic [ref=e15]: "09"
+        - generic [ref=e16]: H
+      - generic [ref=e17]:
+        - generic [ref=e18]: "21"
+        - generic [ref=e19]: M
+      - generic [ref=e20]:
+        - generic [ref=e21]: "21"
+        - generic [ref=e22]: S
+    - button "Dismiss banner" [ref=e24]:
+      - img [ref=e25]
+  - banner [ref=e28]:
+    - navigation [ref=e30]:
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - link "Trey Trizzy" [ref=e33] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e34]:
+            - generic [ref=e35]: 200+ Monthly Spotify Listeners
+            - generic [ref=e36]: 25k+ Apple Music Streams
+        - generic [ref=e38]:
+          - link "Hub" [ref=e39] [cursor=pointer]:
+            - /url: /
+          - link "Latest" [ref=e40] [cursor=pointer]:
+            - /url: /latest
+          - link "Listen" [ref=e41] [cursor=pointer]:
+            - /url: /listen
+          - link "Watch" [ref=e42] [cursor=pointer]:
+            - /url: /watch
+          - link "Gallery" [ref=e43] [cursor=pointer]:
+            - /url: /gallery
+          - link "Read" [ref=e44] [cursor=pointer]:
+            - /url: /read
+          - link "Merch" [ref=e45] [cursor=pointer]:
+            - /url: /merch
+          - link "About" [ref=e46] [cursor=pointer]:
+            - /url: /about
+        - generic [ref=e47]:
+          - button "Switch to dark mode" [ref=e48]:
+            - img [ref=e49]
+          - button "Search" [ref=e55]:
+            - img [ref=e56]
+          - button "Share" [ref=e59]:
+            - img
+            - generic [ref=e60]: Share
+          - link "Fan Access" [ref=e61] [cursor=pointer]:
+            - /url: /fan-access
+          - link "Login" [ref=e62] [cursor=pointer]:
+            - /url: /auth/login
+          - link "Sign up" [ref=e63] [cursor=pointer]:
+            - /url: /auth/sign-up
+  - main [ref=e64]:
+    - generic [ref=e65]:
+      - generic [ref=e70]:
+        - button "Pause video" [ref=e71]:
+          - img [ref=e72]
+        - button "Unmute video" [ref=e75]:
+          - img [ref=e76]
+      - generic [ref=e82]:
+        - generic [ref=e84]: Trey Trizzy | The Consultation | April 23
+        - heading "The Consultation arrives April 23." [level=1] [ref=e85]:
+          - generic [ref=e86]: The Consultation arrives April 23.
+        - paragraph [ref=e87]: This is not a drop. It is a shift.
+        - paragraph [ref=e88]: "\"Oh My\" sets it off. Enter Fan Access and stay close as The Consultation moves into view."
+        - paragraph [ref=e89]: Exclusive access | Early records | First look at the era
+        - link "Enter Fan Access" [ref=e91] [cursor=pointer]:
+          - /url: /fan-access
+          - img
+          - text: Enter Fan Access
+        - paragraph [ref=e92]:
+          - text: Or
+          - link "Stream the record" [ref=e93] [cursor=pointer]:
+            - /url: /listen
+      - button "Scroll to content" [ref=e94]:
+        - generic [ref=e95]:
+          - generic [ref=e96]: Explore
+          - img [ref=e97]
+    - generic [ref=e101]:
+      - generic [ref=e103]:
+        - paragraph [ref=e104]: Lead record
+        - heading "Start Here" [level=2] [ref=e105]
+      - generic [ref=e107]:
+        - generic [ref=e108]:
+          - img "Oh My cover by Trey Trizzy" [ref=e109]
+          - link [ref=e110] [cursor=pointer]:
+            - /url: /listen/1
+            - img [ref=e112]
+        - generic [ref=e114]:
+          - generic [ref=e115]: Trey Trizzy
+          - heading "Oh My" [level=3] [ref=e116]
+          - paragraph [ref=e117]: Trey Trizzy's latest single "Oh My" is out now. Stream it now and tap into the newest release across platforms.
+          - generic [ref=e118]:
+            - generic [ref=e119]: Mar 31, 2026
+            - generic [ref=e121]: 1 track
+            - generic [ref=e123]: Runtime 3:11
+          - generic [ref=e125]: Play on Site
+          - generic [ref=e126]:
+            - link "Press Play" [ref=e127] [cursor=pointer]:
+              - /url: /listen/1
+              - img
+              - text: Press Play
+            - link "Stream the record" [ref=e128] [cursor=pointer]:
+              - /url: https://open.spotify.com/track/62iGNBpNmRqvhGGit77xFB?si=9GQlh9UcTe6KvtuVSyTi7Q
+              - img
+              - text: Stream the record
+            - link "Apple Music" [ref=e129] [cursor=pointer]:
+              - /url: https://music.apple.com
+              - img
+              - text: Apple Music
+    - generic [ref=e133]:
+      - generic [ref=e134]:
+        - generic [ref=e135]: Start here
+        - heading "The way in." [level=2] [ref=e136]
+        - paragraph [ref=e137]: Stream the record. Watch the visual. Step into the story.
+        - generic [ref=e138]:
+          - link "Step 1 Press Play Start with Oh My. Let the rest unfold from there. Press Play" [ref=e139] [cursor=pointer]:
+            - /url: /listen/1
+            - generic [ref=e140]:
+              - img [ref=e142]
+              - generic [ref=e144]:
+                - paragraph [ref=e145]: Step 1
+                - heading "Press Play" [level=3] [ref=e146]
+            - paragraph [ref=e147]: Start with Oh My. Let the rest unfold from there.
+            - generic [ref=e148]:
+              - generic [ref=e149]: Press Play
+              - img [ref=e150]
+          - link "Step 2 Watch the video Step into the visual that sets the tone. Watch the video" [ref=e152] [cursor=pointer]:
+            - /url: /watch/L9HkoO1aGLs
+            - generic [ref=e153]:
+              - img [ref=e155]
+              - generic [ref=e158]:
+                - paragraph [ref=e159]: Step 2
+                - heading "Watch the video" [level=3] [ref=e160]
+            - paragraph [ref=e161]: Step into the visual that sets the tone.
+            - generic [ref=e162]:
+              - generic [ref=e163]: Watch the video
+              - img [ref=e164]
+          - link "Step 3 Get the story Read the rollout, the mood, and the meaning. Get the story" [ref=e166] [cursor=pointer]:
+            - /url: /latest
+            - generic [ref=e167]:
+              - img [ref=e169]
+              - generic [ref=e172]:
+                - paragraph [ref=e173]: Step 3
+                - heading "Get the story" [level=3] [ref=e174]
+            - paragraph [ref=e175]: Read the rollout, the mood, and the meaning.
+            - generic [ref=e176]:
+              - generic [ref=e177]: Get the story
+              - img [ref=e178]
+        - link "See the full story" [ref=e181] [cursor=pointer]:
+          - /url: /latest
+          - text: See the full story
+          - img [ref=e182]
+      - generic [ref=e184]:
+        - paragraph [ref=e185]: Stay close
+        - heading "Fan Access, on purpose." [level=3] [ref=e186]
+        - paragraph [ref=e187]: Early records. Exclusive drops. The closest version of the world while it is still moving.
+        - generic [ref=e188]:
+          - generic [ref=e189]: Hear new music first
+          - generic [ref=e190]: Exclusive access
+    - generic [ref=e192]:
+      - generic [ref=e193]:
+        - generic [ref=e194]:
+          - paragraph [ref=e195]: Official Video
+          - heading "The visual story." [level=2] [ref=e196]
+        - link "More Videos" [ref=e197] [cursor=pointer]:
+          - /url: /watch
+          - text: More Videos
+          - img [ref=e198]
+      - generic [ref=e200]:
+        - iframe [ref=e202]:
+          - generic [active] [ref=f3e1]:
+            - generic "YouTube Video Player" [ref=f3e3]
+            - generic [ref=f3e5]:
+              - generic:
+                - generic:
+                  - button "Play video" [ref=f3e10] [cursor=pointer]
+                  - button "Hide player controls" [ref=f3e12] [cursor=pointer]
+                  - generic [ref=f3e14]:
+                    - generic [ref=f3e19]:
+                      - generic [ref=f3e20]:
+                        - link "Trey Trizzy - Oh My (Official Music Video)" [ref=f3e21] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=L9HkoO1aGLs
+                        - link "TREY ƬЯIZZY" [ref=f3e22] [cursor=pointer]:
+                          - /url: /channel/UC9_-CxlvUvqCUcMNE2Jn9cA
+                          - generic [ref=f3e23]: TREY ƬЯIZZY
+                      - generic [ref=f3e24]:
+                        - button [ref=f3e25] [cursor=pointer]
+                        - generic [ref=f3e27]:
+                          - generic: TREY ƬЯIZZY
+                          - generic: 58 subscribers
+                    - generic [ref=f3e28]:
+                      - button "Share" [ref=f3e31] [cursor=pointer]:
+                        - generic [ref=f3e35]:
+                          - img
+                      - link "Watch on YouTube" [ref=f3e42] [cursor=pointer]:
+                        - /url: https://www.youtube.com/watch?v=L9HkoO1aGLs
+                        - generic [ref=f3e45]:
+                          - text: Watch on
+                          - img [ref=f3e47]:
+                            - generic [ref=f3e49]:
+                              - img
+        - generic [ref=e203]:
+          - generic [ref=e204]: Featured Video
+          - heading "Trey Trizzy - Oh My (Official Music Video)" [level=3] [ref=e205]
+          - generic [ref=e206]:
+            - generic [ref=e207]: Runtime 3:11
+            - generic [ref=e209]: Video published Apr 10, 2026
+    - generic [ref=e213]:
+      - img "Leave Me Be cover art" [ref=e215]
+      - generic [ref=e216]:
+        - generic [ref=e217]:
+          - img [ref=e219]
+          - generic [ref=e222]: Exclusive Track
+        - heading "Get a free download of Leave Me Be." [level=2] [ref=e223]
+        - paragraph [ref=e224]: Join Fan Access (free) to download this exclusive track.
+        - generic [ref=e225]:
+          - link "Join Free" [ref=e226] [cursor=pointer]:
+            - /url: /fan-access
+          - link "Sign in" [ref=e227] [cursor=pointer]:
+            - /url: /auth/login
+    - generic [ref=e229]:
+      - generic [ref=e230]:
+        - generic [ref=e231]:
+          - paragraph [ref=e232]: Priority picks first
+          - heading "Latest Releases" [level=2] [ref=e233]
+        - link "See All" [ref=e234] [cursor=pointer]:
+          - /url: /listen
+          - text: See All
+          - img [ref=e235]
+      - generic [ref=e238]:
+        - link "Oh My cover art Oh My single" [ref=e239] [cursor=pointer]:
+          - /url: /listen/1
+          - generic [ref=e240]:
+            - generic [ref=e241]:
+              - img "Oh My cover art" [ref=e242]
+              - img [ref=e245]
+            - generic [ref=e247]:
+              - heading "Oh My" [level=4] [ref=e248]
+              - paragraph [ref=e249]: single
+        - link "Grandma's cover art Grandma's single" [ref=e250] [cursor=pointer]:
+          - /url: /listen/2
+          - generic [ref=e251]:
+            - generic [ref=e252]:
+              - img "Grandma's cover art" [ref=e253]
+              - img [ref=e256]
+            - generic [ref=e258]:
+              - heading "Grandma's" [level=4] [ref=e259]
+              - paragraph [ref=e260]: single
+        - link "Treasured cover art Treasured single" [ref=e261] [cursor=pointer]:
+          - /url: /listen/3
+          - generic [ref=e262]:
+            - generic [ref=e263]:
+              - img "Treasured cover art" [ref=e264]
+              - img [ref=e267]
+            - generic [ref=e269]:
+              - heading "Treasured" [level=4] [ref=e270]
+              - paragraph [ref=e271]: single
+        - link "BOX cover art BOX single" [ref=e272] [cursor=pointer]:
+          - /url: /listen/4
+          - generic [ref=e273]:
+            - generic [ref=e274]:
+              - img "BOX cover art" [ref=e275]
+              - img [ref=e278]
+            - generic [ref=e280]:
+              - heading "BOX" [level=4] [ref=e281]
+              - paragraph [ref=e282]: single
+    - generic [ref=e284]:
+      - generic [ref=e285]:
+        - generic [ref=e286]:
+          - paragraph [ref=e287]: Official visuals
+          - heading "Videos" [level=2] [ref=e288]
+        - link "See All" [ref=e289] [cursor=pointer]:
+          - /url: /watch
+          - text: See All
+          - img [ref=e290]
+      - generic [ref=e293]:
+        - link "The Gen - Trey Trizzy 3:25 The Gen - Trey Trizzy promo" [ref=e294] [cursor=pointer]:
+          - /url: /watch/oIK4xc45DFU
+          - generic [ref=e295]:
+            - generic [ref=e296]:
+              - img "The Gen - Trey Trizzy" [ref=e297]
+              - generic [ref=e298]: 3:25
+              - img [ref=e301]
+            - generic [ref=e303]:
+              - heading "The Gen - Trey Trizzy" [level=4] [ref=e304]
+              - paragraph [ref=e305]: promo
+        - link "Can’t Ride Now Out On All Streaming Platforms! 0:42 Can’t Ride Now Out On All Streaming Platforms! promo" [ref=e306] [cursor=pointer]:
+          - /url: /watch/B2erNaUgQ6A
+          - generic [ref=e307]:
+            - generic [ref=e308]:
+              - img "Can’t Ride Now Out On All Streaming Platforms!" [ref=e309]
+              - generic [ref=e310]: 0:42
+              - img [ref=e313]
+            - generic [ref=e315]:
+              - heading "Can’t Ride Now Out On All Streaming Platforms!" [level=4] [ref=e316]
+              - paragraph [ref=e317]: promo
+        - link "BLACK MAN – Official Video | Trey Trizzy 4:24 BLACK MAN – Official Video | Trey Trizzy music video" [ref=e318] [cursor=pointer]:
+          - /url: /watch/0H6AkwagSsc
+          - generic [ref=e319]:
+            - generic [ref=e320]:
+              - img "BLACK MAN – Official Video | Trey Trizzy" [ref=e321]
+              - generic [ref=e322]: 4:24
+              - img [ref=e325]
+            - generic [ref=e327]:
+              - heading "BLACK MAN – Official Video | Trey Trizzy" [level=4] [ref=e328]
+              - paragraph [ref=e329]: music video
+        - link "Can’t Ride – Trey Trizzy (Official Video) 3:20 Can’t Ride – Trey Trizzy (Official Video) music video" [ref=e330] [cursor=pointer]:
+          - /url: /watch/1o8EFYSxjbU
+          - generic [ref=e331]:
+            - generic [ref=e332]:
+              - img "Can’t Ride – Trey Trizzy (Official Video)" [ref=e333]
+              - generic [ref=e334]: 3:20
+              - img [ref=e337]
+            - generic [ref=e339]:
+              - heading "Can’t Ride – Trey Trizzy (Official Video)" [level=4] [ref=e340]
+              - paragraph [ref=e341]: music video
+        - link "Trey Trizzy - All Aboard (Official Music Video) 2:46 Trey Trizzy - All Aboard (Official Music Video) music video" [ref=e342] [cursor=pointer]:
+          - /url: /watch/yMKBDmzL4wo
+          - generic [ref=e343]:
+            - generic [ref=e344]:
+              - img "Trey Trizzy - All Aboard (Official Music Video)" [ref=e345]
+              - generic [ref=e346]: 2:46
+              - img [ref=e349]
+            - generic [ref=e351]:
+              - heading "Trey Trizzy - All Aboard (Official Music Video)" [level=4] [ref=e352]
+              - paragraph [ref=e353]: music video
+        - link "Trey Trizzy - Silence Begins (Official Audio) All Rights Reserved 3:52 Trey Trizzy - Silence Begins (Official Audio) All Rights Reserved visualizer" [ref=e354] [cursor=pointer]:
+          - /url: /watch/uckQEtmVl2k
+          - generic [ref=e355]:
+            - generic [ref=e356]:
+              - img "Trey Trizzy - Silence Begins (Official Audio) All Rights Reserved" [ref=e357]
+              - generic [ref=e358]: 3:52
+              - img [ref=e361]
+            - generic [ref=e363]:
+              - heading "Trey Trizzy - Silence Begins (Official Audio) All Rights Reserved" [level=4] [ref=e364]
+              - paragraph [ref=e365]: visualizer
+    - generic [ref=e367]:
+      - img [ref=e370]
+      - blockquote [ref=e373]: “A voice that cuts through the noise.”
+      - generic [ref=e374]: — Music Publication
+    - generic [ref=e378]:
+      - generic [ref=e379]:
+        - generic [ref=e381]:
+          - paragraph [ref=e382]: Official Channels
+          - heading "Stay Connected" [level=2] [ref=e383]
+        - paragraph [ref=e384]: Official channels, one place. Follow the journey, stay close, and never miss what's next.
+        - link "The story" [ref=e386] [cursor=pointer]:
+          - /url: /about
+          - text: The story
+          - img [ref=e387]
+      - generic [ref=e390]:
+        - link "Instagram @officialtreytrizzy" [ref=e391] [cursor=pointer]:
+          - /url: https://instagram.com/officialtreytrizzy
+          - img [ref=e393]
+          - generic [ref=e395]:
+            - paragraph [ref=e396]: Instagram
+            - paragraph [ref=e397]: "@officialtreytrizzy"
+          - img [ref=e398]
+        - link "TikTok @officialtreytrizzy" [ref=e401] [cursor=pointer]:
+          - /url: https://www.tiktok.com/@officialtreytrizzy
+          - img [ref=e403]
+          - generic [ref=e405]:
+            - paragraph [ref=e406]: TikTok
+            - paragraph [ref=e407]: "@officialtreytrizzy"
+          - img [ref=e408]
+        - link "YouTube @officialtreytrizzy" [ref=e411] [cursor=pointer]:
+          - /url: https://www.youtube.com/@officialtreytrizzy
+          - img [ref=e413]
+          - generic [ref=e415]:
+            - paragraph [ref=e416]: YouTube
+            - paragraph [ref=e417]: "@officialtreytrizzy"
+          - img [ref=e418]
+        - link "Snapchat trey-trizzy" [ref=e421] [cursor=pointer]:
+          - /url: https://www.snapchat.com/add/trey-trizzy
+          - img [ref=e423]
+          - generic [ref=e425]:
+            - paragraph [ref=e426]: Snapchat
+            - paragraph [ref=e427]: trey-trizzy
+          - img [ref=e428]
+        - link "BandLab treytrizzy" [ref=e431] [cursor=pointer]:
+          - /url: https://www.bandlab.com/treytrizzy
+          - img [ref=e433]
+          - generic [ref=e435]:
+            - paragraph [ref=e436]: BandLab
+            - paragraph [ref=e437]: treytrizzy
+          - img [ref=e438]
+        - link "Facebook @officialtreytrizzy" [ref=e441] [cursor=pointer]:
+          - /url: https://www.facebook.com/officialtreytrizzy
+          - img [ref=e443]
+          - generic [ref=e445]:
+            - paragraph [ref=e446]: Facebook
+            - paragraph [ref=e447]: "@officialtreytrizzy"
+          - img [ref=e448]
+    - generic [ref=e452]:
+      - generic [ref=e453]:
+        - generic [ref=e454]:
+          - link "Trey Trizzy" [ref=e455] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=e456]: Memphis artist crafting raw, emotional soundscapes.
+          - link "New | Oh My" [ref=e457] [cursor=pointer]:
+            - /url: /latest
+          - generic [ref=e458]:
+            - paragraph [ref=e459]: Official Channels
+            - generic [ref=e460]:
+              - link "Instagram @officialtreytrizzy" [ref=e461] [cursor=pointer]:
+                - /url: https://instagram.com/officialtreytrizzy
+                - img [ref=e463]
+                - generic [ref=e465]:
+                  - paragraph [ref=e466]: Instagram
+                  - paragraph [ref=e467]: "@officialtreytrizzy"
+                - img [ref=e468]
+              - link "TikTok @officialtreytrizzy" [ref=e471] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@officialtreytrizzy
+                - img [ref=e473]
+                - generic [ref=e475]:
+                  - paragraph [ref=e476]: TikTok
+                  - paragraph [ref=e477]: "@officialtreytrizzy"
+                - img [ref=e478]
+              - link "YouTube @officialtreytrizzy" [ref=e481] [cursor=pointer]:
+                - /url: https://www.youtube.com/@officialtreytrizzy
+                - img [ref=e483]
+                - generic [ref=e485]:
+                  - paragraph [ref=e486]: YouTube
+                  - paragraph [ref=e487]: "@officialtreytrizzy"
+                - img [ref=e488]
+              - link "Snapchat trey-trizzy" [ref=e491] [cursor=pointer]:
+                - /url: https://www.snapchat.com/add/trey-trizzy
+                - img [ref=e493]
+                - generic [ref=e495]:
+                  - paragraph [ref=e496]: Snapchat
+                  - paragraph [ref=e497]: trey-trizzy
+                - img [ref=e498]
+              - link "BandLab treytrizzy" [ref=e501] [cursor=pointer]:
+                - /url: https://www.bandlab.com/treytrizzy
+                - img [ref=e503]
+                - generic [ref=e505]:
+                  - paragraph [ref=e506]: BandLab
+                  - paragraph [ref=e507]: treytrizzy
+                - img [ref=e508]
+              - link "Facebook @officialtreytrizzy" [ref=e511] [cursor=pointer]:
+                - /url: https://www.facebook.com/officialtreytrizzy
+                - img [ref=e513]
+                - generic [ref=e515]:
+                  - paragraph [ref=e516]: Facebook
+                  - paragraph [ref=e517]: "@officialtreytrizzy"
+                - img [ref=e518]
+        - generic [ref=e521]:
+          - heading "Explore" [level=3] [ref=e522]
+          - list [ref=e523]:
+            - listitem [ref=e524]:
+              - link "Latest" [ref=e525] [cursor=pointer]:
+                - /url: /latest
+            - listitem [ref=e526]:
+              - link "Listen" [ref=e527] [cursor=pointer]:
+                - /url: /listen
+            - listitem [ref=e528]:
+              - link "Watch" [ref=e529] [cursor=pointer]:
+                - /url: /watch
+            - listitem [ref=e530]:
+              - link "Read" [ref=e531] [cursor=pointer]:
+                - /url: /read
+            - listitem [ref=e532]:
+              - link "Merch" [ref=e533] [cursor=pointer]:
+                - /url: /merch
+        - generic [ref=e534]:
+          - heading "Connect" [level=3] [ref=e535]
+          - list [ref=e536]:
+            - listitem [ref=e537]:
+              - link "About" [ref=e538] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e539]:
+              - link "Contact" [ref=e540] [cursor=pointer]:
+                - /url: /about#contact
+            - listitem [ref=e541]:
+              - link "Press Kit" [ref=e542] [cursor=pointer]:
+                - /url: /about#press
+            - listitem [ref=e543]:
+              - link "Fan Access" [ref=e544] [cursor=pointer]:
+                - /url: /fan-access
+        - generic [ref=e545]:
+          - heading "Legal" [level=3] [ref=e546]
+          - list [ref=e547]:
+            - listitem [ref=e548]:
+              - link "Privacy" [ref=e549] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=e550]:
+              - link "Terms" [ref=e551] [cursor=pointer]:
+                - /url: /terms
+      - paragraph [ref=e553]: © 2026 Trey Trizzy. Official.
+  - alert [ref=e554]

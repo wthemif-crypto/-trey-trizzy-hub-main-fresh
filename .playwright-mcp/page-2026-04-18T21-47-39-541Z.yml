@@ -1,0 +1,45 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e5]:
+    - img "The Consultation cover art" [ref=e7]
+    - paragraph [ref=e9]: The Consultation-New EP|Midnight April 23
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - generic [ref=e12]: "04"
+        - generic [ref=e13]: D
+      - generic [ref=e14]:
+        - generic [ref=e15]: "07"
+        - generic [ref=e16]: H
+      - generic [ref=e17]:
+        - generic [ref=e18]: "12"
+        - generic [ref=e19]: M
+      - generic [ref=e20]:
+        - generic [ref=e21]: "21"
+        - generic [ref=e22]: S
+    - button "Dismiss banner" [ref=e24]:
+      - img [ref=e25]
+  - main [ref=e28]:
+    - generic [ref=e29]:
+      - img "Admin background" [ref=e31]
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - img [ref=e36]
+          - heading "Admin Portal" [level=1] [ref=e38]
+          - paragraph [ref=e39]: Sign in to manage your artist hub
+        - generic [ref=e40]:
+          - generic [ref=e41]:
+            - generic [ref=e42]:
+              - generic [ref=e43]: Username
+              - textbox "Username" [ref=e44]:
+                - /placeholder: Enter username
+            - generic [ref=e45]:
+              - generic [ref=e46]: Password
+              - generic [ref=e47]:
+                - textbox "Password" [ref=e48]:
+                  - /placeholder: Enter password
+                - button [ref=e49]:
+                  - img [ref=e50]
+            - button "Sign In" [ref=e53]:
+              - text: Sign In
+              - img
+          - paragraph [ref=e54]: This area is restricted to authorized personnel only.
+  - alert [ref=e55]

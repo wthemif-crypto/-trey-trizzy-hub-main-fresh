@@ -10,6 +10,12 @@ export function useAuthStatus() {
   const [authReady, setAuthReady] = useState(false)
 
   useEffect(() => {
+    if (!supabase) {
+      setIsAuthenticated(false)
+      setAuthReady(true)
+      return
+    }
+
     let mounted = true
 
     const syncAuthState = async (accessToken?: string) => {

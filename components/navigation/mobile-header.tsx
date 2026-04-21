@@ -16,9 +16,13 @@ export function MobileHeader() {
   const { authReady, isAuthenticated, supabase } = useAuthStatus()
 
   const handleLogout = async () => {
+    if (!supabase) {
+      router.push('/')
+      return
+    }
+
     await supabase.auth.signOut()
     router.push('/')
-    router.refresh()
   }
 
   if (pathname?.startsWith('/admin')) return null
@@ -115,4 +119,3 @@ export function MobileHeader() {
     </>
   )
 }
-
