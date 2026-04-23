@@ -8,6 +8,12 @@ import {
 } from '@/lib/data'
 import { formatRuntime } from '@/lib/content-metadata'
 import { getOhMyCanonicalFacts, normalizeOhMyRelease } from '@/lib/oh-my'
+import {
+  getNextReleaseSnapshot,
+  getMoreMusicComingAngle,
+  getNextReleaseInfo,
+  getNextReleaseNote,
+} from '@/lib/campaign-timing'
 
 type CampaignLink = {
   platform: string
@@ -65,7 +71,7 @@ export const latestCampaign = {
     { label: 'Video', value: ohMyFacts.videoPublishedLabel },
     { label: 'Genre', value: 'Trap R&B' },
     { label: 'From', value: 'Memphis, TN' },
-    { label: 'Next up', value: 'The Consultation | April 23, 2026' },
+    getNextReleaseSnapshot(),
   ] satisfies CampaignSnapshot[],
   pressAngles: [
     {
@@ -83,11 +89,7 @@ export const latestCampaign = {
       description:
         'The song hits a balance between tension and smooth melody that makes it stick.',
     },
-    {
-      title: 'More music coming',
-      description:
-        '"Oh My" is just the start. The Consultation EP drops April 23, 2026.',
-    },
+    getMoreMusicComingAngle(),
   ] satisfies CampaignAngle[],
   officialLinks: [
     {
@@ -158,11 +160,10 @@ export const latestCampaign = {
   },
   nextRelease: {
     title: PROMO_CONFIG.title,
-    type: PROMO_CONFIG.type,
-    releaseDate: 'April 23, 2026',
+    type: getNextReleaseInfo().type,
+    releaseDate: getNextReleaseInfo().releaseDate,
     image: THE_CONSULTATION.coverImage,
-    description:
-      `"Oh My" is just the beginning. ${THE_CONSULTATION.title} EP drops April 23.`,
+    description: getNextReleaseNote(),
   },
   contact: {
     email: 'contact@treytrizzy.com',

@@ -114,8 +114,8 @@ export default function RootLayout({
             {/* Mobile Header */}
             <MobileHeader />
             
-            {/* Main Content - extra top padding for promo banner */}
-            <main className="app-main-shell pt-24 pb-32 md:pt-10 md:pb-24">
+            {/* Main Content - padding comes from the measured mobile shell */}
+            <main className="app-main-shell">
               {children}
             </main>
             

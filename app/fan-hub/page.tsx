@@ -1,23 +1,21 @@
+
 import Image from 'next/image'
 import Link from 'next/link'
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import {
   ArrowRight,
   BookOpen,
-  Clock,
-  FileText,
   Headphones,
   Lock,
-  Play,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Video,
   type LucideIcon,
 } from 'lucide-react'
 import { Footer } from '@/components/layout/footer'
 import { Button } from '@/components/ui/button'
+import { FanHubEntryOverlay } from '@/components/fan-hub/fan-hub-entry-overlay'
 import { ProfileManager } from '@/components/fan-hub/profile-manager'
 import {
   posts,
@@ -30,6 +28,8 @@ import {
   leaveMeBeExclusiveHref,
   leaveMeBeExclusiveRelease,
 } from '@/lib/fan-exclusives'
+import { getFanHubGreeting } from '@/lib/get-consultation-greeting'
+import { getDisplayName, type UserProfile } from '@/lib/get-display-name'
 import { siteImages } from '@/lib/site-images'
 import { createClient } from '@/lib/supabase/server'
 import { cn } from '@/lib/utils'
@@ -54,6 +54,33 @@ const merchLifestyleImages = [
     alt: 'Trey Trizzy fashion - performance style',
   },
 ]
+
+const vibeToneMap: Record<
+  string,
+  { badge: string; chip: string; orb: string; firstMoveShell: string }
+> = {
+  'late-night-cinematic': {
+    badge: 'border-violet-400/30 bg-violet-500/12 text-violet-200',
+    chip: 'border-violet-400/20 bg-violet-500/10 text-violet-200',
+    orb: 'bg-violet-500/16',
+    firstMoveShell:
+      'border-violet-400/20 bg-[linear-gradient(180deg,rgba(109,40,217,0.18),rgba(12,12,18,0.96))]',
+  },
+  'first-listen-energy': {
+    badge: 'border-cyan-400/30 bg-cyan-500/12 text-cyan-200',
+    chip: 'border-cyan-400/20 bg-cyan-500/10 text-cyan-200',
+    orb: 'bg-cyan-500/16',
+    firstMoveShell:
+      'border-cyan-400/20 bg-[linear-gradient(180deg,rgba(6,182,212,0.18),rgba(12,12,18,0.96))]',
+  },
+  'artist-world-access': {
+    badge: 'border-amber-400/30 bg-amber-500/12 text-amber-100',
+    chip: 'border-amber-400/20 bg-amber-500/10 text-amber-100',
+    orb: 'bg-amber-500/16',
+    firstMoveShell:
+      'border-amber-400/20 bg-[linear-gradient(180deg,rgba(245,158,11,0.18),rgba(12,12,18,0.96))]',
+  },
+}
 
 type FeatureCardProps = {
   href: string
@@ -169,7 +196,7 @@ function ActionCard({
   )
 }
 
-function FanHubQuickNav() {
+function FanHubQuickNav({ className }: { className?: string }) {
   const navItems = [
     {
       href: '/fan-hub/vault',
@@ -194,22 +221,35 @@ function FanHubQuickNav() {
   ]
 
   return (
-    <div className="mt-10 grid gap-4 sm:grid-cols-2">
+    <div
+      className={cn(
+        'mt-10 grid gap-3 sm:grid-cols-2 sm:mt-12 sm:gap-4',
+        className,
+      )}
+    >
       {navItems.map((item) => (
         <Link
           key={item.href}
           href={item.href}
-          className="rounded-[1.75rem] border border-border/20 bg-background/75 px-5 py-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:bg-accent/10"
+          className="rounded-[1.4rem] border border-border/20 bg-background/75 px-4 py-4.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:bg-accent/10 sm:rounded-[1.75rem] sm:px-5 sm:py-6"
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent/80">{item.title}</p>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground/85">{item.description}</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-accent/80 sm:text-sm sm:tracking-[0.2em]">
+            {item.title}
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground/85">
+            {item.description}
+          </p>
         </Link>
       ))}
     </div>
   )
 }
 
-export default async function FanHubPage() {
+export default async function FanHubPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ entry?: string | string[] }>
+}) {
   const supabase = await createClient()
   const {
     data: { user },
@@ -221,24 +261,63 @@ export default async function FanHubPage() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('username, display_name, avatar_url')
+    .select('username, display_name, full_name, avatar_url')
     .eq('id', user.id)
     .maybeSingle()
 
-  const fullName =
-    typeof user.user_metadata?.full_name === 'string'
-      ? user.user_metadata.full_name.trim()
-      : ''
+  const userProfile: UserProfile = {
+    user,
+    profile: profile
+      ? {
+          username: profile.username,
+          display_name: profile.display_name,
+          full_name: profile.full_name,
+        }
+      : null,
+  }
 
-  const displayName =
-    profile?.display_name?.trim() ||
-    fullName ||
-    user.email?.split('@')[0] ||
-    'Fan'
+  const displayName = getDisplayName(userProfile)
+  const fanHubGreeting = getFanHubGreeting(userProfile)
+  const overlayDisplayName = displayName ?? 'Fan'
+
   const username =
     profile?.username?.trim() ||
     user.email?.split('@')[0]?.toLowerCase().replace(/[^a-z0-9._-]+/g, '-') ||
     'fan'
+
+  const onboardingVibe =
+    typeof user.user_metadata?.onboarding_vibe === 'string'
+      ? user.user_metadata.onboarding_vibe
+      : ''
+  const onboardingPriority =
+    typeof user.user_metadata?.onboarding_priority === 'string'
+      ? user.user_metadata.onboarding_priority
+      : ''
+  const onboardingConnection =
+    typeof user.user_metadata?.onboarding_connection === 'string'
+      ? user.user_metadata.onboarding_connection
+      : ''
+  const onboardingInterests = Array.isArray(
+    user.user_metadata?.onboarding_interests,
+  )
+    ? user.user_metadata.onboarding_interests.filter(
+        (item): item is string => typeof item === 'string',
+      )
+    : []
+
+  const resolvedSearchParams = searchParams ? await searchParams : undefined
+  const entryParam = Array.isArray(resolvedSearchParams?.entry)
+    ? resolvedSearchParams.entry[0]
+    : resolvedSearchParams?.entry
+
+  const vibeTone =
+    vibeToneMap[onboardingVibe] ?? {
+      badge: 'border-accent/30 bg-accent/10 text-accent/90',
+      chip: 'border-accent/20 bg-accent/10 text-accent/90',
+      orb: 'bg-accent/10',
+      firstMoveShell:
+        'border-accent/20 bg-[linear-gradient(180deg,rgba(132,92,255,0.18),rgba(12,12,18,0.96))]',
+    }
 
   const memberSince = user.created_at
     ? new Date(user.created_at).toLocaleDateString('en-US', {
@@ -247,17 +326,18 @@ export default async function FanHubPage() {
       })
     : null
 
-  const featuredRelease = releases.find((release) => release.id === '3') ?? releases[0]
+  const featuredRelease =
+    releases.find((release) => release.id === '3') ?? releases[0]
   const featuredReleaseArt =
     RELEASE_COVER_ART[featuredRelease.id] ??
     featuredRelease.coverArtUrl ??
     siteImages.releases
 
   const vaultExclusiveArt =
-    leaveMeBeExclusiveRelease.coverArtUrl ??
-    siteImages.releases
+    leaveMeBeExclusiveRelease.coverArtUrl ?? siteImages.releases
 
-  const visualWorldVideo = videos.find((video) => video.id === '3') ?? videos[0]
+  const visualWorldVideo =
+    videos.find((video) => video.id === '3') ?? videos[0]
   const visualWorldThumb =
     VIDEO_DATA[visualWorldVideo.id]?.thumbnail ??
     visualWorldVideo.thumbnailUrl ??
@@ -268,7 +348,9 @@ export default async function FanHubPage() {
     VIDEO_DATA[featuredVideo.id]?.thumbnail ??
     featuredVideo.thumbnailUrl ??
     siteImages.heroDesktop
-  const vaultRelease = releases.find((release) => release.id === '4') ?? releases[0]
+
+  const vaultRelease =
+    releases.find((release) => release.id === '4') ?? releases[0]
   const vaultReleaseArt =
     RELEASE_COVER_ART[vaultRelease.id] ??
     vaultRelease.coverArtUrl ??
@@ -277,13 +359,109 @@ export default async function FanHubPage() {
   const privateNotesPost =
     posts.find((post) => post.slug === 'making-of-box') ?? posts[0]
   const rootsPost =
-    posts.find((post) => post.slug === 'behind-grandmas') ?? posts[1] ?? posts[0]
+    posts.find((post) => post.slug === 'behind-grandmas') ??
+    posts[1] ??
+    posts[0]
   const pressPost = posts.find((post) => post.isFeatured) ?? posts[0]
   const merchSpotlight = merchLifestyleImages[2]
 
+  const secondaryHeroCta =
+    fanHubGreeting.variant === 'returning'
+      ? {
+          href: '/the-consultation/album-book',
+          label: fanHubGreeting.secondaryCtaLabel,
+        }
+      : {
+          href: '/the-consultation/lookbook',
+          label: fanHubGreeting.secondaryCtaLabel,
+        }
+
+  const firstMove =
+    onboardingPriority === 'Hear new music first'
+      ? {
+          label: fanHubGreeting.primaryCtaLabel,
+          href: `/listen/${featuredRelease.id}`,
+          eyebrow: 'First move',
+          title: 'Press play before the public catches up.',
+          description:
+            'Start with the record that belongs at the center of your access experience right now.',
+        }
+      : onboardingPriority === 'Get the private drops'
+        ? {
+            label: 'Open the Vault',
+            href: '/fan-hub/vault',
+            eyebrow: 'First move',
+            title: 'Go straight to what stays private.',
+            description:
+              'Your lane is leaning into exclusive cuts, download moments, and members-only access first.',
+          }
+        : onboardingPriority === 'Stay close to the rollout story'
+          ? {
+              label: 'Read the note',
+              href: `/read/${privateNotesPost.slug}`,
+              eyebrow: 'First move',
+              title: 'Start with the story behind the move.',
+              description:
+                'The context, notes, and emotion behind the rollout are where your access should begin.',
+            }
+          : onboardingPriority === 'Watch visuals and artist moments'
+            ? {
+                label: `Watch ${featuredVideo.title}`,
+                href: `/watch/${featuredVideo.id}`,
+                eyebrow: 'First move',
+                title: 'Enter through the visual world.',
+                description:
+                  'Your space is tuned toward artist presence, imagery, and the moments that give the records atmosphere.',
+              }
+            : {
+                label: fanHubGreeting.primaryCtaLabel,
+                href: `/listen/${featuredRelease.id}`,
+                eyebrow: 'First move',
+                title: 'Start where the music opens the door.',
+                description:
+                  'Let the first step inside your lane feel immediate, personal, and tied to the current Trey Trizzy moment.',
+              }
+
+  const preferenceChips =
+    onboardingVibe || onboardingConnection || onboardingInterests.length > 0 ? (
+      <div className="grid max-w-lg grid-cols-1 gap-2.5 min-[390px]:grid-cols-2 sm:flex sm:max-w-xl sm:flex-wrap sm:gap-3">
+        {onboardingVibe ? (
+          <span
+            className={cn(
+              'flex min-h-[3rem] items-center justify-center rounded-full border px-4 py-3 text-center text-[11px] font-semibold uppercase leading-tight tracking-[0.17em] sm:min-h-0 sm:w-auto sm:justify-start sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.2em]',
+              vibeTone.chip,
+            )}
+          >
+            {onboardingVibe.replace(/-/g, ' ')}
+          </span>
+        ) : null}
+        {onboardingConnection ? (
+          <span className="flex min-h-[3rem] items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-4 py-3 text-center text-[11px] font-semibold uppercase leading-tight tracking-[0.17em] text-foreground/85 sm:min-h-0 sm:w-auto sm:justify-start sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.2em]">
+            {onboardingConnection}
+          </span>
+        ) : null}
+        {onboardingInterests.slice(0, 2).map((interest) => (
+          <span
+            key={interest}
+            className="flex min-h-[3rem] items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-4 py-3 text-center text-[11px] font-semibold uppercase leading-tight tracking-[0.17em] text-muted-foreground sm:min-h-0 sm:w-auto sm:justify-start sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.2em]"
+          >
+            {interest}
+          </span>
+        ))}
+      </div>
+    ) : null
+
   return (
     <>
-      <section className="relative min-h-[90dvh] overflow-hidden md:min-h-[100dvh]">
+      <FanHubEntryOverlay
+        displayName={overlayDisplayName}
+        firstMoveLabel={firstMove.label}
+        vibeToneClass={
+          entryParam === 'onboarding' ? vibeTone.firstMoveShell : ''
+        }
+      />
+
+      <section className="fan-hub-hero-shell relative overflow-hidden md:min-h-[100dvh]">
         <div className="absolute inset-0">
           <div className="absolute inset-0 hidden md:block">
             <Image
@@ -321,43 +499,48 @@ export default async function FanHubPage() {
 
           <div className="absolute inset-0 bg-gradient-to-b from-background/75 via-background/55 to-background" />
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-background/25" />
-          <div className="absolute left-1/2 top-10 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[150px]" />
+          <div
+            className={cn(
+              'absolute left-1/2 top-10 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full blur-[150px]',
+              vibeTone.orb,
+            )}
+          />
           <div className="absolute -left-20 bottom-20 h-72 w-72 rounded-full bg-secondary/50 blur-[130px]" />
         </div>
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] pt-28 sm:px-6 sm:pt-32 md:pb-32 md:pt-40">
-          <div className="grid min-w-0 gap-8 xl:grid-cols-[1.02fr_0.98fr] xl:items-end xl:gap-10">
+        <div className="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-6 sm:px-6 sm:pb-24 sm:pt-10 md:pb-32 md:pt-40">
+          <div className="grid min-w-0 gap-12 xl:grid-cols-[1.02fr_0.98fr] xl:items-end xl:gap-10">
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-accent/90">
+              <span
+                className={cn(
+                  'inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-[0.24em]',
+                  vibeTone.badge,
+                )}
+              >
                 <Lock className="h-3.5 w-3.5" />
-                Members Only
+                {fanHubGreeting.eyebrow}
               </span>
 
-              <p className="mt-8 text-sm font-semibold uppercase tracking-[0.24em] text-muted-foreground/70">
-                Welcome back, {displayName}
-              </p>
-
-              <h1 className="mt-5 max-w-4xl font-serif text-4xl font-bold italic leading-[0.96] text-balance sm:text-5xl md:text-7xl xl:text-[5.75rem]">
-                Your exclusive content is here.
+              <h1 className="mt-7 max-w-4xl font-serif text-[3.2rem] font-bold italic leading-[0.94] text-balance sm:mt-8 sm:text-5xl md:text-7xl xl:text-[5.75rem]">
+                {fanHubGreeting.heading}
               </h1>
 
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground/80 md:text-xl">
-                As a Fan Access member, you get early music, exclusive tracks, 
-                and content you will not find anywhere else.
+              <p className="mt-5 max-w-2xl text-[1.01rem] leading-[1.72] text-muted-foreground/80 sm:mt-7 sm:text-lg sm:leading-relaxed md:text-xl">
+                {fanHubGreeting.subtext}
               </p>
 
-              <p className="mt-6 max-w-2xl font-serif text-2xl italic leading-relaxed text-foreground/90 text-balance">
+              <p className="mt-5 max-w-2xl font-serif text-[1.72rem] italic leading-[1.12] text-foreground/90 text-balance sm:mt-6 sm:text-2xl">
                 New music. Before anyone else.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:gap-4 sm:flex-row">
+              <div className="mt-7 flex max-w-xl flex-col gap-2.5 sm:mt-10 sm:flex-row sm:gap-4">
                 <Button
                   asChild
                   size="lg"
-                  className="h-14 rounded-full bg-foreground px-8 text-base font-semibold text-background transition-all duration-300 hover:scale-[1.02] hover:shadow-lg-dark active:scale-[0.98]"
+                  className="h-15 w-full justify-center rounded-full bg-foreground px-6 text-base font-semibold text-background shadow-[0_18px_40px_rgba(12,12,18,0.36)] transition-all duration-300 hover:scale-[1.02] hover:shadow-lg-dark active:scale-[0.98] sm:w-auto sm:px-8"
                 >
                   <Link href={`/listen/${featuredRelease.id}`}>
-                    Start with {featuredRelease.title}
+                    {fanHubGreeting.primaryCtaLabel}
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
@@ -366,20 +549,56 @@ export default async function FanHubPage() {
                   asChild
                   variant="outline"
                   size="lg"
-                  className="h-14 rounded-full border-accent/40 bg-accent/5 px-8 text-base font-semibold transition-all duration-300 hover:bg-accent/10 hover:shadow-md-dark"
+                  className="h-10 w-full justify-center self-start rounded-full border-accent/25 bg-accent/5 px-4 text-sm font-medium transition-all duration-300 hover:bg-accent/10 hover:shadow-md-dark sm:h-15 sm:w-auto sm:px-8 sm:text-base sm:font-semibold"
                 >
-                  <Link href={`/watch/${featuredVideo.id}`}>Watch {featuredVideo.title}</Link>
+                  <Link href={secondaryHeroCta.href}>
+                    {secondaryHeroCta.label}
+                  </Link>
                 </Button>
               </div>
 
-              <FanHubQuickNav />
+              <FanHubQuickNav className="mt-8 md:hidden" />
 
-              <p className="mt-6 text-sm uppercase tracking-[0.22em] text-muted-foreground/60">
-                Member benefits | Early access | Exclusive content
+              <div className="mt-6 sm:mt-8">{preferenceChips}</div>
+
+              <div
+                className={cn(
+                  'mt-10 hidden max-w-2xl rounded-[1.5rem] border p-5 shadow-xl-dark sm:mt-10 sm:block sm:rounded-[1.6rem] sm:p-5',
+                  vibeTone.firstMoveShell,
+                )}
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent/80">
+                  {firstMove.eyebrow}
+                </p>
+                <h2 className="mt-3 font-serif text-[1.65rem] font-bold italic leading-tight text-foreground sm:text-[1.9rem] md:text-3xl">
+                  {firstMove.title}
+                </h2>
+                <p className="mt-4 text-sm leading-6 text-muted-foreground/82">
+                  {firstMove.description}
+                </p>
+                <div className="mt-6">
+                  <Button
+                    asChild
+                    size="lg"
+                    className="h-12 w-full rounded-full bg-foreground px-6 text-sm font-semibold text-background transition-all duration-300 hover:scale-[1.02] hover:bg-foreground/90 sm:w-auto"
+                  >
+                    <Link href={firstMove.href}>
+                      {firstMove.label}
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+
+              <FanHubQuickNav className="hidden md:grid" />
+
+              <p className="mt-7 hidden text-sm uppercase tracking-[0.2em] text-muted-foreground/60 sm:mt-6 sm:block sm:tracking-[0.22em]">
+                {onboardingPriority || 'Member benefits'} |{' '}
+                {onboardingConnection || 'Personal access'} | Exclusive content
               </p>
             </div>
 
-              <div className="grid gap-6 min-w-0 sm:grid-cols-2">
+            <div className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-6">
               <Link
                 href={`/read/${privateNotesPost.slug}`}
                 className="group relative overflow-hidden rounded-[2rem] border border-border/20 bg-background/65 shadow-xl-dark sm:col-span-2"
@@ -396,7 +615,7 @@ export default async function FanHubPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-background/5" />
                 </div>
 
-                <div className="relative flex min-h-[20rem] flex-col justify-end p-6 md:min-h-[24rem] md:p-8">
+                <div className="relative flex min-h-[18rem] flex-col justify-end p-5 sm:min-h-[20rem] sm:p-6 md:min-h-[24rem] md:p-8">
                   <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent/80">
                     Private Notes
                   </p>
@@ -425,7 +644,7 @@ export default async function FanHubPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
                 </div>
 
-                <div className="relative flex min-h-[16rem] flex-col justify-end p-5">
+                <div className="relative flex min-h-[15rem] flex-col justify-end p-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent/80">
                     Vault first listen
                   </p>
@@ -433,7 +652,8 @@ export default async function FanHubPage() {
                     {leaveMeBeExclusiveRelease.title}
                   </h3>
                   <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground/80">
-                    A members-only cut that did not make the album, but still needed a room of its own.
+                    A members-only cut that did not make the album, but still
+                    needed a room of its own.
                   </p>
                 </div>
               </Link>
@@ -453,7 +673,7 @@ export default async function FanHubPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
                 </div>
 
-                <div className="relative flex min-h-[16rem] flex-col justify-end p-5">
+                <div className="relative flex min-h-[15rem] flex-col justify-end p-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent/80">
                     Visual World
                   </p>
@@ -478,7 +698,7 @@ export default async function FanHubPage() {
                 You&apos;re in.
               </h2>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground/80 md:text-lg">
-                Your Fan Access membership is active. You have access to 
+                Your Fan Access membership is active. You have access to
                 exclusive tracks, early releases, and member-only content.
               </p>
 
@@ -487,7 +707,7 @@ export default async function FanHubPage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground/70">
                     Email
                   </p>
-                  <p className="mt-3 text-sm font-medium leading-relaxed text-foreground break-all">
+                  <p className="mt-3 break-all text-sm font-medium leading-relaxed text-foreground">
                     {user.email}
                   </p>
                 </div>
@@ -542,17 +762,18 @@ export default async function FanHubPage() {
                 Your Profile
               </p>
               <h2 className="font-serif text-3xl font-bold italic leading-tight text-balance sm:text-4xl">
-                Create the profile fans will recognize.
+                Make Fan Hub feel like it knows you.
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground/80">
-                Set the name, handle, and avatar that appear with your community activity across Fan Access and Fan Hub.
+                Shape the identity that follows you through comments, exclusives,
+                and every members-only corner of Trey&apos;s world.
               </p>
             </div>
 
             <div className="mt-8">
               <ProfileManager
                 initialEmail={user.email || ''}
-                initialDisplayName={displayName}
+                initialDisplayName={displayName ?? ''}
                 initialUsername={username}
                 initialAvatarUrl={profile?.avatar_url ?? null}
               />
@@ -585,7 +806,7 @@ export default async function FanHubPage() {
                   Exclusive downloads.
                 </h2>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground/85">
-                  Tracks, writing, and visuals that are only available to members. 
+                  Tracks, writing, and visuals that are only available to members.
                   Download them here.
                 </p>
                 <p className="mt-5 max-w-xl font-serif text-2xl italic leading-relaxed text-foreground/90 text-balance">
@@ -617,7 +838,7 @@ export default async function FanHubPage() {
                 </div>
               </div>
 
-              <div className="grid gap-5 min-w-0 sm:grid-cols-2">
+              <div className="grid min-w-0 gap-5 sm:grid-cols-2">
                 <div className="group relative overflow-hidden rounded-[1.75rem] border border-border/20 bg-background/70 shadow-lg-dark sm:col-span-2">
                   <div className="absolute inset-0">
                     <Image
@@ -708,7 +929,10 @@ export default async function FanHubPage() {
               href={leaveMeBeExclusiveHref}
               eyebrow="Vault exclusive"
               title={leaveMeBeExclusiveRelease.title}
-              description={leaveMeBeExclusiveRelease.description ?? 'A members-only record that stays private before the album arrives.'}
+              description={
+                leaveMeBeExclusiveRelease.description ??
+                'A members-only record that stays private before the album arrives.'
+              }
               imageSrc={vaultExclusiveArt}
               imageAlt={`${leaveMeBeExclusiveRelease.title} artwork`}
               className="xl:col-span-4"
@@ -719,7 +943,10 @@ export default async function FanHubPage() {
               href={`/watch/${visualWorldVideo.id}`}
               eyebrow="Visual World"
               title={visualWorldVideo.title}
-              description={visualWorldVideo.description ?? 'A visual entrance into the darker, more cinematic side of the artist world.'}
+              description={
+                visualWorldVideo.description ??
+                'A visual entrance into the darker, more cinematic side of the artist world.'
+              }
               imageSrc={visualWorldThumb}
               imageAlt={visualWorldVideo.title}
               className="xl:col-span-8"
@@ -772,7 +999,7 @@ export default async function FanHubPage() {
                 Early music. Exclusive content. Real access.
               </h2>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground/80">
-                Fan Hub is where you get tracks before they go public, exclusive 
+                Fan Hub is where you get tracks before they go public, exclusive
                 photos, and the stories behind the music.
               </p>
               <p className="mt-6 max-w-2xl font-serif text-2xl italic leading-relaxed text-foreground/90 text-balance">
@@ -827,15 +1054,15 @@ export default async function FanHubPage() {
       <section className="px-4 py-16 sm:px-6 sm:py-20 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent/80">
-                Explore
-              </p>
-              <h2 className="mt-5 font-serif text-3xl font-bold italic leading-tight text-balance sm:text-4xl md:text-5xl">
-                More to check out.
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground/80">
-                Listen to music, watch videos, read stories, or shop merch.
-              </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent/80">
+              Explore
+            </p>
+            <h2 className="mt-5 font-serif text-3xl font-bold italic leading-tight text-balance sm:text-4xl md:text-5xl">
+              More to check out.
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground/80">
+              Listen to music, watch videos, read stories, or shop merch.
+            </p>
           </div>
 
           <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -902,7 +1129,7 @@ export default async function FanHubPage() {
                   More music is coming.
                 </h2>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground/80">
-                  As a Fan Access member, you will be first to hear new releases 
+                  As a Fan Access member, you will be first to hear new releases
                   and get exclusive content.
                 </p>
 

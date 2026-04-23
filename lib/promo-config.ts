@@ -4,7 +4,10 @@
  * This file centralizes all promotional content for easy management.
  * To disable promotions, set PROMO_ENABLED to false.
  * 
- * After the release date (April 23), this can be safely removed along with:
+ * Messaging automatically switches between pre-release (countdown) and post-release
+ * (now available) messaging based on the current date. No manual updates needed.
+ * 
+ * After the campaign ends, this can be safely removed along with:
  * - components/promo/promo-banner.tsx
  * - components/promo/promo-modal.tsx
  * - components/promo/promo-callout.tsx
@@ -12,6 +15,9 @@
  */
 
 import { THE_CONSULTATION } from '@/lib/official-links'
+import { getPromoMessaging, isPreRelease, getReleaseDateISO } from '@/lib/campaign-timing'
+
+const promoMessaging = getPromoMessaging()
 
 export const PROMO_ENABLED = true
 
@@ -22,25 +28,26 @@ export const PROMO_CONFIG = {
   type: 'EP',
   releaseDate: 'April 23',
   releaseDateFull: new Date('2026-04-23T00:00:00-05:00'),
-  countdownTarget: '2026-04-23T00:00:00-05:00',
+  countdownTarget: '2026-04-23T05:00:00Z', // Midnight CT in UTC
   
   // Cover Art
   coverImage: THE_CONSULTATION.coverImage,
   
-  // Copy
-  tagline: 'New EP',
-  bannerText: 'The Consultation — New EP drops April 23',
-  modalHeadline: 'New EP Coming',
-  modalSubtext: 'The Consultation drops April 23.',
+  // Copy (date-aware)
+  tagline: isPreRelease() ? 'New EP' : 'New EP Available',
+  bannerText: promoMessaging.bannerText,
+  modalHeadline: promoMessaging.modalHeadline,
+  modalSubtext: promoMessaging.modalSubtext,
   
   // CTA (set to null if no destination yet)
-  ctaText: 'Coming April 23',
+  ctaText: promoMessaging.ctaText,
   ctaUrl: null as string | null, // Set to pre-save URL when available
   
-  // Behavior
+  // Behavior (countdown only shows before release)
   showBanner: true,
   showModal: true,
   showCallouts: true,
+  showCountdown: promoMessaging.showCountdown, // Automatically hidden after release
   modalDelayMs: 3000, // 3 second delay before showing modal
   dismissKey: 'trey-trizzy-consultation-promo-dismissed',
 }

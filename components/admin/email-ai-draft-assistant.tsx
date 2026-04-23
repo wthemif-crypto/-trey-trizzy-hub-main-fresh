@@ -131,7 +131,7 @@ export function EmailAiDraftAssistant({ onApplyDraft }: EmailAiDraftAssistantPro
 
   return (
     <>
-      <Card className="relative block w-full max-w-full overflow-visible border-2 border-accent/60 bg-gradient-to-br from-accent/20 via-accent/8 to-secondary/50 shadow-[0_0_0_1px_hsl(var(--accent)/0.25),0_0_40px_hsl(var(--accent)/0.15),0_20px_60px_rgba(0,0,0,0.28)]">
+      <Card className="relative block w-full min-w-0 max-w-full overflow-hidden border-2 border-accent/60 bg-gradient-to-br from-accent/20 via-accent/8 to-secondary/50 shadow-[0_0_0_1px_hsl(var(--accent)/0.25),0_0_40px_hsl(var(--accent)/0.15),0_20px_60px_rgba(0,0,0,0.28)]">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/90 to-transparent" />
         <CardHeader className="pb-4 sm:pb-5">
           <div className="mb-3 inline-flex max-w-full items-center gap-2 rounded-full border border-accent/50 bg-accent/18 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-accent shadow-[0_4px_16px_hsl(var(--accent)/0.12)] sm:w-fit sm:gap-2.5 sm:px-4 sm:tracking-[0.3em]">
@@ -166,7 +166,7 @@ export function EmailAiDraftAssistant({ onApplyDraft }: EmailAiDraftAssistantPro
         </CardHeader>
 
         {isOpen && (
-          <CardContent className="block space-y-5 overflow-x-hidden border-t border-accent/25 pt-5 sm:space-y-6 sm:pt-6">
+          <CardContent className="block min-w-0 max-w-full space-y-5 overflow-x-hidden border-t border-accent/25 pt-5 sm:space-y-6 sm:pt-6">
             {/* Main Description */}
             <div className="space-y-3 rounded-2xl border-2 border-accent/35 bg-gradient-to-br from-background/95 to-secondary/40 p-4 shadow-[inset_0_1px_2px_rgba(255,255,255,0.05),0_4px_12px_hsl(var(--accent)/0.08)] sm:p-5">
               <Label htmlFor="ai-description" className="text-sm font-bold text-foreground">
@@ -189,7 +189,7 @@ export function EmailAiDraftAssistant({ onApplyDraft }: EmailAiDraftAssistantPro
             </div>
 
             {/* Optional Metadata Fields */}
-            <div className="grid gap-3 rounded-2xl border border-accent/20 bg-secondary/30 p-4 md:grid-cols-2 sm:p-5">
+            <div className="grid min-w-0 gap-3 rounded-2xl border border-accent/20 bg-secondary/30 p-4 md:grid-cols-2 sm:p-5 [&>*]:min-w-0">
               <div className="space-y-1.5 md:col-span-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground/90">Optional Metadata</p>
               </div>
@@ -203,7 +203,7 @@ export function EmailAiDraftAssistant({ onApplyDraft }: EmailAiDraftAssistantPro
                   value={releaseTitle}
                   onChange={(e) => setReleaseTitle(e.target.value)}
                   placeholder="e.g., Grandma's"
-                  className="text-sm border-accent/20 focus-visible:border-accent/50 focus-visible:ring-accent/30"
+                  className="w-full min-w-0 max-w-full text-sm border-accent/20 focus-visible:border-accent/50 focus-visible:ring-accent/30"
                 />
               </div>
 
@@ -217,7 +217,7 @@ export function EmailAiDraftAssistant({ onApplyDraft }: EmailAiDraftAssistantPro
                     setReleaseType(value as 'single' | 'album' | 'update' | 'reminder' | 'announcement' | '')
                   }
                 >
-                  <SelectTrigger id="release-type" className="text-sm border-accent/20 focus-visible:border-accent/50">
+                  <SelectTrigger id="release-type" className="w-full min-w-0 max-w-full text-sm border-accent/20 focus-visible:border-accent/50">
                     <SelectValue placeholder="Choose type..." />
                   </SelectTrigger>
                   <SelectContent>
@@ -239,7 +239,7 @@ export function EmailAiDraftAssistant({ onApplyDraft }: EmailAiDraftAssistantPro
                   value={releaseDate}
                   onChange={(e) => setReleaseDate(e.target.value)}
                   placeholder="e.g., Friday, April 25"
-                  className="text-sm border-accent/20 focus-visible:border-accent/50 focus-visible:ring-accent/30"
+                  className="w-full min-w-0 max-w-full text-sm border-accent/20 focus-visible:border-accent/50 focus-visible:ring-accent/30"
                 />
               </div>
 
@@ -251,7 +251,7 @@ export function EmailAiDraftAssistant({ onApplyDraft }: EmailAiDraftAssistantPro
                   value={tone}
                   onValueChange={(value) => setTone(value as 'luxury' | 'personal' | 'direct' | 'hype' | '')}
                 >
-                  <SelectTrigger id="tone" className="text-sm border-accent/20 focus-visible:border-accent/50">
+                  <SelectTrigger id="tone" className="w-full min-w-0 max-w-full text-sm border-accent/20 focus-visible:border-accent/50">
                     <SelectValue placeholder="Choose tone..." />
                   </SelectTrigger>
                   <SelectContent>
@@ -272,7 +272,7 @@ export function EmailAiDraftAssistant({ onApplyDraft }: EmailAiDraftAssistantPro
                   value={ctaLabel}
                   onChange={(e) => setCtaLabel(e.target.value)}
                   placeholder="e.g., Stream Now"
-                  className="text-sm border-accent/20 focus-visible:border-accent/50 focus-visible:ring-accent/30"
+                  className="w-full min-w-0 max-w-full text-sm border-accent/20 focus-visible:border-accent/50 focus-visible:ring-accent/30"
                 />
               </div>
 
@@ -286,7 +286,7 @@ export function EmailAiDraftAssistant({ onApplyDraft }: EmailAiDraftAssistantPro
                   value={ctaUrl}
                   onChange={(e) => setCtaUrl(e.target.value)}
                   placeholder="https://..."
-                  className="text-sm border-accent/20 focus-visible:border-accent/50 focus-visible:ring-accent/30"
+                  className="w-full min-w-0 max-w-full text-sm border-accent/20 focus-visible:border-accent/50 focus-visible:ring-accent/30"
                 />
               </div>
             </div>
@@ -317,7 +317,7 @@ export function EmailAiDraftAssistant({ onApplyDraft }: EmailAiDraftAssistantPro
       {/* Generated Draft Preview Dialog */}
       {showPreview && generatedDraft && (
         <AlertDialog open={showPreview} onOpenChange={setShowPreview}>
-          <AlertDialogContent className="max-h-[90vh] overflow-y-auto border-2 border-accent/40 bg-gradient-to-br from-background via-background to-accent/8 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:p-6">
+          <AlertDialogContent className="max-h-[90vh] w-[calc(100vw-1.5rem)] max-w-[calc(100vw-1.5rem)] overflow-y-auto overflow-x-hidden border-2 border-accent/40 bg-gradient-to-br from-background via-background to-accent/8 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:w-full sm:max-w-lg sm:p-6">
             <AlertDialogHeader className="space-y-4">
               <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-accent shadow-[0_4px_12px_hsl(var(--accent)/0.12)] sm:w-fit sm:gap-2.5 sm:px-4 sm:tracking-[0.3em]">
                 <Sparkles className="h-4 w-4" />
@@ -378,7 +378,7 @@ export function EmailAiDraftAssistant({ onApplyDraft }: EmailAiDraftAssistantPro
                 </div>
               </div>
 
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid min-w-0 gap-4 md:grid-cols-2">
                 <div className="space-y-3 rounded-2xl border-2 border-border/40 bg-gradient-to-br from-background/95 to-secondary/30 p-4 shadow-[inset_0_1px_2px_rgba(255,255,255,0.05)] sm:p-5">
                   <Label className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">CTA Label</Label>
                   <Badge variant="outline" className="w-fit border-accent/40 bg-accent/10 text-accent font-semibold">

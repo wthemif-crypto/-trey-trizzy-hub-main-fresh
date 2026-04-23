@@ -1,210 +1,269 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { Heart, Trash2, Clock, Loader2, RefreshCw, Star } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { createClient, hasPublicSupabaseEnv } from "@/lib/supabase/client"
+import { useEffect, useState } from "react"
+import { Clock, Heart, Loader2, MailWarning, RefreshCw, Star, Trash2 } from "lucide-react"
 import { formatDistanceToNow } from "date-fns"
+import { Button } from "@/components/ui/button"
 
-interface FanMail {
+interface FanMailMessage {
   id: string
-  user_id: string
+  user_id: string | null
   subject: string
   message: string
   is_read: boolean
   created_at: string
 }
 
-function hasUsableSupabaseError(
-  error: { message?: string; details?: string; hint?: string; code?: string } | null,
-) {
-  if (!error) return false
+interface FanMailResponse {
+  messages?: FanMailMessage[]
+  error?: string
+  details?: string
+}
 
-  return Boolean(error.message || error.details || error.hint || error.code)
+function getErrorMessage(error: unknown) {
+  if (error instanceof Error) {
+    return error.message
+  }
+
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "message" in error &&
+    typeof (error as { message?: unknown }).message === "string"
+  ) {
+    return (error as { message: string }).message
+  }
+
+  return "Unknown error"
+}
+
+async function parseResponse<T>(response: Response): Promise<T> {
+  const payload = (await response.json().catch(() => null)) as T | null
+
+  if (!response.ok) {
+    const message =
+      payload &&
+      typeof payload === "object" &&
+      "error" in payload &&
+      typeof (payload as { error?: unknown }).error === "string"
+        ? (payload as { error: string }).error
+        : `Request failed with status ${response.status}`
+    const details =
+      payload &&
+      typeof payload === "object" &&
+      "details" in payload &&
+      typeof (payload as { details?: unknown }).details === "string"
+        ? (payload as { details: string }).details
+        : ""
+
+    throw new Error(details ? `${message} ${details}` : message)
+  }
+
+  if (!payload) {
+    throw new Error("Empty response from fan mail API.")
+  }
+
+  return payload
 }
 
 export function FanMailPanel() {
-  const [fanMail, setFanMail] = useState<FanMail[]>([])
+  const [messages, setMessages] = useState<FanMailMessage[]>([])
   const [isLoading, setIsLoading] = useState(true)
-  const [selectedMail, setSelectedMail] = useState<FanMail | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [activeMessageId, setActiveMessageId] = useState<string | null>(null)
 
-  const fetchFanMail = async () => {
+  const fetchMessages = async () => {
     setIsLoading(true)
+    setError(null)
 
-    if (!hasPublicSupabaseEnv()) {
-      setFanMail([])
+    try {
+      const response = await fetch("/api/admin/fan-mail", {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store",
+      })
+      const payload = await parseResponse<FanMailResponse>(response)
+      setMessages(Array.isArray(payload.messages) ? payload.messages : [])
+    } catch (fetchError) {
+      const message = getErrorMessage(fetchError)
+      console.error("Error fetching fan mail:", fetchError)
+      setMessages([])
+      setError(message)
+    } finally {
       setIsLoading(false)
-      return
     }
-
-    const supabase = createClient()
-    
-    const { data, error } = await supabase
-      .from("fan_mail")
-      .select("*")
-      .order("created_at", { ascending: false })
-
-    if (hasUsableSupabaseError(error)) {
-      console.error("Error fetching fan mail:", error)
-    } else {
-      setFanMail(data || [])
-    }
-    setIsLoading(false)
   }
 
   useEffect(() => {
-    if (!hasPublicSupabaseEnv()) {
-      setFanMail([])
-      setIsLoading(false)
-      return
-    }
-
-    fetchFanMail()
-
-    // Set up real-time subscription
-    const supabase = createClient()
-    const subscription = supabase
-      .channel("admin_fan_mail_panel_changes")
-      .on("postgres_changes", { event: "*", schema: "public", table: "fan_mail" }, () => {
-        fetchFanMail()
-      })
-      .subscribe()
-
-    return () => {
-      subscription.unsubscribe()
-    }
+    fetchMessages()
   }, [])
 
   const markAsRead = async (id: string) => {
-    if (!hasPublicSupabaseEnv()) {
-      return
-    }
+    setActiveMessageId(id)
+    setError(null)
 
-    const supabase = createClient()
-    await supabase
-      .from("fan_mail")
-      .update({ is_read: true })
-      .eq("id", id)
-    
-    setFanMail(fanMail.map(m => m.id === id ? { ...m, is_read: true } : m))
+    try {
+      const response = await fetch("/api/admin/fan-mail", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({ id }),
+      })
+      const payload = await parseResponse<{ success: boolean; message?: FanMailMessage }>(response)
+
+      setMessages((current) =>
+        current.map((message) =>
+          message.id === id ? payload.message ?? { ...message, is_read: true } : message,
+        ),
+      )
+    } catch (updateError) {
+      const message = getErrorMessage(updateError)
+      console.error(`Error marking fan mail ${id} as read:`, updateError)
+      setError(message)
+    } finally {
+      setActiveMessageId(null)
+    }
   }
 
-  const deleteMail = async (id: string) => {
-    if (!hasPublicSupabaseEnv()) {
-      return
+  const deleteMessage = async (id: string) => {
+    setActiveMessageId(id)
+    setError(null)
+
+    try {
+      const response = await fetch("/api/admin/fan-mail", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({ id }),
+      })
+      await parseResponse<{ success: boolean }>(response)
+      setMessages((current) => current.filter((message) => message.id !== id))
+    } catch (deleteError) {
+      const message = getErrorMessage(deleteError)
+      console.error(`Error deleting fan mail ${id}:`, deleteError)
+      setError(message)
+    } finally {
+      setActiveMessageId(null)
     }
-
-    const supabase = createClient()
-    await supabase
-      .from("fan_mail")
-      .delete()
-      .eq("id", id)
-    
-    setFanMail(fanMail.filter(m => m.id !== id))
-    if (selectedMail?.id === id) setSelectedMail(null)
-  }
-
-  const unreadCount = fanMail.filter(m => !m.is_read).length
-
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
-    )
   }
 
   return (
-    <div className="bg-card rounded-xl border border-border overflow-hidden">
-      <div className="p-4 border-b border-border flex items-center justify-between">
+    <div className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
+      <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-4">
         <div className="flex items-center gap-3">
-          <Heart className="w-5 h-5 text-pink-500" />
-          <h3 className="font-semibold">Fan Mail</h3>
-          {unreadCount > 0 && (
-            <span className="px-2 py-0.5 bg-pink-500 text-white text-xs rounded-full">
-              {unreadCount} new
-            </span>
-          )}
+          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-rose-500/20 bg-rose-500/10">
+            <Heart className="h-4 w-4 text-rose-300" />
+          </div>
+          <div>
+            <h3 className="font-semibold text-foreground">Fan Mail Inbox</h3>
+            <p className="text-sm text-muted-foreground">Private admin access to messages sent by the audience.</p>
+          </div>
         </div>
-        <Button variant="ghost" size="sm" onClick={fetchFanMail}>
-          <RefreshCw className="w-4 h-4" />
-        </Button>
+        <div className="flex items-center gap-2">
+          <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-muted-foreground">
+            {messages.length} message{messages.length === 1 ? "" : "s"}
+          </span>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={fetchMessages}
+            disabled={isLoading}
+            className="rounded-full border border-white/10 bg-white/5 hover:bg-white/10"
+            aria-label="Refresh fan mail"
+          >
+            <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
+          </Button>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
-        {/* Fan Mail List */}
-        <div className="max-h-96 overflow-y-auto">
-          {fanMail.length === 0 ? (
-            <div className="p-8 text-center text-muted-foreground">
-              <Heart className="w-12 h-12 mx-auto mb-4 opacity-50" />
-              <p>No fan mail yet</p>
-            </div>
-          ) : (
-            fanMail.map((mail) => (
-              <button
-                key={mail.id}
-                onClick={() => {
-                  setSelectedMail(mail)
-                  if (!mail.is_read) markAsRead(mail.id)
-                }}
-                className={`w-full p-4 text-left hover:bg-muted/50 transition-colors border-b border-border last:border-b-0 ${
-                  selectedMail?.id === mail.id ? "bg-muted/50" : ""
-                } ${!mail.is_read ? "bg-pink-500/5" : ""}`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      {!mail.is_read && (
-                        <div className="w-2 h-2 rounded-full bg-pink-500 flex-shrink-0" />
-                      )}
-                      <Star className="w-4 h-4 text-pink-500" />
-                      <p className="font-medium truncate">{mail.subject}</p>
-                    </div>
-                    <p className="text-sm text-muted-foreground truncate mt-1">{mail.message.slice(0, 50)}...</p>
-                  </div>
-                  <span className="text-xs text-muted-foreground flex-shrink-0">
-                    {formatDistanceToNow(new Date(mail.created_at), { addSuffix: true })}
-                  </span>
-                </div>
-              </button>
-            ))
-          )}
+      {error ? (
+        <div className="border-b border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">
+          <div className="flex items-start gap-2">
+            <MailWarning className="mt-0.5 h-4 w-4 shrink-0" />
+            <p>{error}</p>
+          </div>
         </div>
+      ) : null}
 
-        {/* Mail Detail */}
-        <div className="p-4 min-h-[200px]">
-          {selectedMail ? (
-            <div className="space-y-4">
-              <div className="flex items-start justify-between">
-                <div>
-                  <h4 className="font-semibold flex items-center gap-2">
-                    <Heart className="w-4 h-4 text-pink-500" />
-                    {selectedMail.subject}
-                  </h4>
-                  <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
-                    <Clock className="w-3 h-3" />
-                    {new Date(selectedMail.created_at).toLocaleString()}
-                  </p>
+      <div className="max-h-[540px] overflow-y-auto">
+        {isLoading ? (
+          <div className="flex items-center justify-center py-16">
+            <Loader2 className="h-8 w-8 animate-spin text-rose-300" />
+          </div>
+        ) : messages.length === 0 ? (
+          <div className="px-6 py-14 text-center">
+            <Heart className="mx-auto h-12 w-12 text-rose-300/50" />
+            <p className="mt-4 text-base font-medium text-foreground">No fan mail yet</p>
+            <p className="mt-2 text-sm text-muted-foreground">New messages from fans will show up here as they come in.</p>
+          </div>
+        ) : (
+          messages.map((message) => {
+            const isBusy = activeMessageId === message.id
+
+            return (
+              <div
+                key={message.id}
+                className={`border-b border-white/10 px-4 py-4 last:border-b-0 ${
+                  message.is_read ? "bg-transparent" : "bg-white/[0.04]"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0 flex-1 space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-foreground/95">
+                        {message.subject || "Untitled message"}
+                      </h4>
+                      {!message.is_read ? (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-200">
+                          <Star className="h-3 w-3" />
+                          New
+                        </span>
+                      ) : null}
+                    </div>
+
+                    <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{message.message}</p>
+
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock className="h-3.5 w-3.5" />
+                        {formatDistanceToNow(new Date(message.created_at), { addSuffix: true })}
+                      </span>
+                      {message.user_id ? <span className="font-mono text-[11px] text-foreground/60">{message.user_id}</span> : null}
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-2">
+                    {!message.is_read ? (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => markAsRead(message.id)}
+                        disabled={isBusy}
+                        className="rounded-full border-white/10 bg-white/5 hover:bg-white/10"
+                      >
+                        {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Mark Read"}
+                      </Button>
+                    ) : null}
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      onClick={() => deleteMessage(message.id)}
+                      disabled={isBusy}
+                      className="rounded-full text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      aria-label="Delete fan mail"
+                    >
+                      {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+                    </Button>
+                  </div>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => deleteMail(selectedMail.id)}
-                  className="text-destructive hover:text-destructive"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </Button>
               </div>
-              <div className="bg-gradient-to-br from-pink-500/10 to-purple-500/10 rounded-lg p-4 border border-pink-500/20">
-                <p className="whitespace-pre-wrap text-sm">{selectedMail.message}</p>
-              </div>
-            </div>
-          ) : (
-            <div className="flex items-center justify-center h-full text-muted-foreground">
-              <p>Select a fan mail to view</p>
-            </div>
-          )}
-        </div>
+            )
+          })
+        )}
       </div>
     </div>
   )

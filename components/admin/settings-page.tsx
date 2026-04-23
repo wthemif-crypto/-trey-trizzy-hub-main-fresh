@@ -1,25 +1,13 @@
-import { Sparkles, ShieldCheck, Globe, Image as ImageIcon } from 'lucide-react'
+import { Globe, Image as ImageIcon, ShieldCheck, Sparkles } from 'lucide-react'
 import { MetricCard } from '@/components/admin/metric-card'
 import { SectionCard } from '@/components/admin/section-card'
 import { SettingsForm } from '@/components/admin/settings-form'
 import { StatusBadge } from '@/components/admin/status-badge'
-import { siteSettings as staticSettings } from '@/lib/data'
+import {
+  mergeAdminSiteSettings,
+  type AdminSiteSettingsRecord,
+} from '@/lib/site-settings-defaults'
 import { createClient } from '@/lib/supabase/server'
-
-type SettingsRecord = {
-  id?: string
-  site_title: string
-  artist_name: string
-  artist_bio: string
-  short_bio: string
-  location: string
-  profile_image: string | null
-  hero_image: string | null
-  social_links: Record<string, string>
-  contact_email: string | null
-  newsletter_enabled: boolean
-  meta_description: string
-} | null
 
 export async function SettingsPageModule() {
   const hasSupabaseEnv = Boolean(
@@ -27,7 +15,7 @@ export async function SettingsPageModule() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   )
 
-  let settings: Record<string, any> | null = null
+  let settings: Record<string, unknown> | null = null
 
   if (hasSupabaseEnv) {
     const supabase = await createClient()
@@ -39,25 +27,8 @@ export async function SettingsPageModule() {
     settings = result.data
   }
 
-  const liveSettings = (settings
-    ? {
-        ...settings,
-        newsletter_enabled: settings.newsletter_enabled ?? false,
-      }
-    : {
-        site_title: staticSettings.seoTitle || 'Trey Trizzy',
-        artist_name: staticSettings.artistName || 'Trey Trizzy',
-        artist_bio: '',
-        short_bio: staticSettings.tagline || '',
-        location: '',
-        profile_image: null,
-        hero_image: null,
-        social_links: {},
-        contact_email: null,
-        newsletter_enabled: false,
-        meta_description: staticSettings.seoDescription || '',
-      }) as SettingsRecord
-  const socialCount = Object.values(liveSettings?.social_links ?? {}).filter(Boolean).length
+  const liveSettings = mergeAdminSiteSettings(settings as Partial<AdminSiteSettingsRecord> | null)
+  const socialCount = Object.values(liveSettings.social_links).filter(Boolean).length
 
   return (
     <div className="space-y-8 pb-8">
@@ -66,7 +37,7 @@ export async function SettingsPageModule() {
         <div className="space-y-2">
           <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground">Global brand and site settings</h2>
           <p className="max-w-3xl text-sm leading-7 text-muted-foreground">
-            This rebuilt Settings page keeps the current live settings load and save workflow intact while organizing the artist profile, social links, SEO, and imagery into a more premium admin experience.
+            This page loads the current live settings row, fills any missing known Trey Trizzy brand values from the project itself, and preserves the existing save workflow.
           </p>
         </div>
       </div>
@@ -74,14 +45,14 @@ export async function SettingsPageModule() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Site title"
-          value={liveSettings?.site_title || 'Trey Trizzy'}
-          detail="Loaded from the current live site settings record."
+          value={liveSettings.site_title}
+          detail="Loaded from the current site settings source with brand-safe fallback values."
           icon={Globe}
           tone="accent"
         />
         <MetricCard
           label="Artist name"
-          value={liveSettings?.artist_name || 'Trey Trizzy'}
+          value={liveSettings.artist_name}
           detail="Public-facing artist identity currently powering the site."
           icon={Sparkles}
           tone="emerald"
@@ -89,7 +60,7 @@ export async function SettingsPageModule() {
         <MetricCard
           label="Social links"
           value={String(socialCount)}
-          detail="Connected social profiles currently present in the saved settings object."
+          detail="Confirmed official Trey Trizzy links currently available in the settings object."
           icon={ShieldCheck}
           tone="sky"
         />
@@ -117,15 +88,15 @@ export async function SettingsPageModule() {
         <div className="space-y-6">
           <SectionCard
             eyebrow="Safe persistence"
-            title="Current save behavior unchanged"
-            description="Settings still load and save exactly as before. No data shape, persistence path, or admin API contract was changed."
+            title="Live settings row now powers the real site"
+            description="The same admin settings row still loads and saves through the existing settings API, but the public site and admin dashboard now read from the same normalized brand values."
             tone="sky"
             icon={ShieldCheck}
           >
             <div className="space-y-3 text-sm leading-6 text-muted-foreground">
-              <p>1. The page still loads the single `site_settings` record from the current server data path.</p>
-              <p>2. The form still saves through the current `/api/admin/settings` endpoint.</p>
-              <p>3. Profile and hero images still upload through the same current `/api/upload` behavior.</p>
+              <p>1. The page loads the single live `site_settings` record from the current server data path.</p>
+              <p>2. Missing known Trey Trizzy values are filled from official link, profile, and campaign sources already in the repo.</p>
+              <p>3. Homepage, about, footer, newsletter, and admin status surfaces now read from the same normalized settings source.</p>
             </div>
           </SectionCard>
 
@@ -140,7 +111,7 @@ export async function SettingsPageModule() {
                 'Artist profile and public identity',
                 'Social links and contact details',
                 'SEO description and metadata basics',
-                'Profile and hero imagery',
+                'Homepage hero, newsletter, and featured-release messaging',
               ].map((item) => (
                 <div key={item} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-muted-foreground">
                   {item}

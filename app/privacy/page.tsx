@@ -1,10 +1,14 @@
 import { Metadata } from 'next'
-import { siteSettings } from '@/lib/data'
 import { Footer } from '@/components/layout/footer'
+import { getSiteSettings } from '@/lib/data-service'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: `Privacy policy for ${siteSettings.artistName}`,
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings()
+
+  return {
+    title: 'Privacy Policy',
+    description: `Privacy policy for ${settings.artistName}`,
+  }
 }
 
 export default function PrivacyPage() {

@@ -7,7 +7,7 @@ import { SectionCard } from '@/components/admin/section-card'
 import { StatusBadge } from '@/components/admin/status-badge'
 import { getAdminSession } from '@/lib/admin-auth'
 import { getAdminSeoPageInventory, getAdminSeoSummary } from '@/lib/admin-seo-pages'
-import { siteSettings } from '@/lib/data'
+import { getSiteSettings } from '@/lib/data-service'
 
 const toneByStatus = {
   Live: 'emerald',
@@ -24,6 +24,7 @@ export async function SeoPageModule() {
 
   const inventory = getAdminSeoPageInventory()
   const summary = getAdminSeoSummary()
+  const siteSettings = await getSiteSettings()
   const groupedPages = {
     core: inventory.filter((entry) => entry.group === 'Core pages'),
     dynamic: inventory.filter((entry) => entry.group === 'Dynamic templates'),

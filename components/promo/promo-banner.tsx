@@ -2,12 +2,16 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { X } from 'lucide-react'
-import { PromoCountdown } from '@/components/promo/promo-countdown'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { X, Crown, Lock } from 'lucide-react'
+import { CONSULTATION_RELEASE } from '@/lib/consultation-release'
 import { PROMO_CONFIG, PROMO_ENABLED } from '@/lib/promo-config'
 import { cn } from '@/lib/utils'
+import { shouldHideAppShell } from '@/lib/shell-visibility'
 
 export function PromoBanner() {
+  const pathname = usePathname()
   const [isVisible, setIsVisible] = useState(false)
   const [isDismissed, setIsDismissed] = useState(false)
 
@@ -29,18 +33,18 @@ export function PromoBanner() {
     window.setTimeout(() => setIsDismissed(true), 300)
   }
 
-  if (!PROMO_ENABLED || !PROMO_CONFIG.showBanner || isDismissed) {
+  if (!PROMO_ENABLED || !PROMO_CONFIG.showBanner || isDismissed || shouldHideAppShell(pathname)) {
     return null
   }
 
   return (
     <div
       className={cn(
-        'fixed left-0 right-0 top-0 z-[60] transition-all duration-500 ease-out',
+        'relative z-[60] transition-all duration-500 ease-out md:fixed md:left-0 md:right-0 md:top-0',
         isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0',
       )}
     >
-      <div className="mobile-safe-banner relative bg-gradient-to-r from-amber/90 via-gold/90 to-amber/90 backdrop-blur-md">
+      <div className="mobile-safe-banner relative bg-gradient-to-r from-gold/95 via-amber/95 to-gold/95 backdrop-blur-md">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center justify-center gap-2 py-2.5 pr-10 text-center md:flex-row md:gap-3 md:py-2">
             <div className="relative hidden h-10 w-10 overflow-hidden rounded-xl border border-background/20 shadow-lg sm:block">
@@ -56,16 +60,29 @@ export function PromoBanner() {
             <span className="hidden h-1.5 w-1.5 rounded-full bg-background animate-pulse sm:inline-block" />
 
             <p className="text-sm font-medium tracking-wide text-background md:text-base">
-              <span className="font-semibold">{PROMO_CONFIG.title}</span>
-              <span className="mx-2 opacity-60">-</span>
-              <span>{PROMO_CONFIG.tagline}</span>
+              <Crown className="mr-2 inline-block h-4 w-4" />
+              <span className="font-semibold">{CONSULTATION_RELEASE.liveBannerMessage}</span>
               <span className="mx-2 opacity-60">|</span>
-              <span className="font-semibold">Midnight April 23</span>
+              <span>{CONSULTATION_RELEASE.liveSubMessage}</span>
             </p>
 
-            <PromoCountdown variant="banner" />
+            <span className="hidden h-1.5 w-1.5 rounded-full bg-background animate-pulse sm:inline-block" />
+
+            <div className="flex items-center gap-2">
+              <Lock className="h-3.5 w-3.5 text-background/80" />
+              <span className="text-xs font-medium uppercase tracking-wider text-background/90">
+                Create an account to unlock the EP
+              </span>
+            </div>
 
             <span className="hidden h-1.5 w-1.5 rounded-full bg-background animate-pulse sm:inline-block" />
+
+            <Link
+              href="/the-consultation"
+              className="inline-flex items-center rounded-full border border-background/25 bg-background/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-background transition hover:bg-background/20"
+            >
+              Enter Premiere
+            </Link>
 
             <button
               onClick={handleDismiss}

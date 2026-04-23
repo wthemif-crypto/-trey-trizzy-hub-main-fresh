@@ -8,7 +8,8 @@ import {
   VIDEO_DATA,
 } from '@/lib/data'
 import { normalizeOhMyRelease, normalizeOhMyTrack, normalizeOhMyVideo } from '@/lib/oh-my'
-import type { Release, StreamingLinks, Track, Video } from '@/types'
+import { DEFAULT_ADMIN_SITE_SETTINGS } from '@/lib/site-settings-defaults'
+import type { Release, SiteSettings, SocialLinks, StreamingLinks, Track, Video } from '@/types'
 
 // Types matching database schema
 export interface DbRelease {
@@ -69,6 +70,87 @@ export interface DbShow {
   is_sold_out: boolean
   is_cancelled: boolean
   notes: string | null
+}
+
+type SiteSettingsRow = {
+  site_title?: string | null
+  artist_name?: string | null
+  artist_bio?: string | null
+  short_bio?: string | null
+  location?: string | null
+  profile_image?: string | null
+  hero_image?: string | null
+  social_links?: Record<string, string> | null
+  contact_email?: string | null
+  newsletter_enabled?: boolean | null
+  meta_description?: string | null
+  hero_headline?: string | null
+  hero_subheadline?: string | null
+  newsletter_headline?: string | null
+  newsletter_description?: string | null
+  footer_text?: string | null
+  featured_release_id?: string | null
+  featured_video_id?: string | null
+  maintenance_mode?: boolean | null
+  seo_image_url?: string | null
+}
+
+export interface LiveSiteSettings extends SiteSettings {
+  siteTitle: string
+  artistBio: string
+  shortBio: string
+  location: string
+  profileImage: string
+  heroImage: string
+  contactEmail: string
+  newsletterEnabled: boolean
+}
+
+function normalizeSocialLinks(raw?: Record<string, string> | null): SocialLinks {
+  if (!raw) {
+    return staticSettings.socialLinks
+  }
+
+  return {
+    spotify: raw.spotify || staticSettings.socialLinks.spotify,
+    appleMusic: raw.appleMusic || raw.apple_music || staticSettings.socialLinks.appleMusic,
+    soundcloud: raw.soundcloud || staticSettings.socialLinks.soundcloud,
+    youtube: raw.youtube || staticSettings.socialLinks.youtube,
+    instagram: raw.instagram || staticSettings.socialLinks.instagram,
+    twitter: raw.twitter || raw.x || staticSettings.socialLinks.twitter,
+    tiktok: raw.tiktok || staticSettings.socialLinks.tiktok,
+    facebook: raw.facebook || staticSettings.socialLinks.facebook,
+    snapchat: raw.snapchat || staticSettings.socialLinks.snapchat,
+    website: raw.website || staticSettings.socialLinks.website,
+  }
+}
+
+function buildSiteSettings(row?: SiteSettingsRow | null): LiveSiteSettings {
+  return {
+    siteTitle: row?.site_title?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.site_title,
+    artistName: row?.artist_name?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.artist_name,
+    artistBio: row?.artist_bio?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.artist_bio,
+    shortBio: row?.short_bio?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.short_bio,
+    location: row?.location?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.location,
+    profileImage: row?.profile_image?.trim() || artist.imageUrl || '',
+    heroImage: row?.hero_image?.trim() || '',
+    contactEmail: row?.contact_email?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.contact_email || '',
+    newsletterEnabled: row?.newsletter_enabled ?? DEFAULT_ADMIN_SITE_SETTINGS.newsletter_enabled,
+    tagline: row?.short_bio?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.short_bio,
+    heroHeadline: row?.hero_headline?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.hero_headline,
+    heroSubheadline: row?.hero_subheadline?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.hero_subheadline,
+    featuredReleaseId: row?.featured_release_id?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.featured_release_id || staticSettings.featuredReleaseId,
+    featuredVideoId: row?.featured_video_id?.trim() || staticSettings.featuredVideoId,
+    newsletterHeadline: row?.newsletter_headline?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.newsletter_headline,
+    newsletterDescription:
+      row?.newsletter_description?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.newsletter_description,
+    footerText: row?.footer_text?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.footer_text,
+    maintenanceMode: row?.maintenance_mode ?? DEFAULT_ADMIN_SITE_SETTINGS.maintenance_mode,
+    socialLinks: normalizeSocialLinks(row?.social_links),
+    seoTitle: row?.site_title?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.site_title,
+    seoDescription: row?.meta_description?.trim() || DEFAULT_ADMIN_SITE_SETTINGS.meta_description,
+    seoImageUrl: row?.seo_image_url?.trim() || row?.hero_image?.trim() || undefined,
+  }
 }
 
 function mapDbTrack(track: DbTrack): Track {
@@ -341,49 +423,24 @@ export async function getSiteSettings() {
   try {
     const supabase = createPublicClient()
     if (!supabase) {
-      return {
-        artistName: staticSettings.artistName,
-        tagline: staticSettings.tagline,
-        heroHeadline: staticSettings.heroHeadline,
-        heroSubheadline: staticSettings.heroSubheadline || '',
-        seoTitle: staticSettings.seoTitle,
-        seoDescription: staticSettings.seoDescription,
-      }
+      return buildSiteSettings()
     }
-    
+
     const { data: settingsData, error } = await supabase
       .from('site_settings')
-      .select('key, value')
-    
-    if (error) throw error
-    
-    if (settingsData && settingsData.length > 0) {
-      const settings: Record<string, string> = {}
-      settingsData.forEach(({ key, value }) => {
-        settings[key] = value
-      })
-      return settings
+      .select('*')
+      .single()
+
+    if (error && error.code !== 'PGRST116') throw error
+
+    if (settingsData) {
+      return buildSiteSettings(settingsData as SiteSettingsRow)
     }
-    
-    // Fallback to static settings
-    return {
-      artistName: staticSettings.artistName,
-      tagline: staticSettings.tagline,
-      heroHeadline: staticSettings.heroHeadline,
-      heroSubheadline: staticSettings.heroSubheadline || '',
-      seoTitle: staticSettings.seoTitle,
-      seoDescription: staticSettings.seoDescription,
-    }
+
+    return buildSiteSettings()
   } catch (error) {
     console.error('Error fetching settings:', error)
-    return {
-      artistName: staticSettings.artistName,
-      tagline: staticSettings.tagline,
-      heroHeadline: staticSettings.heroHeadline,
-      heroSubheadline: staticSettings.heroSubheadline || '',
-      seoTitle: staticSettings.seoTitle,
-      seoDescription: staticSettings.seoDescription,
-    }
+    return buildSiteSettings()
   }
 }
 

@@ -50,6 +50,20 @@ const perks = [
 
 type AuthMode = 'signin' | 'signup'
 
+function hasCompletedOnboarding(value: unknown) {
+  return value === true || value === 'true'
+}
+
+function getOnboardingRedirectUrl(origin: string) {
+  const baseRedirect =
+    process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ??
+    `${origin}/auth/callback`
+
+  const redirectUrl = new URL(baseRedirect)
+  redirectUrl.searchParams.set('next', '/fan-hub/welcome')
+  return redirectUrl.toString()
+}
+
 export function FanAccessGate() {
   const router = useRouter()
   const [mode, setMode] = useState<AuthMode>('signin')
@@ -95,10 +109,10 @@ export function FanAccessGate() {
           email: formData.email,
           password: formData.password,
           options: {
-            emailRedirectTo: process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ?? 
-              `${window.location.origin}/auth/callback`,
+            emailRedirectTo: getOnboardingRedirectUrl(window.location.origin),
             data: {
               full_name: formData.name,
+              onboarding_completed: false,
             },
           },
         })
@@ -128,14 +142,18 @@ export function FanAccessGate() {
         // Redirect to success page
         router.push('/auth/sign-up-success')
       } else {
-        const { error } = await supabase.auth.signInWithPassword({
+        const { data, error } = await supabase.auth.signInWithPassword({
           email: formData.email,
           password: formData.password,
         })
         
         if (error) throw error
-        
-        // User will be updated via onAuthStateChange
+
+        router.push(
+          hasCompletedOnboarding(data.user?.user_metadata?.onboarding_completed)
+            ? '/fan-access'
+            : '/fan-hub/welcome',
+        )
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred')

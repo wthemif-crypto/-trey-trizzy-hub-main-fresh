@@ -1,10 +1,14 @@
 import { Metadata } from 'next'
-import { siteSettings } from '@/lib/data'
 import { Footer } from '@/components/layout/footer'
+import { getSiteSettings } from '@/lib/data-service'
 
-export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: `Terms of service for ${siteSettings.artistName}`,
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings()
+
+  return {
+    title: 'Terms of Service',
+    description: `Terms of service for ${settings.artistName}`,
+  }
 }
 
 export default function TermsPage() {

@@ -3,9 +3,14 @@
 import { Mail, MapPin, MessageSquare } from "lucide-react"
 import { ContactForm } from "@/components/contact/contact-form"
 
-export function ContactSection() {
+interface ContactSectionProps {
+  contactEmail?: string
+  location?: string
+}
+
+export function ContactSection({ contactEmail, location }: ContactSectionProps) {
   return (
-    <section className="py-20 px-6 bg-gradient-to-b from-background to-muted/20">
+    <section id="contact" className="bg-gradient-to-b from-background to-muted/20 px-6 py-20">
       <div className="mx-auto max-w-6xl">
         <div className="text-center mb-12">
           <span className="inline-block rounded-full border border-accent/40 bg-accent/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-accent mb-4">
@@ -30,7 +35,7 @@ export function ContactSection() {
                   <p className="text-sm text-muted-foreground">Business inquiries</p>
                 </div>
               </div>
-              <p className="text-accent">contact@treytrizzy.com</p>
+              <p className="text-accent">{contactEmail || 'contact@treytrizzy.com'}</p>
             </div>
 
             <div className="bg-card/50 backdrop-blur-sm rounded-xl p-6 border border-border/50">
@@ -56,7 +61,7 @@ export function ContactSection() {
                   <p className="text-sm text-muted-foreground">Creating from</p>
                 </div>
               </div>
-              <p className="text-accent">Memphis, TN</p>
+              <p className="text-accent">{location || 'Memphis, TN'}</p>
             </div>
           </div>
 

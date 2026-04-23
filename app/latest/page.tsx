@@ -11,6 +11,7 @@ import { PlatformLogo } from '@/components/ui/platform-logo'
 import { SurpriseDropAd } from '@/components/ui/surprise-drop-ad'
 import { latestCampaign } from '@/lib/latest-campaign'
 import { absoluteUrl } from '@/lib/site-config'
+import { getLatestIntroContext } from '@/lib/campaign-timing'
 
 export const metadata: Metadata = {
   title: `"${latestCampaign.title}" | Latest`,
@@ -105,18 +106,17 @@ export default function LatestPage() {
                     Stream "Oh My"
                   </a>
                 </Button>
+              </div>
 
-                <Button
-                  asChild
-                  size="lg"
-                  variant="ghost"
-                  className="rounded-full px-2 text-foreground/80 hover:bg-transparent hover:text-foreground"
+              <div className="mt-6 flex items-center gap-3 pt-4 border-t border-white/10">
+                <Mail className="h-4 w-4 text-accent/70" />
+                <span className="text-sm text-muted-foreground">Press/Contact:</span>
+                <a
+                  href={`mailto:${latestCampaign.contact.email}`}
+                  className="text-sm font-medium text-foreground/80 hover:text-accent transition-colors"
                 >
-                  <a href={`mailto:${latestCampaign.contact.email}`}>
-                    <Mail className="mr-2 h-5 w-5" />
-                    {latestCampaign.contact.email}
-                  </a>
-                </Button>
+                  {latestCampaign.contact.email}
+                </a>
               </div>
             </div>
 
@@ -489,7 +489,7 @@ export default function LatestPage() {
       <InternalLinkCluster
         eyebrow="Where Next"
         title="Follow the latest moment into the full Trey Trizzy world."
-        description="If \"Oh My\" is your entry point, the next move is simple: stream the record, watch the visual, or step into Fan Access before the next era opens wider."
+        description={getLatestIntroContext()}
         items={[
           {
             eyebrow: 'Listen now',

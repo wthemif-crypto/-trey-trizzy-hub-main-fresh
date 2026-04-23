@@ -1,52 +1,49 @@
-import { Headphones, Video, FileText, ShoppingBag, Clock, Lock, Sparkles, Globe } from 'lucide-react'
-import { PROMO_CONFIG } from '@/lib/promo-config'
-
-const releaseLabel = PROMO_CONFIG.title || 'the next release'
-const releaseType = PROMO_CONFIG.type ? PROMO_CONFIG.type.toLowerCase() : 'release'
+import { Headphones, Video, FileText, ShoppingBag, Lock, Sparkles, Crown } from 'lucide-react'
+import { CONSULTATION_RELEASE } from '@/lib/consultation-release'
 
 export const FAN_ACCESS_COPY = {
   pageMeta: {
-    title: 'Fan Access',
+    title: 'Fan Access | The Consultation Premiere',
     description:
-      `Join for free to hear ${releaseLabel} first, get exclusive tracks, and stay updated.`,
+      `Create a free account to unlock The Consultation EP. ${CONSULTATION_RELEASE.siteFirstMessage} ${CONSULTATION_RELEASE.streamingLaterMessage}`,
   },
 
   hero: {
-    eyebrow: 'Free to Join',
-    headline: `Hear ${releaseLabel} before anyone else.`,
+    eyebrow: 'World Premiere',
+    headline: 'Unlock The Consultation',
     subheadline:
-      `Join free and unlock early access to the new ${releaseType}, exclusive tracks, direct updates, and members-only drops starting with "Leave Me Be."`,
-    primaryCta: 'Join free',
-    authenticatedCta: 'Go to Fan Hub',
+      `Create a free account to hear The Consultation EP first. ${CONSULTATION_RELEASE.siteFirstMessage} ${CONSULTATION_RELEASE.birthdayLabel}`,
+    primaryCta: 'Create Account',
+    authenticatedCta: 'Enter The Consultation',
     signInCta: 'Already a member? Sign in',
   },
 
   featuredBenefit: {
-    label: 'Instant reward',
-    headline: `Join free and unlock "Leave Me Be" plus early access to ${releaseLabel}.`,
+    label: 'Exclusive Premiere',
+    headline: 'Hear The Consultation first on TreyTrizzy.com',
     description:
-      'Fan Access opens the door to free members-only music right away, then keeps you first in line for new drops, private tracks, and direct updates from Trey.',
+      `The full EP is live on TreyTrizzy.com first. ${CONSULTATION_RELEASE.unlockMessage}`,
   },
 
   benefits: [
     {
-      title: 'Early access to new music',
-      desc: 'New music reaches you before it moves everywhere else.',
+      title: 'Exclusive Premiere Access',
+      desc: CONSULTATION_RELEASE.siteFirstMessage,
+      icon: Crown,
+    },
+    {
+      title: 'Full EP Stream',
+      desc: 'Experience all 12 tracks in full, only on TreyTrizzy.com.',
       icon: Headphones,
     },
     {
-      title: 'Exclusive tracks',
-      desc: 'Hear songs and versions that are not available everywhere.',
+      title: 'Birthday Release',
+      desc: 'Released on Trey Trizzy\'s birthday and framed like a major premiere event.',
       icon: Sparkles,
     },
     {
-      title: 'First look at the new era',
-      desc: 'Get previews, visuals, and rollout moments as the era unfolds.',
-      icon: Globe,
-    },
-    {
       title: 'Direct updates from Trey',
-      desc: 'Get release news, drops, and moves without the noise.',
+      desc: 'Get release news, drops, and behind-the-scenes content.',
       icon: Lock,
     },
   ],
@@ -87,69 +84,69 @@ export const FAN_ACCESS_COPY = {
     {
       step: '02',
       title: 'Check your inbox',
-      desc: 'New music and updates come straight to you.',
+      desc: 'Confirm your access and keep the release path open.',
     },
     {
       step: '03',
-      title: 'Hear it first',
-      desc: 'Get tracks before they drop everywhere else.',
+      title: 'Enter the premiere',
+      desc: 'Stream The Consultation before it reaches wider platforms.',
     },
   ],
 
   why: {
     headline: 'For fans who want more.',
     body:
-      `Fan Access is free and gives you early music, exclusive tracks, members-only downloads, and direct updates before they go public.`,
+      'Fan Access is the release gate for The Consultation: free entry, early music, members-only downloads, and direct Trey updates before the public rollout catches up.',
   },
 
   signup: {
-    headline: `Get ${releaseLabel} first`,
+    headline: 'Unlock The Consultation',
     subheadline:
-      `Join free to unlock "Leave Me Be" plus early access to new music, exclusive tracks, and direct updates from Trey.`,
-    button: 'Join free',
+      `Create a free account to hear The Consultation EP first. ${CONSULTATION_RELEASE.streamingLaterMessage}`,
+    button: 'Create Account',
     emailLabel: 'Email',
     emailPlaceholder: 'Your email',
     signInText: 'Already a member? Sign in',
   },
 
   signUpPage: {
-    headline: 'Join Fan Access',
+    headline: 'Enter The Consultation',
     subheadline:
-      'Free to join. Get early music, exclusive tracks, and updates.',
-    button: 'Create account',
+      `Create your free account to unlock the exclusive premiere. ${CONSULTATION_RELEASE.streamingLaterMessage}`,
+    button: 'Create Account',
     emailPlaceholder: 'Your email',
-    dayOneHeadline: 'Join now',
-    dayOneSubtext: 'The next release drops soon. Be first to hear it.',
+    dayOneHeadline: 'Join for the Premiere',
+    dayOneSubtext: `The Consultation is live now. ${CONSULTATION_RELEASE.liveSubMessage}.`,
   },
 
   signUpSuccess: {
     headline: "You're in",
     body:
-      'Check your email to confirm your access. Once you do, you are inside the list for "Leave Me Be," early music, exclusive drops, and direct updates before the public sees them.',
-    button: 'Back to Fan Access',
+      `Welcome to the exclusive premiere. ${CONSULTATION_RELEASE.siteFirstMessage}`,
+    button: 'Stream The Consultation',
   },
 
   faq: [
     {
-      q: 'What is Fan Access?',
-      a: "It's a free membership that gets you early music, exclusive tracks, and direct updates from Trey.",
+      q: 'What is The Consultation?',
+      a: `The Consultation is Trey Trizzy's new EP — ${CONSULTATION_RELEASE.siteFirstMessage}`,
     },
     {
-      q: 'What do I get?',
-      a: 'New songs before they drop, exclusive tracks only for members, and updates on releases and shows.',
+      q: 'How do I hear it?',
+      a: 'Create a free account on TreyTrizzy.com to unlock the full EP stream. Available now.',
     },
     {
-      q: 'Is it free?',
-      a: 'Yes. Fan Access is completely free.',
+      q: 'When does it come to streaming platforms?',
+      a: CONSULTATION_RELEASE.streamingLaterMessage,
     },
     {
-      q: 'Why join now?',
-      a: 'The next release is coming soon. Join now to hear it first.',
+      q: 'Why is it exclusive here first?',
+      a: 'Trey wanted to give fans the first listen through the official site as part of the birthday release event.',
     },
   ],
 
   loginPage: {
     headline: 'Welcome back',
-    subheadline: 'Sign in to your Fan Access account.',
+    subheadline: 'Sign in to unlock The Consultation and move straight into the premiere.',
   },
 }

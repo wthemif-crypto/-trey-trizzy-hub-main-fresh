@@ -8,10 +8,21 @@ import { ArrowRight, Eye, EyeOff, Loader2, Lock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { CONSULTATION_RELEASE } from '@/lib/consultation-release'
 import { createClient } from '@/lib/supabase/client'
 import { FAN_ACCESS_COPY } from '@/lib/fan-access'
 
 const loginCopy = FAN_ACCESS_COPY.loginPage
+
+function hasCompletedOnboarding(value: unknown) {
+  return value === true || value === 'true'
+}
+
+function getLoginRedirectUrl(origin: string) {
+  const redirectUrl = new URL(`${origin}/auth/callback`)
+  redirectUrl.searchParams.set('next', '/the-consultation')
+  return redirectUrl.toString()
+}
 
 function LoginContent() {
   const router = useRouter()
@@ -34,7 +45,7 @@ function LoginContent() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
+          redirectTo: getLoginRedirectUrl(window.location.origin),
         },
       })
 
@@ -62,14 +73,17 @@ function LoginContent() {
     setError(null)
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
 
       if (error) throw error
-
-      router.push('/fan-access')
+      router.push(
+        hasCompletedOnboarding(data.user?.user_metadata?.onboarding_completed)
+          ? '/the-consultation'
+          : '/fan-hub/welcome',
+      )
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : 'An error occurred')
       setIsLoading(false)
@@ -86,6 +100,9 @@ function LoginContent() {
           <h1 className="font-serif text-3xl font-bold">{loginCopy.headline}</h1>
           <p className="mt-2 text-muted-foreground">
             {loginCopy.subheadline}
+          </p>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold/80">
+            {CONSULTATION_RELEASE.liveBannerMessage}. {CONSULTATION_RELEASE.liveSubMessage}.
           </p>
         </div>
 
@@ -213,10 +230,10 @@ function LoginContent() {
 
         <div className="mt-4 text-center">
           <Link
-            href="/fan-access"
-            className="text-sm text-muted-foreground underline-offset-4 hover:underline"
+              href="/fan-access"
+              className="text-sm text-muted-foreground underline-offset-4 hover:underline"
           >
-            Back to Fan Access
+            Back to premiere access
           </Link>
         </div>
 
@@ -230,7 +247,7 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <div className="relative min-h-[80vh] pt-20 md:pt-24">
+    <div className="auth-safe-shell relative pt-20 md:pt-24">
       <div className="absolute inset-0">
         <Image
           src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facetune_02-04-2026-10-47-19-2LVM57VIqnUKlJrzXt9okVc0cpbSTI.jpeg"
@@ -245,7 +262,7 @@ export default function LoginPage() {
 
       <Suspense
         fallback={
-          <div className="relative flex min-h-[50vh] items-center justify-center px-6 py-12">
+          <div className="auth-safe-content relative flex min-h-[50vh] items-center justify-center px-6 py-12">
             <Loader2 className="h-8 w-8 animate-spin text-accent" />
           </div>
         }

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import {
   ArrowRight,
   BellRing,
+  Crown,
   Disc3,
   Download,
   Mail,
@@ -12,10 +13,9 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Footer } from '@/components/layout/footer'
+import { CONSULTATION_RELEASE } from '@/lib/consultation-release'
 import { createClient } from '@/lib/supabase/server'
 import { FAN_ACCESS_COPY } from '@/lib/fan-access'
-import { getReleases, getVideos } from '@/lib/data-service'
-import { PROMO_CONFIG } from '@/lib/promo-config'
 
 const {
   pageMeta,
@@ -35,11 +35,7 @@ export const metadata: Metadata = {
 }
 
 export default async function FanAccessPage() {
-  const [supabase, releases, videos] = await Promise.all([
-    createClient(),
-    getReleases(),
-    getVideos(),
-  ])
+  const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()
@@ -47,16 +43,16 @@ export default async function FanAccessPage() {
   const isAuthenticated = !!user
   const proofItems = [
     {
-      label: 'Current focus',
-      value: PROMO_CONFIG.title || 'The Consultation',
+      label: 'Current premiere',
+      value: 'The Consultation EP',
     },
     {
-      label: 'Official music',
-      value: `${releases.length} releases live`,
+      label: 'Exclusive window',
+      value: 'Site-first through April 30',
     },
     {
-      label: 'Official videos',
-      value: `${videos.length} visuals available`,
+      label: 'Streaming release',
+      value: CONSULTATION_RELEASE.streamingPlatformsDate,
     },
   ]
   const whatYouGet = [
@@ -72,7 +68,8 @@ export default async function FanAccessPage() {
     <>
       <section className="px-6 pb-20 pt-32 text-center md:pb-28 md:pt-40">
         <div className="mx-auto max-w-4xl">
-          <span className="mb-6 inline-block rounded-full border border-accent/30 bg-accent/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-accent/90 glow-text">
+          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-gold/90 glow-text">
+            <Crown className="h-3.5 w-3.5" />
             {hero.eyebrow}
           </span>
           <h1 className="font-serif text-5xl font-bold italic leading-tight text-balance sm:text-6xl md:text-7xl lg:text-8xl">
@@ -99,7 +96,7 @@ export default async function FanAccessPage() {
               size="lg"
               className="group h-14 min-w-[200px] w-full rounded-full bg-foreground px-8 text-base font-semibold text-background transition-all duration-300 hover:scale-105 hover:shadow-lg-dark active:scale-95 sm:w-auto"
             >
-              <Link href={isAuthenticated ? '/fan-hub' : '#signup'}>
+              <Link href={isAuthenticated ? '/the-consultation' : '#signup'}>
                 {isAuthenticated ? hero.authenticatedCta : hero.primaryCta}
               </Link>
             </Button>
@@ -110,7 +107,7 @@ export default async function FanAccessPage() {
                 size="lg"
                 className="group h-14 min-w-[200px] w-full rounded-full border-accent/40 bg-accent/5 px-8 text-base font-semibold text-foreground transition-all duration-300 hover:scale-105 hover:bg-accent/15 hover:shadow-md-dark active:scale-95 sm:w-auto"
               >
-                <Link href="/listen">Keep listening</Link>
+                <Link href="/fan-hub">Open Fan Hub</Link>
               </Button>
             ) : (
               <Button
@@ -125,32 +122,32 @@ export default async function FanAccessPage() {
           </div>
 
           <p className="mx-auto mt-6 max-w-2xl text-sm font-medium uppercase tracking-[0.22em] text-accent/85 sm:text-[0.8rem]">
-            Free entry. Immediate access to &quot;Leave Me Be.&quot; Future drops reach members before the public.
+            {CONSULTATION_RELEASE.liveBannerMessage}. {CONSULTATION_RELEASE.unlockMessage}
           </p>
 
           <div className="mt-10 grid gap-4 md:grid-cols-3">
-            <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] px-5 py-5 text-left shadow-lg-dark">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent/80">
-                Hear new music first
+            <div className="rounded-[1.6rem] border border-gold/20 bg-gold/[0.03] px-5 py-5 text-left shadow-lg-dark">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold/80">
+                Stream the EP first
               </p>
               <p className="mt-3 text-sm leading-6 text-muted-foreground/85">
-                Join free and get early access when the next Trey Trizzy drop is ready.
+                {CONSULTATION_RELEASE.siteFirstMessage}
               </p>
             </div>
-            <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] px-5 py-5 text-left shadow-lg-dark">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent/80">
-                Get exclusive drops
+            <div className="rounded-[1.6rem] border border-gold/20 bg-gold/[0.03] px-5 py-5 text-left shadow-lg-dark">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold/80">
+                Exclusive premiere access
               </p>
               <p className="mt-3 text-sm leading-6 text-muted-foreground/85">
-                Private tracks, rollout moments, and members-first releases live here first.
+                This is a birthday release celebration. Get in early for the full experience.
               </p>
             </div>
-            <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] px-5 py-5 text-left shadow-lg-dark">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent/80">
-                Download members-only tracks
+            <div className="rounded-[1.6rem] border border-gold/20 bg-gold/[0.03] px-5 py-5 text-left shadow-lg-dark">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold/80">
+                First to streaming
               </p>
               <p className="mt-3 text-sm leading-6 text-muted-foreground/85">
-                Start with the free &quot;Leave Me Be&quot; download and stay ready for future unlocks.
+                {CONSULTATION_RELEASE.streamingLaterMessage}
               </p>
             </div>
           </div>
@@ -186,8 +183,9 @@ export default async function FanAccessPage() {
             <h2 className="font-serif text-4xl font-bold italic">What you get</h2>
           </div>
           <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-            <div className="rounded-[2rem] border border-border/20 bg-secondary/20 p-10 shadow-xl-dark">
-              <span className="mb-5 inline-flex rounded-full bg-accent/15 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-accent/90">
+            <div className="rounded-[2rem] border border-gold/20 bg-gold/[0.03] p-10 shadow-xl-dark">
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-gold/15 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-gold/90">
+                <Crown className="h-3.5 w-3.5" />
                 {featuredBenefit.label}
               </span>
               <h3 className="mb-5 text-3xl font-semibold leading-tight">
@@ -201,9 +199,9 @@ export default async function FanAccessPage() {
               {benefits.map((item, i) => (
                 <div
                   key={i}
-                  className="group rounded-3xl bg-gradient-to-br from-secondary/50 to-secondary/20 p-8 shadow-lg-dark ring-1 ring-border/20 transition-all duration-300 hover:bg-secondary/40 hover:ring-accent/40"
+                  className="group rounded-3xl bg-gradient-to-br from-secondary/50 to-secondary/20 p-8 shadow-lg-dark ring-1 ring-border/20 transition-all duration-300 hover:bg-secondary/40 hover:ring-gold/40"
                 >
-                  <item.icon className="mb-5 h-8 w-8 text-accent/80 transition-transform group-hover:scale-110 group-hover:text-accent" />
+                  <item.icon className="mb-5 h-8 w-8 text-gold/80 transition-transform group-hover:scale-110 group-hover:text-gold" />
                   <h3 className="mb-3 text-lg font-semibold">{item.title}</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground/80">
                     {item.desc}
@@ -340,17 +338,14 @@ export default async function FanAccessPage() {
                       You&apos;re already inside
                     </h2>
                     <p className="mt-5 text-base leading-7 text-muted-foreground/80">
-                      Your Fan Access account is active. Step into Fan Hub, grab what is
-                      unlocked now, and stay ready for the next private drop.
+                      Your Fan Access account is active. Step straight into The Consultation for the cleanest premiere path, then circle back through Fan Hub for the deeper member-side experience.
                     </p>
 
                     <div className="mt-8 rounded-[1.5rem] border border-accent/15 bg-accent/8 p-5">
                       <div className="flex items-start gap-3">
                         <ShieldCheck className="mt-0.5 h-5 w-5 text-accent" />
                         <p className="text-sm leading-6 text-foreground/90">
-                          Your next step is simple: enter Fan Hub, keep up with direct
-                          updates, and stay close to anything tied to The Consultation
-                          rollout.
+                          Your next step is simple: enter The Consultation now for the cleanest path into the premiere, then come back through Fan Hub for the deeper member side.
                         </p>
                       </div>
                     </div>
@@ -361,7 +356,7 @@ export default async function FanAccessPage() {
                         size="lg"
                         className="h-14 w-full rounded-full bg-foreground px-8 text-base font-semibold text-background shadow-[0_18px_40px_rgba(0,0,0,0.26)] transition-all duration-300 hover:scale-[1.02] hover:shadow-lg-dark active:scale-[0.98]"
                       >
-                        <Link href="/fan-hub">Enter Fan Hub</Link>
+                        <Link href="/the-consultation">Enter The Consultation</Link>
                       </Button>
 
                       <Button
@@ -370,7 +365,7 @@ export default async function FanAccessPage() {
                         size="lg"
                         className="h-14 w-full rounded-full border-accent/40 bg-accent/5 px-8 text-base font-semibold text-foreground transition-all duration-300 hover:scale-[1.02] hover:bg-accent/15 hover:shadow-md-dark active:scale-[0.98]"
                       >
-                        <Link href="/listen">Explore the catalog</Link>
+                        <Link href="/fan-hub">Open Fan Hub</Link>
                       </Button>
                     </div>
                   </>
@@ -488,7 +483,7 @@ export default async function FanAccessPage() {
             {faq.map((item, i) => (
               <div
                 key={i}
-                className="rounded-2xl bg-secondary/20 p-6 ring-1 ring-border/20 md:p-8"
+                className="rounded-2xl bg-gold/[0.03] p-6 ring-1 ring-gold/20 md:p-8"
               >
                 <h3 className="mb-3 text-lg font-semibold">{item.q}</h3>
                 <p className="leading-relaxed text-muted-foreground/80">{item.a}</p>
@@ -501,14 +496,16 @@ export default async function FanAccessPage() {
       <section className="border-t border-border/10 bg-gradient-to-t from-secondary/30 to-transparent px-6 py-24 text-center">
         <div className="mx-auto max-w-2xl">
           <h2 className="mb-8 font-serif text-3xl font-bold italic md:text-5xl">
-            Ready to join?
+            {isAuthenticated ? 'Ready to enter?' : 'Ready to join?'}
           </h2>
           <Button
             asChild
             size="lg"
             className="group h-14 rounded-full bg-foreground px-10 text-base font-semibold text-background transition-all duration-300 hover:scale-105 hover:shadow-lg-dark active:scale-95"
           >
-            <Link href="#signup">Join free</Link>
+            <Link href={isAuthenticated ? '/the-consultation' : '#signup'}>
+              {isAuthenticated ? 'Enter The Consultation' : 'Join free'}
+            </Link>
           </Button>
         </div>
       </section>

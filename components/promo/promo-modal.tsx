@@ -1,27 +1,30 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { X } from 'lucide-react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { X, Crown, Lock } from 'lucide-react'
 import Image from 'next/image'
-import { PromoCountdown } from '@/components/promo/promo-countdown'
 import { PROMO_CONFIG, PROMO_ENABLED } from '@/lib/promo-config'
+import { CONSULTATION_RELEASE } from '@/lib/consultation-release'
 import { cn } from '@/lib/utils'
+import { shouldHideAppShell } from '@/lib/shell-visibility'
+import { useAuthStatus } from '@/hooks/use-auth-status'
 
 export function PromoModal() {
+  const pathname = usePathname()
+  const { authReady, isAuthenticated } = useAuthStatus()
   const [isVisible, setIsVisible] = useState(false)
   const [shouldRender, setShouldRender] = useState(false)
 
   useEffect(() => {
-    // Check if modal was already dismissed
     const dismissed = localStorage.getItem(`${PROMO_CONFIG.dismissKey}-modal`)
     if (dismissed) {
       return
     }
 
-    // Show modal after delay
     const timer = setTimeout(() => {
       setShouldRender(true)
-      // Small delay for animation
       setTimeout(() => setIsVisible(true), 50)
     }, PROMO_CONFIG.modalDelayMs)
 
@@ -40,39 +43,38 @@ export function PromoModal() {
     }
   }
 
-  if (!PROMO_ENABLED || !PROMO_CONFIG.showModal || !shouldRender) {
+  if (!PROMO_ENABLED || !PROMO_CONFIG.showModal || !shouldRender || shouldHideAppShell(pathname)) {
     return null
   }
+
+  const primaryHref = authReady && isAuthenticated ? '/the-consultation' : '/fan-access?premiere=true'
+  const primaryLabel = authReady && isAuthenticated ? 'Enter The Consultation' : 'Unlock The Consultation'
 
   return (
     <div
       className={cn(
         'promo-modal-shell fixed inset-0 z-[100] flex items-center justify-center transition-all duration-400',
-        isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        isVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
       )}
       onClick={handleBackdropClick}
     >
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-background/80 backdrop-blur-md" />
-      
-      {/* Modal */}
+      <div className="absolute inset-0 bg-background/82 backdrop-blur-md" />
+
       <div
         className={cn(
           'promo-modal-card relative w-full max-w-md transform transition-all duration-400 ease-out',
-          isVisible ? 'scale-100 opacity-100 translate-y-0' : 'scale-95 opacity-0 translate-y-4'
+          isVisible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-4 scale-95 opacity-0'
         )}
       >
-        <div className="glass-strong rounded-2xl overflow-hidden shadow-xl-liquid">
-          {/* Close Button */}
+        <div className="glass-strong overflow-hidden rounded-2xl shadow-xl-liquid">
           <button
             onClick={handleDismiss}
-            className="absolute top-3 right-3 z-10 p-2 rounded-full bg-background/60 backdrop-blur-sm hover:bg-background/80 transition-colors"
+            className="absolute right-3 top-3 z-10 rounded-full bg-background/60 p-2 backdrop-blur-sm transition-colors hover:bg-background/80"
             aria-label="Close"
           >
             <X className="h-5 w-5 text-foreground" />
           </button>
-          
-          {/* Album Cover */}
+
           <div className="relative aspect-square w-full">
             <Image
               src={PROMO_CONFIG.coverImage}
@@ -82,55 +84,42 @@ export function PromoModal() {
               sizes="(max-width: 448px) 100vw, 448px"
               priority
             />
-            {/* Gradient overlay for text readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/15 to-transparent" />
           </div>
-          
-          {/* Content */}
-          <div className="relative px-6 pb-6 -mt-24">
-            {/* Tag */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/20 border border-gold/30 mb-4">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
-              <span className="text-xs font-medium text-gold uppercase tracking-wider">
-                {PROMO_CONFIG.tagline}
+
+          <div className="relative -mt-28 px-6 pb-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/18 px-3 py-1">
+              <Crown className="h-3.5 w-3.5 text-gold" />
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+                World Premiere
               </span>
             </div>
-            
-            {/* Title */}
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-1 text-balance">
-              {PROMO_CONFIG.title}
+
+            <h2 className="mt-4 text-3xl font-serif font-bold text-foreground text-balance">
+              {CONSULTATION_RELEASE.liveBannerMessage}
             </h2>
-            
-            {/* Artist */}
-            <p className="text-lg text-muted-foreground mb-4">
-              {PROMO_CONFIG.artist}
-            </p>
-            
-            {/* Subtext */}
-            <p className="text-sm text-muted-foreground mb-6">
-              {PROMO_CONFIG.modalSubtext}
+            <p className="mt-3 text-sm leading-6 text-foreground/78">
+              The official Trey Trizzy birthday release is live now on TreyTrizzy.com. {CONSULTATION_RELEASE.liveSubMessage}. {CONSULTATION_RELEASE.unlockMessage}
             </p>
 
-            <div className="mb-6">
-              <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gold/80">
-                Countdown to midnight April 23
-              </p>
-              <PromoCountdown variant="panel" />
-            </div>
-            
-            {/* CTA Button */}
-            {PROMO_CONFIG.ctaUrl ? (
-              <a
-                href={PROMO_CONFIG.ctaUrl}
-                className="flex items-center justify-center w-full py-3 px-6 rounded-xl bg-gold text-background font-semibold hover:bg-gold-muted transition-colors"
-              >
-                {PROMO_CONFIG.ctaText}
-              </a>
-            ) : (
-              <div className="flex items-center justify-center w-full py-3 px-6 rounded-xl bg-gold/20 border border-gold/30 text-gold font-semibold">
-                {PROMO_CONFIG.ctaText}
+            <div className="mt-5 rounded-2xl border border-white/10 bg-black/25 p-4">
+              <div className="flex items-start gap-3">
+                <Lock className="mt-0.5 h-4 w-4 text-gold" />
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Premiere access rule</p>
+                  <p className="mt-1 text-sm leading-6 text-foreground/72">
+                    {CONSULTATION_RELEASE.siteFirstMessage} {CONSULTATION_RELEASE.streamingLaterMessage}
+                  </p>
+                </div>
               </div>
-            )}
+            </div>
+
+            <Link
+              href={primaryHref}
+              className="mt-6 flex w-full items-center justify-center rounded-xl bg-gold px-6 py-3 font-semibold text-background transition-colors hover:bg-gold-muted"
+            >
+              {primaryLabel}
+            </Link>
           </div>
         </div>
       </div>

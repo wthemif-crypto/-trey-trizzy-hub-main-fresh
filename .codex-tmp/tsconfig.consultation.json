@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "../app/the-consultation/page.tsx",
+    "../app/the-consultation/lookbook/page.tsx",
+    "../app/the-consultation/lyric-book/page.tsx",
+    "../components/home/consultation-home-takeover.tsx",
+    "../lib/consultation-book.ts",
+    "../lib/fan-access.ts",
+    "../data/consultation/consultation-book.json"
+  ],
+  "exclude": []
+}

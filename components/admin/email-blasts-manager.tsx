@@ -336,17 +336,17 @@ export function EmailBlastsManager({
 
   return (
     <>
-      <div className="grid gap-6 xl:grid-cols-[1.25fr_0.9fr]">
-        <div className="space-y-6">
-          <Card>
-            <CardHeader className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-              <div>
-                <CardTitle>Compose Campaign</CardTitle>
-                <CardDescription>
+      <div className="grid min-w-0 max-w-full gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.9fr)]">
+        <div className="min-w-0 max-w-full space-y-5">
+          <Card className="min-w-0 max-w-full overflow-hidden">
+            <CardHeader className="flex flex-col gap-4 pb-3 md:flex-row md:items-start md:justify-between">
+              <div className="min-w-0 space-y-2">
+                <CardTitle className="text-lg sm:text-2xl">Compose Campaign</CardTitle>
+                <CardDescription className="max-w-2xl text-sm leading-6">
                   Draft first, preview in-brand, send a test to contact@treytrizzy.com, then confirm a live blast.
                 </CardDescription>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid w-full min-w-0 max-w-full grid-cols-1 gap-2 min-[430px]:grid-cols-2 md:flex md:w-auto md:flex-wrap">
                 <Button
                   type="button"
                   variant="outline"
@@ -355,6 +355,7 @@ export function EmailBlastsManager({
                     setDraft(toDraft(undefined, defaultPhysicalAddress))
                     setFlash(null)
                   }}
+                  className="h-11 justify-center rounded-full md:h-10"
                 >
                   New Draft
                 </Button>
@@ -363,6 +364,7 @@ export function EmailBlastsManager({
                   variant="outline"
                   onClick={saveDraft}
                   disabled={busyAction !== null || hasSchemaIssues}
+                  className="h-11 justify-center rounded-full md:h-10"
                 >
                   {busyAction === 'save' ? <RefreshCw className="mr-2 h-4 w-4 animate-spin" /> : null}
                   Save Draft
@@ -372,6 +374,7 @@ export function EmailBlastsManager({
                   variant="outline"
                   onClick={sendTest}
                   disabled={busyAction !== null || hasSetupIssues}
+                  className="h-11 justify-center rounded-full md:h-10"
                 >
                   {busyAction === 'test' ? <RefreshCw className="mr-2 h-4 w-4 animate-spin" /> : <Mail className="mr-2 h-4 w-4" />}
                   Send Test
@@ -380,13 +383,14 @@ export function EmailBlastsManager({
                   type="button"
                   onClick={() => setConfirmOpen(true)}
                   disabled={busyAction !== null || hasSetupIssues}
+                  className="h-11 justify-center rounded-full md:h-10"
                 >
                   {busyAction === 'send' ? <RefreshCw className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
                   Confirm Send
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4 sm:space-y-5">
               {hasSetupIssues ? (
                 <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
                   <div className="flex items-start gap-3">
@@ -419,16 +423,16 @@ export function EmailBlastsManager({
                 </div>
               ) : null}
 
-              <div className="rounded-[1.75rem] border-2 border-accent/45 bg-[linear-gradient(180deg,rgba(132,92,255,0.16),rgba(15,16,24,0.98))] p-4 shadow-[0_0_0_1px_hsl(var(--accent)/0.15),0_18px_44px_rgba(0,0,0,0.22)] sm:p-5">
-                <div className="mb-4 flex flex-col gap-2 sm:mb-5">
+              <div className="min-w-0 max-w-full overflow-hidden rounded-[1.35rem] border border-accent/30 bg-[linear-gradient(180deg,rgba(132,92,255,0.12),rgba(15,16,24,0.98))] p-3.5 shadow-[0_0_0_1px_hsl(var(--accent)/0.1),0_14px_34px_rgba(0,0,0,0.16)] sm:rounded-[1.75rem] sm:p-5">
+                <div className="mb-3 flex flex-col gap-2 sm:mb-4">
                   <Badge className="w-fit border border-accent/40 bg-accent/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-accent shadow-[0_4px_12px_hsl(var(--accent)/0.12)]">
                     AI-Powered Drafting
                   </Badge>
                   <div className="space-y-1">
-                    <h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground sm:text-xl">
+                    <h3 className="text-[15px] font-semibold tracking-[-0.02em] text-foreground sm:text-xl">
                       AI Email Draft Assistant
                     </h3>
-                    <p className="max-w-3xl text-sm leading-6 text-foreground/80">
+                    <p className="max-w-3xl text-sm leading-5 text-foreground/80 sm:leading-6">
                       Generate a draft here, review it, and apply it directly into the live Compose Campaign form below.
                     </p>
                   </div>
@@ -437,11 +441,11 @@ export function EmailBlastsManager({
                 <EmailAiDraftAssistant onApplyDraft={applyAiDraft} />
               </div>
 
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="space-y-2">
+              <div className="grid min-w-0 gap-4 md:grid-cols-2">
+                <div className="min-w-0 space-y-2">
                   <Label>Template</Label>
                   <Select value={draft.content.templateKey} onValueChange={(value) => setTemplateKey(value as EmailTemplateKey)}>
-                    <SelectTrigger>
+                    <SelectTrigger className="h-11 min-w-0 w-full max-w-full rounded-2xl">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -454,7 +458,7 @@ export function EmailBlastsManager({
                   </Select>
                 </div>
 
-                <div className="space-y-2">
+                <div className="min-w-0 space-y-2">
                   <Label>Audience</Label>
                   <Select
                     value={draft.audienceFilter.kind}
@@ -470,7 +474,7 @@ export function EmailBlastsManager({
                       })
                     }
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="h-11 min-w-0 w-full max-w-full rounded-2xl">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -484,7 +488,7 @@ export function EmailBlastsManager({
               </div>
 
               {draft.audienceFilter.kind === 'tag' ? (
-                <div className="space-y-2">
+                <div className="min-w-0 space-y-2">
                   <Label>Tag</Label>
                   <Select
                     value={draft.audienceFilter.value || ''}
@@ -492,7 +496,7 @@ export function EmailBlastsManager({
                       updateDraft('audienceFilter', { kind: 'tag', value })
                     }
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="h-11 min-w-0 w-full max-w-full rounded-2xl">
                       <SelectValue placeholder="Choose a tag" />
                     </SelectTrigger>
                     <SelectContent>
@@ -511,7 +515,7 @@ export function EmailBlastsManager({
               ) : null}
 
               {draft.audienceFilter.kind === 'source' ? (
-                <div className="space-y-2">
+                <div className="min-w-0 space-y-2">
                   <Label>Signup Source</Label>
                   <Select
                     value={draft.audienceFilter.value || ''}
@@ -519,7 +523,7 @@ export function EmailBlastsManager({
                       updateDraft('audienceFilter', { kind: 'source', value })
                     }
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="h-11 min-w-0 w-full max-w-full rounded-2xl">
                       <SelectValue placeholder="Choose a signup source" />
                     </SelectTrigger>
                     <SelectContent>
@@ -537,29 +541,32 @@ export function EmailBlastsManager({
                 </div>
               ) : null}
 
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="space-y-2 md:col-span-2">
+              <div className="grid min-w-0 gap-4 md:grid-cols-2">
+                <div className="min-w-0 space-y-2 md:col-span-2">
                   <Label htmlFor="subject">Subject Line</Label>
                   <Input
                     id="subject"
+                    className="min-h-11 w-full max-w-full min-w-0 rounded-2xl"
                     value={draft.subject}
                     onChange={(event) => updateDraft('subject', event.target.value)}
                     placeholder="Subject line"
                   />
                 </div>
-                <div className="space-y-2 md:col-span-2">
+                <div className="min-w-0 space-y-2 md:col-span-2">
                   <Label htmlFor="preview">Preview Text</Label>
                   <Input
                     id="preview"
+                    className="min-h-11 w-full max-w-full min-w-0 rounded-2xl"
                     value={draft.previewText}
                     onChange={(event) => updateDraft('previewText', event.target.value)}
                     placeholder="Preview text shown in inboxes"
                   />
                 </div>
-                <div className="space-y-2 md:col-span-2">
+                <div className="min-w-0 space-y-2 md:col-span-2">
                   <Label htmlFor="heading">Email Heading</Label>
                   <Input
                     id="heading"
+                    className="min-h-11 w-full max-w-full min-w-0 rounded-2xl"
                     value={draft.content.heading}
                     onChange={(event) =>
                       setDraft((current) => ({
@@ -570,11 +577,12 @@ export function EmailBlastsManager({
                     placeholder="Main campaign heading"
                   />
                 </div>
-                <div className="space-y-2 md:col-span-2">
+                <div className="min-w-0 space-y-2 md:col-span-2">
                   <Label htmlFor="body">Body Copy</Label>
                   <Textarea
                     id="body"
                     rows={10}
+                    className="min-h-[13rem] w-full max-w-full min-w-0 rounded-[1.5rem]"
                     value={draft.content.body}
                     onChange={(event) =>
                       setDraft((current) => ({
@@ -585,10 +593,11 @@ export function EmailBlastsManager({
                     placeholder="Write the campaign message here"
                   />
                 </div>
-                <div className="space-y-2">
+                <div className="min-w-0 space-y-2">
                   <Label htmlFor="cta-label">CTA Label</Label>
                   <Input
                     id="cta-label"
+                    className="min-h-11 w-full max-w-full min-w-0 rounded-2xl"
                     value={draft.content.ctaLabel || ''}
                     onChange={(event) =>
                       setDraft((current) => ({
@@ -599,11 +608,12 @@ export function EmailBlastsManager({
                     placeholder="Stream Now"
                   />
                 </div>
-                <div className="space-y-2">
+                <div className="min-w-0 space-y-2">
                   <Label htmlFor="cta-url">CTA URL</Label>
                   <Input
                     id="cta-url"
                     type="url"
+                    className="min-h-11 w-full max-w-full min-w-0 rounded-2xl"
                     value={draft.content.ctaUrl || ''}
                     onChange={(event) =>
                       setDraft((current) => ({
@@ -614,11 +624,12 @@ export function EmailBlastsManager({
                     placeholder="https://..."
                   />
                 </div>
-                <div className="space-y-2 md:col-span-2">
+                <div className="min-w-0 space-y-2 md:col-span-2">
                   <Label htmlFor="physical-address">Mailing Address Footer</Label>
                   <Textarea
                     id="physical-address"
                     rows={3}
+                    className="w-full max-w-full min-w-0 rounded-[1.5rem]"
                     value={draft.content.physicalAddress || ''}
                     onChange={(event) =>
                       setDraft((current) => ({
@@ -633,14 +644,14 @@ export function EmailBlastsManager({
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="min-w-0 max-w-full overflow-hidden">
             <CardHeader>
               <CardTitle>Campaign History</CardTitle>
               <CardDescription>Recent drafts and sends.</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="w-full overflow-x-auto [-webkit-overflow-scrolling:touch] -mx-4 md:mx-0">
-                <Table>
+              <div className="w-full max-w-full overflow-x-auto rounded-2xl [-webkit-overflow-scrolling:touch]">
+                <Table className="min-w-[28rem] md:min-w-0">
                 <TableHeader>
                   <TableRow>
                   <TableHead className="whitespace-nowrap min-w-[180px] px-2 text-xs">Subject</TableHead>
@@ -691,8 +702,8 @@ export function EmailBlastsManager({
           </Card>
         </div>
 
-        <div className="space-y-6">
-          <Card>
+        <div className="min-w-0 max-w-full space-y-6">
+          <Card className="min-w-0 max-w-full overflow-hidden">
             <CardHeader>
               <CardTitle>Audience Snapshot</CardTitle>
               <CardDescription>
@@ -725,13 +736,13 @@ export function EmailBlastsManager({
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="min-w-0 max-w-full overflow-hidden">
             <CardHeader>
               <CardTitle>Preview</CardTitle>
               <CardDescription>Review copy, CTA, footer, and unsubscribe treatment before sending.</CardDescription>
             </CardHeader>
             <CardContent>
-              <Tabs defaultValue="desktop" className="space-y-4">
+              <Tabs defaultValue="desktop" className="min-w-0 max-w-full space-y-4">
                 <TabsList className="grid w-full grid-cols-2">
                   <TabsTrigger value="desktop">
                     <Eye className="mr-2 h-4 w-4" />
@@ -740,7 +751,7 @@ export function EmailBlastsManager({
                   <TabsTrigger value="html">HTML</TabsTrigger>
                 </TabsList>
                 <TabsContent value="desktop">
-                  <div className="overflow-hidden rounded-[28px] border border-border/40 bg-background">
+                  <div className="max-w-full overflow-hidden rounded-[28px] border border-border/40 bg-background">
                     <div
                       className="max-h-[820px] overflow-y-auto"
                       dangerouslySetInnerHTML={{ __html: previewHtml }}
@@ -748,7 +759,7 @@ export function EmailBlastsManager({
                   </div>
                 </TabsContent>
                 <TabsContent value="html">
-                  <pre className="max-h-[820px] overflow-auto rounded-2xl border border-border/40 bg-secondary/30 p-4 text-xs leading-6 text-muted-foreground">
+                  <pre className="max-h-[820px] max-w-full overflow-auto whitespace-pre-wrap break-words rounded-2xl border border-border/40 bg-secondary/30 p-4 text-xs leading-6 text-muted-foreground">
                     {previewHtml}
                   </pre>
                 </TabsContent>
@@ -756,7 +767,7 @@ export function EmailBlastsManager({
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="min-w-0 max-w-full overflow-hidden">
             <CardHeader>
               <CardTitle>Deliverability Checklist</CardTitle>
               <CardDescription>Complete this before sending real campaigns.</CardDescription>

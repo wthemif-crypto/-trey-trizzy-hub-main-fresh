@@ -56,7 +56,7 @@ export default async function VideoPage({ params }: Props) {
   ])
 
   if (video) {
-    const relatedVideos = officialVideos.filter((entry) => entry.id !== id).slice(0, 4)
+    const relatedVideos = officialVideos.filter((entry) => entry.id !== video.id).slice(0, 4)
     const relatedRelease = video.relatedReleaseId ? getReleaseById(video.relatedReleaseId) : null
 
     return (

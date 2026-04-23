@@ -3,16 +3,18 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { cn } from '@/lib/utils'
-import { Search, Settings, LogOut } from 'lucide-react'
+import { Crown, Search, Settings, LogOut } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { SearchModal } from '@/components/search/search-modal'
 import { HeaderStatBadge } from '@/components/navigation/header-stat-badge'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { ShareButton } from '@/components/ui/share-button'
 import { useAuthStatus } from '@/hooks/use-auth-status'
+import { shouldHideAppShell } from '@/lib/shell-visibility'
 
 const baseNavItems = [
   { label: 'Hub', href: '/' },
+  { label: 'The Consultation', href: '/the-consultation', isPremiere: true },
   { label: 'Latest', href: '/latest' },
   { label: 'Listen', href: '/listen' },
   { label: 'Watch', href: '/watch' },
@@ -43,7 +45,7 @@ export function DesktopNav() {
     router.push('/')
   }
 
-  if (pathname?.startsWith('/admin')) return null
+  if (pathname?.startsWith('/admin') || shouldHideAppShell(pathname)) return null
 
   return (
     <>
@@ -67,6 +69,7 @@ export function DesktopNav() {
                     const isActive =
                       pathname === item.href ||
                       (item.href !== '/' && pathname?.startsWith(item.href))
+                    const isPremiere = 'isPremiere' in item && item.isPremiere
 
                     return (
                       <Link
@@ -76,9 +79,12 @@ export function DesktopNav() {
                           'rounded-full px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-all duration-300 xl:px-4',
                           isActive
                             ? 'bg-white/10 text-foreground shadow-sm shadow-black/10'
-                            : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'
+                            : isPremiere
+                              ? 'border border-gold/35 bg-gradient-to-r from-gold/18 via-amber/12 to-gold/18 text-gold shadow-[0_0_24px_rgba(179,137,58,0.18)]'
+                              : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'
                         )}
                       >
+                        {isPremiere && <Crown className="mr-1.5 inline-block h-3 w-3" />}
                         {item.label}
                       </Link>
                     )

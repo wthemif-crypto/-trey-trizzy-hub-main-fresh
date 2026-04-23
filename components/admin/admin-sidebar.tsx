@@ -160,20 +160,8 @@ export function AdminSidebar({ userRole = 'admin' }: AdminSidebarProps) {
         </div>
       </aside>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/8 bg-[linear-gradient(180deg,rgba(9,10,16,0.88),rgba(7,7,12,0.98))] px-2 pb-[calc(0.55rem+env(safe-area-inset-bottom,0px))] pt-2.5 shadow-[0_-24px_70px_rgba(0,0,0,0.42)] backdrop-blur-xl md:hidden">
-        <div className="mb-2 flex items-center justify-between px-2">
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent/80">
-              Trey Trizzy
-            </p>
-            <p className="text-xs text-muted-foreground">Artist Command</p>
-          </div>
-          <div className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
-            Live
-          </div>
-        </div>
-
-        <div className="grid grid-cols-5 gap-1">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/8 bg-[linear-gradient(180deg,rgba(9,10,16,0.88),rgba(7,7,12,0.98))] px-2.5 pb-[calc(0.45rem+env(safe-area-inset-bottom,0px))] pt-1.5 shadow-[0_-18px_48px_rgba(0,0,0,0.32)] backdrop-blur-xl md:hidden">
+        <div className="grid grid-cols-5 gap-1.5">
           {mobileDockItems.map((href) => {
             const item = ADMIN_NAV_GROUPS.flatMap((group) => group.items).find((entry) => entry.href === href)
             if (!item) return null
@@ -188,23 +176,23 @@ export function AdminSidebar({ userRole = 'admin' }: AdminSidebarProps) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'flex flex-col items-center gap-1 rounded-2xl border px-2 py-2.5 text-center transition-all',
+                  'flex min-w-0 flex-col items-center gap-1 rounded-[1.15rem] border px-1 py-1.5 text-center transition-all',
                   isActive
-                    ? 'border-accent/24 bg-accent/14 text-accent shadow-[0_10px_24px_hsl(var(--accent)/0.12)]'
+                    ? 'border-accent/24 bg-accent/14 text-accent shadow-[0_8px_18px_hsl(var(--accent)/0.1)]'
                     : 'border-transparent text-muted-foreground hover:border-white/8 hover:bg-white/5',
                 )}
               >
                 <div
                   className={cn(
-                    'flex h-9 w-9 items-center justify-center rounded-xl border transition-all',
+                    'flex h-8 w-8 items-center justify-center rounded-xl border transition-all',
                     isActive
                       ? 'border-accent/25 bg-accent/14'
                       : 'border-white/8 bg-white/5',
                   )}
                 >
-                  <Icon className="h-4.5 w-4.5" />
+                  <Icon className="h-4 w-4" />
                 </div>
-                <span className="text-[10px] font-medium leading-none">
+                <span className="truncate text-[9px] font-medium uppercase tracking-[0.12em] leading-none">
                   {item.shortLabel ?? item.label}
                 </span>
               </Link>

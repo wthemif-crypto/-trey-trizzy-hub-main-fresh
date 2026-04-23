@@ -1,7 +1,7 @@
 import 'server-only'
 
 import crypto from 'node:crypto'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient as createSupabaseAdminClient } from '@/lib/supabase/admin'
 import {
   MARKETING_CONSENT_TEXT,
   buildCampaignBodies,
@@ -13,6 +13,8 @@ import {
 import { getMarketingIdentity, sendMarketingEmail } from '@/lib/email-provider'
 
 export type SubscriberStatus = 'subscribed' | 'unsubscribed' | 'bounced' | 'complained'
+
+export const createAdminClient = createSupabaseAdminClient
 
 export interface FanSubscriber {
   id: string

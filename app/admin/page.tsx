@@ -1,3 +1,5 @@
+<<<<<<< ours
+<<<<<<< ours
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import {
@@ -90,8 +92,15 @@ type EngagementEventRecord = {
 }
 
 type SiteSettingRecord = {
-  key: string
-  value: Record<string, unknown>
+  site_title?: string | null
+  artist_name?: string | null
+  featured_release_id?: string | null
+  maintenance_mode?: boolean | null
+  newsletter_enabled?: boolean | null
+  hero_headline?: string | null
+  hero_subheadline?: string | null
+  footer_text?: string | null
+  [key: string]: unknown
 }
 
 function formatShortDate(value: string) {
@@ -119,6 +128,70 @@ function formatRelativeBucket(dateString: string) {
   if (diffDays < 7) return `Updated ${diffDays}d ago`
   return `Updated ${formatShortDate(dateString)}`
 }
+=======
+=======
+>>>>>>> theirs
+import Image from 'next/image'
+import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import { Disc3, Video, FileText, Music, TrendingUp, Users, Clock, Zap } from 'lucide-react'
+
+import { FanMailPanel } from '@/components/admin/fan-mail-panel'
+import { FanPostsManager } from '@/components/admin/fan-posts-manager'
+import { MessagesPanel } from '@/components/admin/messages-panel'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { getAdminSession } from '@/lib/admin-auth'
+import { createClient } from '@/lib/supabase/server'
+
+const quickActions = [
+  { label: 'Add Release', href: '/admin/releases', icon: Disc3 },
+  { label: 'Upload Video', href: '/admin/videos', icon: Video },
+  { label: 'Write Post', href: '/admin/posts', icon: FileText },
+  { label: 'Site Settings', href: '/admin/settings', icon: Zap },
+]
+>>>>>>> theirs
+
+interface DashboardContent {
+  id: string
+  title: string
+  type?: string
+  thumbnail_url: string | null
+  created_at: string
+  metadata?: Record<string, unknown> | null
+}
+
+
+function getTrackCount(release: DashboardContent): number {
+  const metadata = release.metadata ?? {}
+  const tracks = metadata.tracks
+  const trackCount = metadata.track_count
+
+  if (Array.isArray(tracks)) return tracks.length
+  if (typeof trackCount === 'number') return trackCount
+
+  return 0
+}
+
+interface DashboardContent {
+  id: string
+  title: string
+  type?: string
+  thumbnail_url: string | null
+  created_at: string
+  metadata?: Record<string, unknown> | null
+}
+
+
+function getTrackCount(release: DashboardContent): number {
+  const metadata = release.metadata ?? {}
+  const tracks = metadata.tracks
+  const trackCount = metadata.track_count
+
+  if (Array.isArray(tracks)) return tracks.length
+  if (typeof trackCount === 'number') return trackCount
+
+  return 0
+}
 
 export default async function AdminDashboard() {
   const session = await getAdminSession()
@@ -127,6 +200,8 @@ export default async function AdminDashboard() {
     redirect('/admin/login')
   }
 
+<<<<<<< ours
+<<<<<<< ours
   const hasSupabaseEnv = Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
@@ -169,7 +244,7 @@ export default async function AdminDashboard() {
           .order('engagement_score', { ascending: false })
           .limit(5),
         db.from('release_engagement_events').select('section, occurred_at').order('occurred_at', { ascending: false }).limit(250),
-        db.from('site_settings').select('key, value'),
+        db.from('site_settings').select('*').single(),
       ])
     : [
         { data: null },
@@ -191,7 +266,7 @@ export default async function AdminDashboard() {
   const campaigns = ((campaignsResult.data as CampaignRecord[] | null) ?? []).filter(Boolean)
   const engagementScores = ((engagementScoresResult.data as EngagementScoreRecord[] | null) ?? []).filter(Boolean)
   const engagementEvents = ((engagementEventsResult.data as EngagementEventRecord[] | null) ?? []).filter(Boolean)
-  const settings = ((settingsResult.data as SiteSettingRecord[] | null) ?? []).filter(Boolean)
+  const settings = (settingsResult.data as SiteSettingRecord | null) ?? null
 
   const now = Date.now()
   const sevenDaysAgo = now - 1000 * 60 * 60 * 24 * 7
@@ -239,8 +314,9 @@ export default async function AdminDashboard() {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 4)
 
-  const settingKeys = settings.map((entry) => entry.key)
-  const statusMode = staticSiteSettings.maintenanceMode ? 'Maintenance' : 'Live'
+  const settingKeys = settings ? Object.keys(settings).filter((key) => settings[key] !== null && settings[key] !== undefined) : []
+  const maintenanceEnabled = settings?.maintenance_mode ?? staticSiteSettings.maintenanceMode
+  const statusMode = maintenanceEnabled ? 'Maintenance' : 'Live'
   const promoState = PROMO_ENABLED && PROMO_CONFIG.showBanner ? 'Promo banner active' : 'No promo banner'
 
   const recentActivity = [
@@ -298,7 +374,7 @@ export default async function AdminDashboard() {
   ]
 
   return (
-    <div className="space-y-8 pb-8">
+    <div className="space-y-6 pb-4 px-4 md:space-y-8 md:pb-8 md:px-0">
       <AdminPageIntro
         eyebrow="Premium Admin Dashboard"
         title="Artist Command Dashboard"
@@ -309,6 +385,101 @@ export default async function AdminDashboard() {
               <Button className="rounded-full bg-accent px-5 text-accent-foreground shadow-[0_10px_28px_hsl(var(--accent)/0.22)]">
                 Launch Email Studio
               </Button>
+=======
+=======
+>>>>>>> theirs
+  const supabase = await createClient()
+
+  const [releasesResult, postsResult, videosResult] = await Promise.all([
+    supabase
+      .from('content')
+      .select('id, title, type, thumbnail_url, created_at, metadata')
+      .eq('type', 'music')
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('content')
+      .select('id, title, type, thumbnail_url, created_at, metadata')
+      .eq('type', 'article')
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('content')
+      .select('id, title, type, thumbnail_url, created_at')
+      .eq('type', 'video')
+      .order('created_at', { ascending: false }),
+  ])
+
+  const releases: DashboardContent[] = releasesResult.error ? [] : (releasesResult.data ?? [])
+  const posts: DashboardContent[] = postsResult.error ? [] : (postsResult.data ?? [])
+  const videos: DashboardContent[] = videosResult.error ? [] : (videosResult.data ?? [])
+
+  const tracks = releases.reduce((total, release) => total + getTrackCount(release), 0)
+  const recentReleases = releases.slice(0, 3)
+  const recentPosts = posts.slice(0, 3)
+
+  const stats = [
+    {
+      title: 'Releases',
+      value: releases.length.toString(),
+      description: 'Total releases',
+      icon: Disc3,
+      href: '/admin/releases',
+      color: 'text-blue-500',
+      bgColor: 'bg-blue-500/10',
+    },
+    {
+      title: 'Tracks',
+      value: tracks.toString(),
+      description: 'Total tracks',
+      icon: Music,
+      href: '/admin/releases',
+      color: 'text-emerald-500',
+      bgColor: 'bg-emerald-500/10',
+    },
+    {
+      title: 'Videos',
+      value: videos.length.toString(),
+      description: 'Total videos',
+      icon: Video,
+      href: '/admin/videos',
+      color: 'text-purple-500',
+      bgColor: 'bg-purple-500/10',
+    },
+    {
+      title: 'Posts',
+      value: posts.length.toString(),
+      description: 'Blog posts',
+      icon: FileText,
+      href: '/admin/posts',
+      color: 'text-amber-500',
+      bgColor: 'bg-amber-500/10',
+    },
+  ]
+
+  return (
+    <div className="space-y-8 pb-20 md:pb-8">
+      <div>
+        <h2 className="text-2xl font-bold tracking-tight">Welcome back, {session.username}</h2>
+        <p className="text-muted-foreground">Here is an overview of your artist hub.</p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((stat) => {
+          const Icon = stat.icon
+          return (
+            <Link key={stat.title} href={stat.href}>
+              <Card className="transition-all hover:border-border hover:shadow-md">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">{stat.title}</CardTitle>
+                  <div className={`rounded-lg p-2 ${stat.bgColor}`}>
+                    <Icon className={`h-4 w-4 ${stat.color}`} />
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-3xl font-bold">{stat.value}</div>
+                  <p className="text-xs text-muted-foreground">{stat.description}</p>
+                </CardContent>
+              </Card>
+>>>>>>> theirs
             </Link>
             <Link href="/admin/site-controls">
               <Button variant="outline" className="rounded-full border-white/10 bg-white/5">
@@ -350,7 +521,8 @@ export default async function AdminDashboard() {
         />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+<<<<<<< ours
+      <div className="grid gap-4 md:gap-6 xl:grid-cols-[1.2fr_0.8fr]">
         <AdminModuleCard
           eyebrow="Overview"
           title="Site Status & Quick Control"
@@ -358,22 +530,22 @@ export default async function AdminDashboard() {
           icon={Gauge}
           tone="accent"
         >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-3xl border border-white/8 bg-background/60 p-5">
+          <div className="grid gap-3 sm:grid-cols-2 md:gap-4">
+            <div className="rounded-3xl border border-white/8 bg-background/60 p-4 md:p-5">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-medium text-foreground">Current site mode</p>
                 <AdminStatusPill label={statusMode} tone={statusMode === 'Live' ? 'emerald' : 'rose'} />
               </div>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              <p className="mt-2 text-sm leading-5 text-muted-foreground md:mt-3 md:leading-6">
                 {promoState}. Homepage hero and featured release can be adjusted from Settings and Site Controls.
               </p>
             </div>
-            <div className="rounded-3xl border border-white/8 bg-background/60 p-5">
+            <div className="rounded-3xl border border-white/8 bg-background/60 p-4 md:p-5">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-medium text-foreground">Current release pulse</p>
                 <AdminStatusPill label={latestReleaseScore ? `${latestReleaseScore.engagement_score} score` : 'Monitoring'} tone="amber" />
               </div>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              <p className="mt-2 text-sm leading-5 text-muted-foreground md:mt-3 md:leading-6">
                 {latestRelease
                   ? `${latestRelease.title} is the latest release in rotation.`
                   : 'No featured release has been surfaced in the dashboard yet.'}
@@ -381,7 +553,7 @@ export default async function AdminDashboard() {
             </div>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-4">
             {quickActions.map((action) => {
               const Icon = action.icon
 
@@ -389,16 +561,16 @@ export default async function AdminDashboard() {
                 <Link
                   key={action.label}
                   href={action.href}
-                  className="group rounded-3xl border border-white/8 bg-background/55 p-5 transition-all hover:border-accent/20 hover:bg-background/70"
+                  className="group rounded-3xl border border-white/8 bg-background/55 p-4 transition-all hover:border-accent/20 hover:bg-background/70 md:p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/8 bg-accent/10 text-accent">
+                    <div className="space-y-2.5">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/8 bg-accent/10 text-accent md:h-11 md:w-11">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-base font-semibold text-foreground">{action.label}</p>
-                        <p className="mt-2 text-sm leading-6 text-muted-foreground">{action.description}</p>
+                        <p className="text-sm font-semibold text-foreground md:text-base">{action.label}</p>
+                        <p className="mt-1.5 text-sm leading-5 text-muted-foreground md:mt-2 md:leading-6">{action.description}</p>
                       </div>
                     </div>
                     <ArrowUpRight className="mt-1 h-4 w-4 text-muted-foreground transition-colors group-hover:text-accent" />
@@ -442,7 +614,7 @@ export default async function AdminDashboard() {
         </AdminModuleCard>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid gap-4 md:gap-6 xl:grid-cols-[1.1fr_0.9fr]">
         <AdminModuleCard
           eyebrow="Growth"
           title="Audience & Email Studio"
@@ -451,16 +623,16 @@ export default async function AdminDashboard() {
           tone="accent"
           href="/admin/email-blasts"
         >
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-white/8 bg-background/55 p-4">
+          <div className="grid gap-3 sm:grid-cols-3 md:gap-4">
+            <div className="min-w-0 rounded-2xl border border-white/8 bg-background/55 p-3.5 md:p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Scheduled blasts</p>
               <p className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-foreground">{scheduledCampaigns}</p>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-background/55 p-4">
+            <div className="min-w-0 rounded-2xl border border-white/8 bg-background/55 p-3.5 md:p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Sent campaigns</p>
               <p className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-foreground">{sentCampaigns}</p>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-background/55 p-4">
+            <div className="min-w-0 rounded-2xl border border-white/8 bg-background/55 p-3.5 md:p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Delivered emails</p>
               <p className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-foreground">{totalDelivered}</p>
             </div>
@@ -495,9 +667,9 @@ export default async function AdminDashboard() {
           tone="amber"
           href="/admin/releases"
         >
-          <div className="rounded-3xl border border-white/8 bg-background/60 p-5">
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-2">
+          <div className="rounded-3xl border border-white/8 bg-background/60 p-4 md:p-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+              <div className="min-w-0 space-y-2">
                 <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Latest release</p>
                 <p className="text-2xl font-semibold tracking-[-0.04em] text-foreground">
                   {latestRelease?.title ?? 'No release loaded'}
@@ -510,19 +682,95 @@ export default async function AdminDashboard() {
                 label={latestReleaseScore ? `${latestReleaseScore.engagement_score} engagement` : 'No score yet'}
                 tone="amber"
               />
+=======
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Disc3 className="h-5 w-5" />
+              Recent Releases
+            </CardTitle>
+            <CardDescription>Your latest music releases</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {recentReleases.map((release) => (
+                <div key={release.id} className="flex items-center gap-4">
+                  <div className="relative h-12 w-12 overflow-hidden rounded-lg bg-secondary">
+                    {release.thumbnail_url ? (
+                      <Image
+                        src={release.thumbnail_url}
+                        alt={release.title}
+                        fill
+                        className="object-cover"
+                        sizes="48px"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center">
+                        <Music className="h-5 w-5 text-muted-foreground" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium">{release.title}</p>
+                    <p className="text-sm text-muted-foreground capitalize">{release.type ?? 'music'}</p>
+                  </div>
+                  <span className="text-xs text-muted-foreground">
+                    {new Date(release.created_at).toLocaleDateString()}
+                  </span>
+                </div>
+              ))}
+              {recentReleases.length === 0 && (
+                <p className="py-4 text-center text-sm text-muted-foreground">No releases yet</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <FileText className="h-5 w-5" />
+              Recent Posts
+            </CardTitle>
+            <CardDescription>Your latest blog posts</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {recentPosts.map((post) => (
+                <div key={post.id} className="flex items-center gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary">
+                    <FileText className="h-5 w-5 text-muted-foreground" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium">{post.title}</p>
+                    <p className="text-sm capitalize text-muted-foreground">
+                      {typeof post.metadata?.category === 'string' ? post.metadata.category : 'uncategorized'}
+                    </p>
+                  </div>
+                  <span className="text-xs text-muted-foreground">
+                    {new Date(post.created_at).toLocaleDateString()}
+                  </span>
+                </div>
+              ))}
+              {recentPosts.length === 0 && (
+                <p className="py-4 text-center text-sm text-muted-foreground">No posts yet</p>
+              )}
+>>>>>>> theirs
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-white/8 bg-background/55 p-4">
+<<<<<<< ours
+          <div className="grid gap-3 sm:grid-cols-3 md:gap-4">
+            <div className="rounded-2xl border border-white/8 bg-background/55 p-3.5 md:p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Press play clicks</p>
               <p className="mt-2 text-2xl font-semibold text-foreground">{latestReleaseScore?.press_play_clicks ?? 0}</p>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-background/55 p-4">
+            <div className="rounded-2xl border border-white/8 bg-background/55 p-3.5 md:p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Platform picks</p>
               <p className="mt-2 text-2xl font-semibold text-foreground">{latestReleaseScore?.choose_platform_clicks ?? 0}</p>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-background/55 p-4">
+            <div className="rounded-2xl border border-white/8 bg-background/55 p-3.5 md:p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Link taps</p>
               <p className="mt-2 text-2xl font-semibold text-foreground">{latestReleaseScore?.platform_pill_clicks ?? 0}</p>
             </div>
@@ -530,7 +778,8 @@ export default async function AdminDashboard() {
         </AdminModuleCard>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-3">
+<<<<<<< ours
+      <div className="grid gap-4 md:gap-6 xl:grid-cols-3">
         <AdminModuleCard
           eyebrow="Analytics"
           title="Top Pages & Traffic Signals"
@@ -563,7 +812,7 @@ export default async function AdminDashboard() {
               },
               {
                 label: 'Featured release',
-                value: latestRelease?.title ?? staticSiteSettings.featuredReleaseId ?? 'Not configured',
+                value: latestRelease?.title ?? settings?.featured_release_id ?? staticSiteSettings.featuredReleaseId ?? 'Not configured',
                 href: '/admin/releases',
               },
               {
@@ -598,15 +847,15 @@ export default async function AdminDashboard() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-white/8 bg-background/55 px-4 py-3 transition-colors hover:border-accent/18 hover:bg-background/70"
+                  className="flex items-start justify-between gap-3 rounded-2xl border border-white/8 bg-background/55 px-4 py-3 transition-colors hover:border-accent/18 hover:bg-background/70"
                 >
-                  <span className="flex items-center gap-3 text-sm font-medium text-foreground">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/8 bg-white/5 text-accent">
+                  <span className="flex min-w-0 items-center gap-3 text-sm font-medium text-foreground">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/8 bg-white/5 text-accent">
                       <Icon className="h-4 w-4" />
                     </span>
-                    {item.label}
+                    <span className="min-w-0 leading-5">{item.label}</span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                  <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                 </Link>
               )
             })}
@@ -614,7 +863,7 @@ export default async function AdminDashboard() {
         </AdminModuleCard>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_1fr_1fr]">
+      <div className="grid gap-4 md:gap-6 xl:grid-cols-[1fr_1fr_1fr]">
         <AdminModuleCard
           eyebrow="Library"
           title="Media & Release Inventory"
@@ -622,20 +871,64 @@ export default async function AdminDashboard() {
           icon={ImageIcon}
           tone="emerald"
         >
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-2">
-            <div className="rounded-2xl border border-white/8 bg-background/55 p-4">
+          <div className="grid gap-3 sm:grid-cols-2 md:gap-4 xl:grid-cols-2">
+            <div className="rounded-2xl border border-white/8 bg-background/55 p-3.5 md:p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Releases</p>
               <p className="mt-2 text-2xl font-semibold text-foreground">{releases.length || staticReleases.length}</p>
+=======
+=======
+>>>>>>> theirs
+      <div>
+        <h3 className="mb-4 text-lg font-semibold">Inbox</h3>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <MessagesPanel />
+          <FanMailPanel />
+        </div>
+      </div>
+
+      <div>
+        <h3 className="mb-4 text-lg font-semibold">Fan Engagement</h3>
+        <FanPostsManager />
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Card className="border-dashed">
+          <CardHeader className="flex flex-row items-center gap-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10">
+              <TrendingUp className="h-6 w-6 text-accent" />
             </div>
-            <div className="rounded-2xl border border-white/8 bg-background/55 p-4">
+            <div>
+              <CardTitle className="text-base">Connect Analytics</CardTitle>
+              <CardDescription>Track your performance</CardDescription>
+            </div>
+          </CardHeader>
+        </Card>
+
+        <Card className="border-dashed">
+          <CardHeader className="flex flex-row items-center gap-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10">
+              <Users className="h-6 w-6 text-accent" />
+>>>>>>> theirs
+            </div>
+            <div className="rounded-2xl border border-white/8 bg-background/55 p-3.5 md:p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Videos</p>
               <p className="mt-2 text-2xl font-semibold text-foreground">{videos.length}</p>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-background/55 p-4">
+<<<<<<< ours
+            <div className="rounded-2xl border border-white/8 bg-background/55 p-3.5 md:p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Posts</p>
               <p className="mt-2 text-2xl font-semibold text-foreground">{posts.length}</p>
+=======
+          </CardHeader>
+        </Card>
+
+        <Card className="border-dashed">
+          <CardHeader className="flex flex-row items-center gap-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10">
+              <Clock className="h-6 w-6 text-accent" />
+>>>>>>> theirs
             </div>
-            <div className="rounded-2xl border border-white/8 bg-background/55 p-4">
+            <div className="rounded-2xl border border-white/8 bg-background/55 p-3.5 md:p-4">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Media assets</p>
               <p className="mt-2 text-2xl font-semibold text-foreground">{mediaCount}</p>
             </div>
@@ -650,7 +943,7 @@ export default async function AdminDashboard() {
           tone="rose"
           href="/admin/announcements"
         >
-          <div className="rounded-3xl border border-white/8 bg-background/60 p-5">
+          <div className="rounded-3xl border border-white/8 bg-background/60 p-4 md:p-5">
             <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Current promo banner</p>
             <p className="mt-2 text-lg font-semibold text-foreground">
               {PROMO_ENABLED && PROMO_CONFIG.showBanner ? PROMO_CONFIG.bannerText : 'No active site banner'}

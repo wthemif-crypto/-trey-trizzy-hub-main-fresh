@@ -7,6 +7,10 @@ type CookieAdminSession = {
   exp: number
 }
 
+function hasCompletedOnboarding(value: unknown) {
+  return value === true || value === 'true'
+}
+
 function getCookieAdminSession(request: NextRequest): CookieAdminSession | null {
   const sessionCookie = request.cookies.get('admin_session')
 
@@ -126,6 +130,7 @@ export async function updateSession(request: NextRequest) {
       '/fan-access/premium',
       '/fan-hub',
     ]
+    const onboardingRoute = '/fan-hub/welcome'
 
     const guestOnlyRoutes = [
       '/auth/login',
@@ -144,13 +149,27 @@ export async function updateSession(request: NextRequest) {
     }
 
     if (
+      user &&
+      request.nextUrl.pathname.startsWith('/fan-hub') &&
+      !request.nextUrl.pathname.startsWith(onboardingRoute) &&
+      !hasCompletedOnboarding(user.user_metadata?.onboarding_completed)
+    ) {
+      const url = request.nextUrl.clone()
+      url.pathname = onboardingRoute
+      url.search = ''
+      return NextResponse.redirect(url)
+    }
+
+    if (
       guestOnlyRoutes.some((path) =>
         request.nextUrl.pathname.startsWith(path),
       ) &&
       user
     ) {
       const url = request.nextUrl.clone()
-      url.pathname = '/fan-hub'
+      url.pathname = hasCompletedOnboarding(user.user_metadata?.onboarding_completed)
+        ? '/fan-hub'
+        : onboardingRoute
       return NextResponse.redirect(url)
     }
 

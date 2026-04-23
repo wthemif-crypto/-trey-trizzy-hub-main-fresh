@@ -5,24 +5,41 @@ import { createClient } from '@/lib/supabase/server'
 
 export async function POST(request: NextRequest) {
   try {
-    // Verify admin session (supports both cookie-based and Supabase-based admin auth)
-    const session = await getAdminSession()
-    if (!session) {
-      return NextResponse.json({ error: 'Unauthorized - Admin access required' }, { status: 401 })
-    }
+    const supabase = await createClient()
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
 
     const formData = await request.formData()
     const file = formData.get('file') as File
     const folder = formData.get('folder') as string || 'uploads'
     const description = formData.get('description') as string || null
+    const normalizedFolder = folder.trim().replace(/^\/+|\/+$/g, '') || 'uploads'
+    const isProfileUpload =
+      normalizedFolder === 'profile' || normalizedFolder.startsWith('profile/')
 
     if (!file) {
       return NextResponse.json({ error: 'No file provided' }, { status: 400 })
     }
 
+    if (isProfileUpload) {
+      if (!user) {
+        return NextResponse.json({ error: 'You need to be signed in to upload a profile image' }, { status: 401 })
+      }
+    } else {
+      const session = await getAdminSession()
+      if (!session) {
+        return NextResponse.json({ error: 'Unauthorized - Admin access required' }, { status: 401 })
+      }
+    }
+
+    if (isProfileUpload && !file.type.startsWith('image/')) {
+      return NextResponse.json({ error: 'Profile images must be image files' }, { status: 400 })
+    }
+
     // Generate unique filename
     const timestamp = Date.now()
-    const filename = `${folder}/${timestamp}-${file.name}`
+    const filename = `${normalizedFolder}/${timestamp}-${file.name}`
 
     // Upload to Vercel Blob (public access for media files)
     const blob = await put(filename, file, {
@@ -30,7 +47,6 @@ export async function POST(request: NextRequest) {
     })
 
     // Store upload record in Supabase database
-    const supabase = await createClient()
     const { data: uploadRecord, error: dbError } = await supabase
       .from('uploads')
       .insert({
@@ -38,9 +54,10 @@ export async function POST(request: NextRequest) {
         pathname: blob.pathname,
         content_type: file.type,
         size: file.size,
-        folder: folder,
+        folder: normalizedFolder,
         is_public: true,
-        user_id: session.source === 'supabase' ? session.id : null,
+        user_id: user?.id ?? null,
+        description,
       })
       .select()
       .single()
@@ -59,6 +76,7 @@ export async function POST(request: NextRequest) {
     })
   } catch (error) {
     console.error('Upload error:', error)
-    return NextResponse.json({ error: 'Upload failed' }, { status: 500 })
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+    return NextResponse.json({ error: `Upload failed: ${errorMessage}` }, { status: 500 })
   }
 }

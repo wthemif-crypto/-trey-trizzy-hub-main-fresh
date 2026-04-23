@@ -1,0 +1,6 @@
+[admin-fan-mail] GET error: Error: Unauthorized
+    at s (C:\Users\info\trey-trizzy-hub\trey-trizzy-hub-main-fresh\.next\server\chunks\[root-of-the-server]__0j305bs._.js:1:1829)
+    at async A (C:\Users\info\trey-trizzy-hub\trey-trizzy-hub-main-fresh\.next\server\chunks\[root-of-the-server]__0_ve6f~._.js:1:3671)
+    at async l (C:\Users\info\trey-trizzy-hub\trey-trizzy-hub-main-fresh\.next\server\chunks\[root-of-the-server]__0_ve6f~._.js:1:8661)
+    at async o (C:\Users\info\trey-trizzy-hub\trey-trizzy-hub-main-fresh\.next\server\chunks\[root-of-the-server]__0_ve6f~._.js:1:9702)
+    at async Module.k [as handler] (C:\Users\info\trey-trizzy-hub\trey-trizzy-hub-main-fresh\.next\server\chunks\[root-of-the-server]__0_ve6f~._.js:1:10809)

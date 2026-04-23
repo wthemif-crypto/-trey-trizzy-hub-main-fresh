@@ -21,9 +21,17 @@ const storyParagraphs = [
   'I\'m building something real. This is only the beginning.',
 ]
 
-export function ArtistBio() {
+interface ArtistBioProps {
+  bio?: string
+  imageSrc?: string
+}
+
+export function ArtistBio({ bio, imageSrc }: ArtistBioProps) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const paragraphs = bio
+    ? bio.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean)
+    : storyParagraphs
 
   return (
     <section className="relative px-6 py-20 md:py-32">
@@ -50,7 +58,7 @@ export function ArtistBio() {
           className="relative mb-16 aspect-[16/9] overflow-hidden rounded-2xl"
         >
           <Image
-            src="/images/trey-studio.jpeg"
+            src={imageSrc || '/images/trey-studio.jpeg'}
             alt="Trey Trizzy in the studio"
             fill
             className="object-cover"
@@ -60,7 +68,7 @@ export function ArtistBio() {
         </motion.div>
 
         <div className="space-y-8">
-          {storyParagraphs.map((paragraph, i) => (
+          {paragraphs.map((paragraph, i) => (
             <motion.p
               key={i}
               initial={{ opacity: 0, y: 20 }}

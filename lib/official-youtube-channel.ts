@@ -315,7 +315,24 @@ export async function getFeaturedOfficialTreyTrizzyVideo() {
   )
 }
 
+function resolveLegacyVideoAlias(id: string) {
+  const directLegacyMatch = fallbackVideos.find((video) => video.id === id)
+  if (directLegacyMatch) {
+    const canonicalId = VIDEO_DATA[id]?.youtubeId
+    return canonicalId ?? id
+  }
+
+  const legacyEntry = Object.entries(VIDEO_DATA).find(([, value]) => value.youtubeId === id)
+  if (legacyEntry) {
+    return legacyEntry[1].youtubeId
+  }
+
+  return id
+}
+
 export async function getOfficialTreyTrizzyVideoById(id: string) {
   const videos = await getOfficialTreyTrizzyChannelVideos()
-  return videos.find((video) => video.id === id) ?? null
+  const resolvedId = resolveLegacyVideoAlias(id)
+
+  return videos.find((video) => video.id === resolvedId) ?? null
 }

@@ -4,7 +4,13 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 
-export function AboutHero() {
+interface AboutHeroProps {
+  artistName: string
+  shortBio: string
+  heroImage?: string
+}
+
+export function AboutHero({ artistName, shortBio, heroImage }: AboutHeroProps) {
   const [isLoaded, setIsLoaded] = useState(false)
 
   useEffect(() => {
@@ -16,8 +22,8 @@ export function AboutHero() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
-          src="/images/trey-rooftop.jpeg"
-          alt="Trey Trizzy on rooftop with city skyline"
+          src={heroImage || '/images/trey-rooftop.jpeg'}
+          alt={`${artistName} on rooftop with city skyline`}
           fill
           priority
           className="object-cover object-center"
@@ -38,7 +44,7 @@ export function AboutHero() {
         >
           {/* Main headline */}
           <h1 className="font-serif text-4xl font-bold italic leading-tight tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl">
-            Trey Trizzy.{' '}
+            {artistName}.{' '}
             <span className="text-[var(--gold)]">Built from pressure, vision, and timing.</span>
           </h1>
 
@@ -49,7 +55,7 @@ export function AboutHero() {
             transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80 md:text-xl"
           >
-            {'An independent artist turning real life, pressure, growth, and instinct into records that leave a mark.'}
+            {shortBio || 'An independent artist turning real life, pressure, growth, and instinct into records that leave a mark.'}
           </motion.p>
         </motion.div>
 

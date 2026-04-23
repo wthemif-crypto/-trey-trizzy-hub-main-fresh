@@ -1,56 +1,47 @@
 'use client'
 
-import { useState, useCallback } from 'react'
-import { useRouter } from 'next/navigation'
+import { useCallback, useState } from 'react'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import { Loader2, Upload, User, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Loader2, Upload, X, User } from 'lucide-react'
+import {
+  ADMIN_SOCIAL_PLATFORMS,
+  DEFAULT_ADMIN_SITE_SETTINGS,
+  type AdminSiteSettingsRecord,
+} from '@/lib/site-settings-defaults'
 
 interface SettingsFormProps {
-  settings?: {
-    id?: string
-    site_title: string
-    artist_name: string
-    artist_bio: string
-    short_bio: string
-    location: string
-    profile_image: string | null
-    hero_image: string | null
-    social_links: Record<string, string>
-    contact_email: string | null
-    newsletter_enabled: boolean
-    meta_description: string
-  } | null
+  settings?: AdminSiteSettingsRecord | null
 }
-
-const SOCIAL_PLATFORMS = [
-  { key: 'instagram', label: 'Instagram', placeholder: 'https://instagram.com/...' },
-  { key: 'twitter', label: 'Twitter / X', placeholder: 'https://twitter.com/...' },
-  { key: 'tiktok', label: 'TikTok', placeholder: 'https://tiktok.com/@...' },
-  { key: 'youtube', label: 'YouTube', placeholder: 'https://youtube.com/@...' },
-  { key: 'spotify', label: 'Spotify', placeholder: 'https://open.spotify.com/artist/...' },
-  { key: 'apple_music', label: 'Apple Music', placeholder: 'https://music.apple.com/...' },
-]
 
 export function SettingsForm({ settings }: SettingsFormProps) {
   const router = useRouter()
+  const seededSettings = settings ?? DEFAULT_ADMIN_SITE_SETTINGS
 
-  const [siteTitle, setSiteTitle] = useState(settings?.site_title || 'Trey Trizzy')
-  const [artistName, setArtistName] = useState(settings?.artist_name || 'Trey Trizzy')
-  const [artistBio, setArtistBio] = useState(settings?.artist_bio || '')
-  const [shortBio, setShortBio] = useState(settings?.short_bio || '')
-  const [location, setLocation] = useState(settings?.location || '')
-  const [profileImage, setProfileImage] = useState(settings?.profile_image || '')
-  const [heroImage, setHeroImage] = useState(settings?.hero_image || '')
-  const [socialLinks, setSocialLinks] = useState<Record<string, string>>(
-    settings?.social_links || {}
-  )
-  const [contactEmail, setContactEmail] = useState(settings?.contact_email || '')
-  const [metaDescription, setMetaDescription] = useState(settings?.meta_description || '')
+  const [siteTitle, setSiteTitle] = useState(seededSettings.site_title)
+  const [artistName, setArtistName] = useState(seededSettings.artist_name)
+  const [artistBio, setArtistBio] = useState(seededSettings.artist_bio)
+  const [shortBio, setShortBio] = useState(seededSettings.short_bio)
+  const [location, setLocation] = useState(seededSettings.location)
+  const [profileImage, setProfileImage] = useState(seededSettings.profile_image || '')
+  const [heroImage, setHeroImage] = useState(seededSettings.hero_image || '')
+  const [socialLinks, setSocialLinks] = useState<Record<string, string>>(seededSettings.social_links)
+  const [contactEmail, setContactEmail] = useState(seededSettings.contact_email || '')
+  const [metaDescription, setMetaDescription] = useState(seededSettings.meta_description)
+  const [heroHeadline, setHeroHeadline] = useState(seededSettings.hero_headline)
+  const [heroSubheadline, setHeroSubheadline] = useState(seededSettings.hero_subheadline)
+  const [newsletterHeadline, setNewsletterHeadline] = useState(seededSettings.newsletter_headline)
+  const [newsletterDescription, setNewsletterDescription] = useState(seededSettings.newsletter_description)
+  const [footerText, setFooterText] = useState(seededSettings.footer_text)
+  const [featuredReleaseId, setFeaturedReleaseId] = useState(seededSettings.featured_release_id || '1')
+  const [newsletterEnabled, setNewsletterEnabled] = useState(seededSettings.newsletter_enabled)
+  const [maintenanceMode, setMaintenanceMode] = useState(seededSettings.maintenance_mode)
 
   const [uploading, setUploading] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -59,7 +50,7 @@ export function SettingsForm({ settings }: SettingsFormProps) {
 
   const handleImageUpload = useCallback(async (
     e: React.ChangeEvent<HTMLInputElement>,
-    type: 'profile' | 'hero'
+    type: 'profile' | 'hero',
   ) => {
     const file = e.target.files?.[0]
     if (!file) return
@@ -78,7 +69,10 @@ export function SettingsForm({ settings }: SettingsFormProps) {
         body: formData,
       })
 
-      if (!response.ok) throw new Error('Upload failed')
+      if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.error || 'Upload failed')
+      }
 
       const data = await response.json()
       if (type === 'profile') {
@@ -87,14 +81,15 @@ export function SettingsForm({ settings }: SettingsFormProps) {
         setHeroImage(data.url)
       }
     } catch (err) {
-      setError(`Failed to upload ${type} image`)
+      const message = err instanceof Error ? err.message : 'Unknown error'
+      setError(`Failed to upload ${type} image: ${message}`)
     } finally {
       setUploading(null)
     }
   }, [])
 
   const handleSocialLinkChange = (platform: string, url: string) => {
-    setSocialLinks(prev => ({
+    setSocialLinks((prev) => ({
       ...prev,
       [platform]: url,
     }))
@@ -117,7 +112,15 @@ export function SettingsForm({ settings }: SettingsFormProps) {
         hero_image: heroImage || null,
         social_links: socialLinks,
         contact_email: contactEmail || null,
+        newsletter_enabled: newsletterEnabled,
         meta_description: metaDescription,
+        hero_headline: heroHeadline,
+        hero_subheadline: heroSubheadline,
+        newsletter_headline: newsletterHeadline,
+        newsletter_description: newsletterDescription,
+        footer_text: footerText,
+        featured_release_id: featuredReleaseId || null,
+        maintenance_mode: maintenanceMode,
       }
 
       const response = await fetch('/api/admin/settings', {
@@ -143,20 +146,19 @@ export function SettingsForm({ settings }: SettingsFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
-      {error && (
+      {error ? (
         <div className="rounded-lg bg-destructive/10 p-4 text-sm text-destructive">
           {error}
         </div>
-      )}
-      {success && (
+      ) : null}
+      {success ? (
         <div className="rounded-lg bg-emerald-500/10 p-4 text-sm text-emerald-500">
           Settings saved successfully!
         </div>
-      )}
+      ) : null}
 
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          {/* Basic Info */}
           <Card>
             <CardHeader>
               <CardTitle>Artist Profile</CardTitle>
@@ -211,21 +213,20 @@ export function SettingsForm({ settings }: SettingsFormProps) {
                   value={artistBio}
                   onChange={(e) => setArtistBio(e.target.value)}
                   placeholder="Tell your story..."
-                  rows={6}
+                  rows={8}
                 />
               </div>
             </CardContent>
           </Card>
 
-          {/* Social Links */}
           <Card>
             <CardHeader>
               <CardTitle>Social Links</CardTitle>
-              <CardDescription>Connect your social media profiles</CardDescription>
+              <CardDescription>Official public profiles and platform destinations</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid gap-4 sm:grid-cols-2">
-                {SOCIAL_PLATFORMS.map((platform) => (
+                {ADMIN_SOCIAL_PLATFORMS.map((platform) => (
                   <div key={platform.key} className="space-y-2">
                     <Label htmlFor={platform.key}>{platform.label}</Label>
                     <Input
@@ -241,11 +242,10 @@ export function SettingsForm({ settings }: SettingsFormProps) {
             </CardContent>
           </Card>
 
-          {/* SEO */}
           <Card>
             <CardHeader>
               <CardTitle>SEO Settings</CardTitle>
-              <CardDescription>Optimize for search engines</CardDescription>
+              <CardDescription>Search-facing identity and public contact</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -255,7 +255,7 @@ export function SettingsForm({ settings }: SettingsFormProps) {
                   value={metaDescription}
                   onChange={(e) => setMetaDescription(e.target.value)}
                   placeholder="A brief description for search results..."
-                  rows={3}
+                  rows={4}
                 />
               </div>
               <div className="space-y-2">
@@ -270,10 +270,80 @@ export function SettingsForm({ settings }: SettingsFormProps) {
               </div>
             </CardContent>
           </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Homepage & Messaging</CardTitle>
+              <CardDescription>Hero copy, newsletter language, footer sign-off, and featured release wiring</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="hero_headline">Hero Headline</Label>
+                <Input
+                  id="hero_headline"
+                  value={heroHeadline}
+                  onChange={(e) => setHeroHeadline(e.target.value)}
+                  placeholder="Main homepage hero headline"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="hero_subheadline">Hero Subheadline</Label>
+                <Textarea
+                  id="hero_subheadline"
+                  value={heroSubheadline}
+                  onChange={(e) => setHeroSubheadline(e.target.value)}
+                  placeholder="Supporting homepage hero copy"
+                  rows={3}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="featured_release_id">Featured Release ID</Label>
+                <Input
+                  id="featured_release_id"
+                  value={featuredReleaseId}
+                  onChange={(e) => setFeaturedReleaseId(e.target.value)}
+                  placeholder="Release id to prioritize on the homepage"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="newsletter_headline">Newsletter Headline</Label>
+                <Input
+                  id="newsletter_headline"
+                  value={newsletterHeadline}
+                  onChange={(e) => setNewsletterHeadline(e.target.value)}
+                  placeholder="Stay close to the next move"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="newsletter_description">Newsletter Description</Label>
+                <Textarea
+                  id="newsletter_description"
+                  value={newsletterDescription}
+                  onChange={(e) => setNewsletterDescription(e.target.value)}
+                  placeholder="Explain what people get when they subscribe"
+                  rows={3}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="footer_text">Footer Text</Label>
+                <Textarea
+                  id="footer_text"
+                  value={footerText}
+                  onChange={(e) => setFooterText(e.target.value)}
+                  placeholder="Footer sign-off"
+                  rows={3}
+                />
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         <div className="space-y-6">
-          {/* Profile Image */}
           <Card>
             <CardHeader>
               <CardTitle>Profile Image</CardTitle>
@@ -319,7 +389,6 @@ export function SettingsForm({ settings }: SettingsFormProps) {
             </CardContent>
           </Card>
 
-          {/* Hero Image */}
           <Card>
             <CardHeader>
               <CardTitle>Hero Image</CardTitle>
@@ -362,6 +431,30 @@ export function SettingsForm({ settings }: SettingsFormProps) {
                   )}
                 </label>
               )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Live Toggles</CardTitle>
+              <CardDescription>Controls that affect homepage visibility and admin status readouts</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex items-center justify-between gap-4 rounded-xl border border-border/60 px-4 py-3">
+                <div className="space-y-1">
+                  <p className="text-sm font-medium">Newsletter module</p>
+                  <p className="text-xs text-muted-foreground">Show or hide the homepage signup section.</p>
+                </div>
+                <Switch checked={newsletterEnabled} onCheckedChange={setNewsletterEnabled} />
+              </div>
+
+              <div className="flex items-center justify-between gap-4 rounded-xl border border-border/60 px-4 py-3">
+                <div className="space-y-1">
+                  <p className="text-sm font-medium">Maintenance mode</p>
+                  <p className="text-xs text-muted-foreground">Expose maintenance state anywhere the admin shell checks site mode.</p>
+                </div>
+                <Switch checked={maintenanceMode} onCheckedChange={setMaintenanceMode} />
+              </div>
             </CardContent>
           </Card>
         </div>

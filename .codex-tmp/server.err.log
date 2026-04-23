@@ -1,0 +1,802 @@
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '357011244'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '357011244'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '357011244'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '357011244'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '357011244'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '357011244'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2811389955'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2811389955'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2811389955'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2811389955'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2811389955'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2811389955'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2811389955'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2811389955'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2811389955'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2811389955'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '121005037'
+}
+⨯ ReferenceError: Headphones is not defined
+    at FanHubWelcomePage (app\fan-hub\welcome\page.tsx:169:27)
+  167 |                     title: 'Hear the music before the room gets crowded',
+  168 |                     description: 'Fan Hub is built to make the rollout feel direct, not d...
+> 169 |                     icon: Headphones,
+      |                           ^
+  170 |                   },
+  171 |                   {
+  172 |                     title: 'Carry an identity that feels like yours', {
+  digest: '2083334144'
+}
+[TypeError: fetch failed] {
+  [cause]: Error: Client network socket disconnected before secure TLS connection was established
+      at ignore-listed frames {
+    code: 'ECONNRESET',
+    path: undefined,
+    host: 'sdibjsjokhadjzruehbu.supabase.co',
+    port: 443,
+    localAddress: null
+  }
+}

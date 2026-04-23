@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { usePlayer } from '@/contexts/player-context'
 import { formatDuration, getReleaseById, RELEASE_COVER_ART } from '@/lib/data'
 import { cn } from '@/lib/utils'
@@ -20,8 +21,10 @@ import Link from 'next/link'
 import { useState, useRef, useEffect } from 'react'
 import { FullscreenPlayer } from './fullscreen-player'
 import { Slider } from '@/components/ui/slider'
+import { shouldHideAppShell } from '@/lib/shell-visibility'
 
 export function StickyPlayer() {
+  const pathname = usePathname()
   const {
     currentTrack,
     currentRelease,
@@ -69,7 +72,7 @@ export function StickyPlayer() {
     setLocalTime(currentTime)
   }, [currentTrack, currentTime])
 
-  if (!currentTrack) return null
+  if (!currentTrack || shouldHideAppShell(pathname)) return null
 
   const progress = duration > 0 ? (localTime / duration) * 100 : 0
   const resolvedRelease = currentRelease ?? getReleaseById(currentTrack.releaseId) ?? null
